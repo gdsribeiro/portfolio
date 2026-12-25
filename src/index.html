@@ -4,11 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gabriel Ribeiro | Portfólio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <link rel="stylesheet" href="./scss/main.scss">
 </head>
 <body>
-  <main>
+  <header class="container pt-4">
     <h1>Gabriel Ribeiro</h1>
+    <nav>
+      <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <a class="nav-link active" id="tab-home" href="#inicio" role="tab" data-bs-toggle="tab" data-bs-target="#panel-home" aria-controls="panel-home" aria-selected="true">Início</a>
+        </li>
+        <li class="nav-item" role="presentation">
+          <a class="nav-link" id="tab-experience" href="#experiencia" role="tab" data-bs-toggle="tab" data-bs-target="#panel-experience" aria-controls="panel-experience" aria-selected="false">Experiência</a>
+        </li>
+        <li class="nav-item" role="presentation">
+          <a class="nav-link" id="tab-projects" href="#projetos" role="tab" data-bs-toggle="tab" data-bs-target="#panel-projects" aria-controls="panel-projects" aria-selected="false">Projetos</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <main class="container tab-content py-4">
+    <section class="tab-pane active" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+      <h2>Início</h2>
+    </section>
+    <section class="tab-pane" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience">
+      <h2>Experiência</h2>
+    </section>
+    <section class="tab-pane" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
+      <h2>Projetos</h2>
+    </section>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script type="module" src="./js/tabs.js"></script>
 </body>
 </html>
