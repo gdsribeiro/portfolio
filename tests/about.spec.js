@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('o Início apresenta nome, foto, cargo, resumo e a seção Sobre', async ({ page }) => {
+test('o Início apresenta nome, foto, cargo, cargo e resumo', async ({ page }) => {
   await page.goto('/');
 
   const home = page.getByRole('region', { name: 'Início' });
@@ -12,7 +12,5 @@ test('o Início apresenta nome, foto, cargo, resumo e a seção Sobre', async ({
   expect(await photo.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);
   await expect(home.getByText('Desenvolvedor Fullstack', { exact: true })).toBeVisible();
   await expect(home).toContainText('3 anos de experiência');
-  await expect(home.getByRole('heading', { name: 'Sobre' })).toBeVisible();
-  await expect(home).toContainText('do protótipo à produção');
-  await expect(home).toContainText('Dele nasceu o KM2S');
+  await expect(home.getByRole('heading', { name: 'Sobre' })).toHaveCount(0);
 });
