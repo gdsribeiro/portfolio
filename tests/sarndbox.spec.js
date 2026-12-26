@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('apresenta a construção da SARndbox com referência à UC Davis e fotos', async ({ page }) => {
-  await page.goto('/#projetos');
+  await page.goto('/#destaques');
 
   const project = page.getByRole('article', { name: 'Construção da SARndbox' });
 

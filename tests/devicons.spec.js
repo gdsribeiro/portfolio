@@ -20,6 +20,6 @@ test('as linguagens dos projetos têm ícones', async ({ page }) => {
   await page.goto('/#projetos');
   const icons = page.locator('#projetos small img');
 
-  await expect(icons).toHaveCount(13);
+  await expect(icons).toHaveCount(14);
   await expectLoaded(icons);
 });
