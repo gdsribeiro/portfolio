@@ -9,7 +9,8 @@ test('mostra as tecnologias com ícone em uma faixa única', async ({ page }) =>
   const list = skills.getByRole('list', { name: 'Tecnologias' });
 
   await expect(list.getByRole('listitem')).toHaveCount(24);
-  await expect(list).toContainText('TypeScript');
+  await expect(list.getByRole('img', { name: 'TypeScript' })).toHaveAttribute('width', '48');
+  await expect(list).toHaveText('');
   await expect(skills.getByRole('term')).toHaveCount(0);
   for (const icon of await list.locator('img').all()) {
     await expect(icon).toHaveJSProperty('complete', true);
@@ -19,6 +20,7 @@ test('mostra as tecnologias com ícone em uma faixa única', async ({ page }) =>
 
 test('a faixa se move sozinha', async ({ page }) => {
   await expect(page.locator('.marquee-track')).toHaveCSS('animation-name', 'marquee');
+  await expect(page.locator('.marquee-track')).toHaveCSS('animation-duration', '80s');
 });
 
 test('a faixa fica parada e sem repetição para quem reduz movimentos', async ({ page }) => {
