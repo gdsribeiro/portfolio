@@ -23,43 +23,58 @@ function element(tag, text, className = '') {
   return node;
 }
 
-// Nome, linguagem e data de um repositório.
-function repoLine({ name, language, pushed_at: pushedAt, html_url: url }) {
-  const link = element('a', name, 'fw-semibold me-2');
-  link.href = url;
+const latestPush = ({ repos }) => repos.map((repo) => repo.pushed_at).sort().at(-1);
 
+// Título à esquerda e data à direita, como nos cards de Experiência.
+function cardHeader(title, pushedAt) {
   const updated = new Date(pushedAt).toLocaleDateString('pt-BR', {
     month: '2-digit',
     year: 'numeric',
     timeZone: 'UTC',
   });
-  const details = [language, `atualizado em ${updated}`].filter(Boolean).join(' · ');
+  const date = element('small', `atualizado em ${updated}`, 'text-body-secondary ms-auto');
+  date.dataset.testid = 'period';
+
+  const header = element('div', '', 'd-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2');
+  header.append(element('h3', title, 'h5 mb-0'), date);
+  return header;
+}
+
+// Link e linguagem de um repositório.
+function repoLine({ language, html_url: url }, label) {
+  const link = element('a', label, 'me-2');
+  link.href = url;
 
   const line = element('div', '');
-  line.append(link, element('small', details, 'text-body-secondary'));
+  line.append(link);
+  if (language) line.append(element('small', language, 'text-body-secondary'));
   return line;
 }
 
-function projectItem({ title, description, repos }) {
-  const item = element('li', '', 'card card-body mb-3');
-  if (title) item.append(element('h3', title, 'h5'));
+function projectItem(project) {
+  const { title, description, repos } = project;
+  const grouped = repos.length > 1;
+
+  const body = element('div', '', 'card-body');
+  body.append(cardHeader(title ?? repos[0].name, latestPush(project)));
   const text = description ?? repos[0].description;
-  if (text) item.append(element('p', text, 'mb-2'));
-  item.append(...repos.map(repoLine));
+  if (text) body.append(element('p', text, 'mb-2'));
+  body.append(...repos.map((repo) => repoLine(repo, grouped ? repo.name : 'GitHub')));
+
+  const item = element('li', '', 'card mb-3');
+  item.append(body);
   return item;
 }
 
 // Do atualizado mais recentemente para o mais antigo; "isLast" vai para o fim.
 function selectProjects(allRepos) {
-  const latest = ({ repos }) => repos.map((repo) => repo.pushed_at).sort().at(-1);
-
   return projects
     .map((project) => ({
       ...project,
       repos: project.repos.flatMap((name) => allRepos.filter((repo) => repo.name === name)),
     }))
     .filter(({ repos }) => repos.length > 0)
-    .sort((a, b) => Boolean(a.isLast) - Boolean(b.isLast) || latest(b).localeCompare(latest(a)));
+    .sort((a, b) => Boolean(a.isLast) - Boolean(b.isLast) || latestPush(b).localeCompare(latestPush(a)));
 }
 
 async function showRepos() {

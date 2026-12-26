@@ -77,9 +77,14 @@
     </section>
     <section class="panel" id="projetos" aria-labelledby="title-projects">
       <h2 id="title-projects">Projetos</h2>
-      <article class="card card-body mb-4" aria-labelledby="highlight-km2s">
-        <h3 class="h5" id="highlight-km2s">Keep My Secrets Secret (KM2S)</h3>
-        <p class="text-body-secondary">Meu Trabalho de Conclusão de Curso (TCC) em Ciência da Computação na UFF.</p>
+      <div class="col-lg-8">
+      <article class="card mb-3" aria-labelledby="highlight-km2s">
+        <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
+          <h3 class="h5 mb-0" id="highlight-km2s">Keep My Secrets Secret (KM2S)</h3>
+          <small class="text-body-secondary ms-auto" data-testid="period">2026</small>
+        </div>
+        <p class="mb-2">Meu Trabalho de Conclusão de Curso (TCC) em Ciência da Computação na UFF.</p>
         <dl>
           <dt>Problema</dt>
           <dd>Muitas soluções só cobrem o dado sensível na tela, mas ele continua no código da página, acessível a scripts e outras extensões.</dd>
@@ -92,9 +97,14 @@
           <a class="me-3" href="https://km2s.gdsribeiro.com.br">Demo</a>
           <a href="https://chromewebstore.google.com/detail/km2s/lemedplepcomdcbhfildhliklgdbijbd">Chrome Web Store</a>
         </div>
+        </div>
       </article>
-      <article class="card card-body mb-3" aria-labelledby="project-bilros">
-        <h3 class="h5" id="project-bilros">Bilros e Algoritmos</h3>
+      <article class="card mb-3" aria-labelledby="project-bilros">
+        <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
+          <h3 class="h5 mb-0" id="project-bilros">Bilros e Algoritmos</h3>
+          <small class="text-body-secondary ms-auto" data-testid="period">2022</small>
+        </div>
         <p>A renda de bilros é uma renda artesanal feita sobre uma almofada, cruzando fios enrolados em pequenas peças de madeira, os bilros. Neste projeto, você cria sua própria renda de bilros escrevendo comandos, como um programador. Foi apresentado na Semana Acadêmica do IFRJ em 2022.</p>
         <div class="row g-2 mb-2">
           <div class="col-sm-6">
@@ -119,12 +129,14 @@
           </div>
         </div>
         <div>
-          <a class="fw-semibold me-2" href="https://github.com/gdsribeiro/bilros-test">bilros-test</a>
-          <small class="text-body-secondary">JavaScript · atualizado em 12/2022</small>
+          <a class="me-2" href="https://github.com/gdsribeiro/bilros-test">bilros-test</a>
+          <small class="text-body-secondary">JavaScript</small>
+        </div>
         </div>
       </article>
       <ul class="list-unstyled" id="repos" aria-label="Repositórios"></ul>
       <p id="repos-fallback"><a href="https://github.com/gdsribeiro?tab=repositories">Ver repositórios no GitHub</a></p>
+      </div>
     </section>
   </main>
   <footer class="container border-top py-3">
