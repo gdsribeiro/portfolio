@@ -4,7 +4,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/#projetos');
 });
 
-test('separa a aba Projetos em Destaques e Outros', async ({ page }) => {
+test('separa a seção Projetos em Destaques e Outros', async ({ page }) => {
   const panel = page.getByRole('region', { name: 'Projetos' });
   const highlights = panel.getByRole('region', { name: 'Destaques' });
   const others = panel.getByRole('region', { name: 'Outros' });
