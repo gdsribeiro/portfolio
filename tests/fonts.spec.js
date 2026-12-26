@@ -1,9 +1,12 @@
 import { expect, test } from '@playwright/test';
 
-test('a fonte vem do Google Fonts, sem arquivo no site', async ({ page }) => {
+test('a fonte do texto vem do Google Fonts, sem arquivo no site', async ({ page }) => {
   const fonts = [];
   page.on('request', (request) => {
-    if (request.resourceType() === 'font') fonts.push(new URL(request.url()).host);
+    // A fonte dos ícones (Bootstrap Icons) vem do CDN, junto com o Bootstrap.
+    if (request.resourceType() === 'font' && !request.url().includes('bootstrap-icons')) {
+      fonts.push(new URL(request.url()).host);
+    }
   });
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
