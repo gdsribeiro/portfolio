@@ -20,7 +20,7 @@ test('as certificações têm seção própria, seguida da faixa de habilidades'
   const certifications = page.getByRole('region', { name: 'Certificações' });
 
   await expect(certifications.getByRole('heading', { level: 3 })).toHaveText('MuleSoft Certified Developer - Level 1');
-  await expect(certifications.getByTestId('period')).toHaveText('fev/2026');
+  await expect(certifications.getByTestId('period')).toHaveText('fevereiro de 2026');
   await expect(page.locator('#certificacoes + section')).toHaveAccessibleName('Habilidades');
   await expect(page.locator('#formacao + section')).toHaveAccessibleName('Certificações');
 });

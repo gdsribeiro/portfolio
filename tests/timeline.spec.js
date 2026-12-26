@@ -27,7 +27,7 @@ test('todo item tem período e entregas', async () => {
 });
 
 test('o período fica à direita do conteúdo no desktop e acima dele no celular', async ({ page }) => {
-  for (const [width, sideBySide] of [[1440, true], [390, false]]) {
+  for (const [width, sideBySide] of [[1440, true], [768, true], [390, false]]) {
     await page.setViewportSize({ width, height: 900 });
 
     for (const [list, count] of [['#experiencia', 2], ['#formacao', 2], ['#certificacoes', 1]]) {
@@ -48,4 +48,14 @@ test('o período fica à direita do conteúdo no desktop e acima dele no celular
 
 test('mostra a stack de um emprego', async () => {
   await expect(items.filter({ hasText: 'PD&I' }).getByTestId('stack')).toContainText('Vue.js');
+});
+
+test('as datas têm o mês por extenso', async ({ page }) => {
+  await expect(page.locator('.entry').getByTestId('period')).toHaveText([
+    'março de 2025 a abril de 2026',
+    'maio de 2023 a março de 2025',
+    'setembro de 2019 a julho de 2026',
+    'agosto de 2015 a dezembro de 2018',
+    'fevereiro de 2026',
+  ]);
 });
