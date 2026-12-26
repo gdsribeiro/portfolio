@@ -102,31 +102,22 @@ test('a tag da disciplina cabe no card em tela estreita', async ({ page }) => {
   }
 });
 
-// Cards com um só repositório: a tag acompanha a stack na mesma linha.
-const singleRepo = ['piada-pura-implementada', 'ResgatistasMQTT', 'pre-processador', 'TAD_MaxHeap', 'LancaBolinhas'];
-
-test('a tag vem depois da stack, na mesma linha', async ({ page }) => {
+test('a tag fica em uma linha própria no fim do card, com o mesmo espaçamento', async ({ page }) => {
   // Sem o #projetos, para a rolagem suave não mexer nas medidas.
   await page.goto('/');
 
-  for (const title of singleRepo) {
-    const stack = await card(page, title).locator('small', { has: page.locator('img') }).boundingBox();
-    const tag = await card(page, title).getByTestId('course').boundingBox();
+  for (const title of Object.keys(courses)) {
+    const { isLast, gap } = await card(page, title).getByTestId('course').evaluate((tag) => {
+      const line = tag.parentElement;
+      return {
+        isLast: line === line.parentElement.lastElementChild && line.children.length === 1,
+        gap: tag.getBoundingClientRect().top - line.previousElementSibling.getBoundingClientRect().bottom,
+      };
+    });
 
-    expect(tag.x).toBeGreaterThan(stack.x + stack.width);
-    expect(Math.abs(tag.y + tag.height / 2 - (stack.y + stack.height / 2))).toBeLessThan(6);
-  }
-});
-
-test('com dois repositórios, a tag fica no fim do card', async ({ page }) => {
-  // Sem o #projetos, para a rolagem suave não mexer nas medidas.
-  await page.goto('/');
-
-  for (const title of ['Linguagens Formais e Teoria da Computação', 'Agenda telefônica']) {
-    const last = await card(page, title).locator('p').last().boundingBox();
-    const tag = await card(page, title).getByTestId('course').boundingBox();
-
-    expect(tag.y).toBeGreaterThanOrEqual(last.y + last.height);
+    expect(isLast, title).toBe(true);
+    expect(gap, title).toBeGreaterThanOrEqual(8);
+    expect(gap, title).toBeLessThan(13);
   }
 });
 
