@@ -106,3 +106,9 @@ test('o KM2S ocupa a largura toda, e SARndbox e Bilros têm miniaturas no fim', 
     for (const photo of (await photos.all()).slice(1)) expect((await photo.boundingBox()).y).toBeGreaterThan(link.y);
   }
 });
+
+test('as datas dos destaques têm o mês por extenso', async ({ page }) => {
+  await page.goto('/');
+  const dates = page.locator('#destaques .card-date').getByTestId('period');
+  await expect(dates.filter({ hasText: ' de ' })).toHaveText(['junho de 2023', 'outubro de 2022']);
+});
