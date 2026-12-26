@@ -292,6 +292,7 @@ ul {
 .entry-period {
   margin-top: 0.25rem;
   color: $muted;
+  text-align: right;
 }
 
 // Em tela estreita o período segue o título e a instituição; em tela larga, vai para a direita.
@@ -308,7 +309,6 @@ ul {
 
     > .entry-period {
       grid-area: 1 / 2 / span 3;
-      text-align: right;
     }
   }
 }

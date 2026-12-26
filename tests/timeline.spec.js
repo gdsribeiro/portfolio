@@ -37,15 +37,15 @@ test('o período fica à direita do conteúdo no desktop e depois do título e d
         const title = await item.getByRole('heading', { level: 3 }).boundingBox();
         const period = await item.getByTestId('period').boundingBox();
 
+        expect(period.x + period.width).toBeCloseTo(entry.x + entry.width, 0);
+        await expect(item.getByTestId('period')).toHaveCSS('text-align', 'right');
+
         if (sideBySide) {
-          expect(period.x + period.width).toBeCloseTo(entry.x + entry.width, 0);
-          await expect(item.getByTestId('period')).toHaveCSS('text-align', 'right');
           expect(period.x).toBeGreaterThan(title.x + title.width);
           continue;
         }
 
         const place = await item.getByTestId('place').boundingBox();
-        expect(period.x).toBeCloseTo(title.x, 0);
         expect(place.y).toBeGreaterThanOrEqual(title.y + title.height);
         expect(period.y).toBeGreaterThanOrEqual(place.y + place.height);
 
