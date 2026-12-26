@@ -50,7 +50,7 @@ test('o X fecha e devolve o foco para a foto', async ({ page }) => {
 });
 
 // Foto em pé, a mais difícil de caber.
-for (const [width, height] of [[320, 568], [1440, 900]]) {
+for (const [width, height] of [[320, 568], [667, 375], [1440, 900]]) {
   test(`a foto ampliada e o X cabem na tela em ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await photo(page, photos[3]).click();
