@@ -27,7 +27,7 @@ test('mostra só os repositórios escolhidos, com os dados do GitHub', async ({ 
   ]);
 
   await expect(list(page)).toHaveCount(2);
-  await expect(list(page).nth(0).getByRole('heading', { level: 3 })).toHaveText('simple-snake-rust');
+  await expect(list(page).nth(0).getByRole('heading', { level: 4 })).toHaveText('simple-snake-rust');
   await expect(list(page).nth(0)).toContainText('Rust');
   await expect(list(page).nth(0)).toContainText('atualizado em 03/2025');
   await expect(list(page).nth(0)).not.toContainText('null');

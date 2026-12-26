@@ -36,7 +36,7 @@ function cardHeader(title, pushedAt) {
   date.dataset.testid = 'period';
 
   const header = element('div', '', 'd-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2');
-  header.append(element('h3', title, 'h5 mb-0'), date);
+  header.append(element('h4', title, 'h5 mb-0'), date);
   return header;
 }
 
