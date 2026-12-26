@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('lista os repositórios em ordem, com o JavaForca por último', async () => {
-  await expect(items.getByRole('heading', { level: 4 })).toHaveText([
+  await expect(items.getByRole('heading', { level: 3 })).toHaveText([
     'simple-snake-rust',
     'piada-pura-implementada',
     'ResgatistasMQTT',

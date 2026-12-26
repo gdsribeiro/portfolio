@@ -24,6 +24,7 @@
     <nav class="nav nav-tabs">
       <a class="nav-link" href="#inicio">Início</a>
       <a class="nav-link" href="#experiencia">Experiência</a>
+      <a class="nav-link" href="#destaques">Destaques</a>
       <a class="nav-link" href="#projetos">Projetos</a>
     </nav>
   </header>
@@ -193,15 +194,13 @@
         </li>
       </ol>
     </section>
-    <section id="projetos" aria-labelledby="title-projects">
-      <h2 id="title-projects">Projetos</h2>
+    <section class="mb-5" id="destaques" aria-labelledby="title-highlights">
+      <h2 id="title-highlights">Destaques</h2>
       <div class="col-lg-8">
-      <section aria-labelledby="title-highlights">
-      <h3 class="h4" id="title-highlights">Destaques</h3>
       <article class="card mb-3" aria-labelledby="highlight-km2s">
         <div class="card-body">
         <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
-          <h4 class="h5 mb-0" id="highlight-km2s">Keep My Secrets Secret (KM2S)</h4>
+          <h3 class="h5 mb-0" id="highlight-km2s">Keep My Secrets Secret (KM2S)</h3>
           <small class="text-body-secondary ms-auto" data-testid="period">2026</small>
         </div>
         <p class="mb-2">No meu Trabalho de Conclusão de Curso (TCC) em Ciência da Computação na UFF, abordei o vazamento de dados por navegadores agênticos através do treinamento de modelos.</p>
@@ -221,7 +220,7 @@
       <article class="card mb-3" aria-labelledby="project-bilros">
         <div class="card-body">
         <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
-          <h4 class="h5 mb-0" id="project-bilros">Bilros e Algoritmos</h4>
+          <h3 class="h5 mb-0" id="project-bilros">Bilros e Algoritmos</h3>
           <small class="text-body-secondary ms-auto" data-testid="period">2022</small>
         </div>
         <p>A renda de bilros é uma renda artesanal feita sobre uma almofada, cruzando fios enrolados em pequenas peças de madeira, os bilros. Neste projeto, você cria sua própria renda de bilros escrevendo comandos, como um programador. Fiquei responsável pelo interpretador, que transforma os comandos na renda. Foi apresentado na Semana Acadêmica do IFRJ em 2022.</p>
@@ -256,7 +255,7 @@
       <article class="card mb-3" aria-labelledby="project-sarndbox">
         <div class="card-body">
         <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
-          <h4 class="h5 mb-0" id="project-sarndbox">Construção da SARndbox</h4>
+          <h3 class="h5 mb-0" id="project-sarndbox">Construção da SARndbox</h3>
           <small class="text-body-secondary ms-auto" data-testid="period">2018</small>
         </div>
         <p>Fui voluntário no projeto de Iniciação Científica “Construção da “SandBox” e aplicação ao ensino de Geografia”. Ajudei a configurar a caixa de areia de realidade aumentada. Um sensor Kinect lê o relevo moldado na areia, e um projetor devolve sobre ela um mapa topográfico, com cores e curvas de nível, em tempo real. A SARndbox é um software livre criado na <a href="https://www.cs.ucdavis.edu/~okreylos/ResDev/SARndbox/MainPage.html">UC Davis</a>, a Universidade da Califórnia em Davis.</p>
@@ -279,14 +278,44 @@
         </div>
         </div>
       </article>
-      </section>
-      <section aria-labelledby="title-others">
-      <h3 class="h4 mt-4" id="title-others">Outros</h3>
-      <ul class="list-unstyled" aria-label="Repositórios">
+      <article class="card mb-3" aria-labelledby="event-ostratech">
+        <div class="card-body">
+          <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
+            <h3 class="h5 mb-0" id="event-ostratech">Organização do OstraTech</h3>
+            <small class="text-body-secondary ms-auto" data-testid="period">jun/2023</small>
+          </div>
+          <ul data-testid="deliveries">
+            <li>Participei da organização do evento.</li>
+          </ul>
+          <a class="me-3" href="https://www.instagram.com/ostratech_meetup/">Instagram</a>
+          <a href="https://www.youtube.com/watch?v=2sPeZLLYi1c">YouTube</a>
+        </div>
+      </article>
+      <article class="card mb-3" aria-labelledby="event-video">
+        <div class="card-body">
+          <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
+            <h3 class="h5 mb-0" id="event-video">Edição de vídeo na Semana de Computação</h3>
+            <small class="text-body-secondary ms-auto" data-testid="period">out/2022</small>
+          </div>
+          <p class="mb-1">Instituto de Ciência e Tecnologia da UFF, Rio das Ostras</p>
+          <ul data-testid="deliveries">
+            <li><a href="https://www.youtube.com/watch?v=cQRcmdSzAig">Minicurso “Seja Fit, Programe Funcionalmente”</a></li>
+            <li><a href="https://www.youtube.com/watch?v=SWyLNcCyFVs">GIT: ferramenta GitHub</a></li>
+            <li><a href="https://www.youtube.com/watch?v=TXCKtU_RLWY">Impactos de projetos P&amp;D na formação de um aluno de graduação</a></li>
+            <li><a href="https://www.youtube.com/watch?v=5ip72Hqa50s">Transformando “tretas” do Twitter em dados aplicando em ciência de dados</a></li>
+            <li><a href="https://www.youtube.com/watch?v=OYGMFuEC5Z0">Low-code e model-driven no desenvolvimento de software: dois lados da mesma moeda?</a></li>
+          </ul>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="projetos" aria-labelledby="title-projects">
+      <h2 id="title-projects">Projetos</h2>
+      <ul class="list-unstyled col-lg-8" aria-label="Repositórios">
         <li class="card mb-3">
           <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
-              <h4 class="h5 mb-0">simple-snake-rust</h4>
+              <h3 class="h5 mb-0">simple-snake-rust</h3>
               <small class="text-body-secondary ms-auto" data-testid="period">atualizado em 03/2025</small>
             </div>
             <p class="mb-2">O jogo da cobrinha em Rust, feito para testar a linguagem.</p>
@@ -296,7 +325,7 @@
         <li class="card mb-3">
           <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
-              <h4 class="h5 mb-0">piada-pura-implementada</h4>
+              <h3 class="h5 mb-0">piada-pura-implementada</h3>
               <small class="text-body-secondary ms-auto" data-testid="period">atualizado em 08/2024</small>
             </div>
             <p class="mb-2">Implementação do PIADA PURA (Protocolo Interativo de Amigos com Diversão A rodo), com cliente e servidor em C para troca de mensagens. Projeto da disciplina de Tópicos Especiais em Redes e Sistemas Distribuídos.</p>
@@ -306,7 +335,7 @@
         <li class="card mb-3">
           <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
-              <h4 class="h5 mb-0">ResgatistasMQTT</h4>
+              <h3 class="h5 mb-0">ResgatistasMQTT</h3>
               <small class="text-body-secondary ms-auto" data-testid="period">atualizado em 12/2023</small>
             </div>
             <p class="mb-2">Pessoas com um celular transmitem sua geolocalização, que é exibida em um mapa. Projeto da disciplina de Sistemas Distribuídos.</p>
@@ -316,7 +345,7 @@
         <li class="card mb-3">
           <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
-              <h4 class="h5 mb-0">dadojs</h4>
+              <h3 class="h5 mb-0">dadojs</h3>
               <small class="text-body-secondary ms-auto" data-testid="period">atualizado em 10/2023</small>
             </div>
             <p class="mb-2">Simulação de dados em React, feita para testar a biblioteca e me desafiar a desenhar os dados só com CSS.</p>
@@ -326,7 +355,7 @@
         <li class="card mb-3">
           <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
-              <h4 class="h5 mb-0">Linguagens Formais e Teoria da Computação</h4>
+              <h3 class="h5 mb-0">Linguagens Formais e Teoria da Computação</h3>
               <small class="text-body-secondary ms-auto" data-testid="period">atualizado em 06/2022</small>
             </div>
             <p class="mb-2">Trabalhos da disciplina de Linguagens Formais e Teoria da Computação na UFF.</p>
@@ -339,7 +368,7 @@
         <li class="card mb-3">
           <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
-              <h4 class="h5 mb-0">Agenda telefônica</h4>
+              <h3 class="h5 mb-0">Agenda telefônica</h3>
               <small class="text-body-secondary ms-auto" data-testid="period">atualizado em 09/2021</small>
             </div>
             <p class="mb-2">Trabalhos da disciplina de Linguagens de Programação na UFF.</p>
@@ -352,7 +381,7 @@
         <li class="card mb-3">
           <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
-              <h4 class="h5 mb-0">pre-processador</h4>
+              <h3 class="h5 mb-0">pre-processador</h3>
               <small class="text-body-secondary ms-auto" data-testid="period">atualizado em 08/2021</small>
             </div>
             <p class="mb-2">Pré-processador para C/C++ escrito em Python, que resolve <code>#include</code> e <code>#define</code> e remove comentários, espaços e quebras de linha. Trabalho da disciplina de Linguagens de Programação na UFF.</p>
@@ -362,7 +391,7 @@
         <li class="card mb-3">
           <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
-              <h4 class="h5 mb-0">TAD_MaxHeap</h4>
+              <h3 class="h5 mb-0">TAD_MaxHeap</h3>
               <small class="text-body-secondary ms-auto" data-testid="period">atualizado em 05/2021</small>
             </div>
             <p class="mb-2">Tipo abstrato de dados genérico para uma max-heap em C, com um exemplo de uso com carros. Trabalho da disciplina de Estrutura de Dados.</p>
@@ -372,7 +401,7 @@
         <li class="card mb-3">
           <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
-              <h4 class="h5 mb-0">LancaBolinhas</h4>
+              <h3 class="h5 mb-0">LancaBolinhas</h3>
               <small class="text-body-secondary ms-auto" data-testid="period">atualizado em 05/2021</small>
             </div>
             <p class="mb-2">Jogo educacional 2D em C, com a biblioteca PIG, sobre lançamento oblíquo: o jogador ajusta o ângulo para acertar os alvos e passar de fase. Trabalho da disciplina de Tópicos Especiais em Computação na UFF.</p>
@@ -382,7 +411,7 @@
         <li class="card mb-3">
           <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
-              <h4 class="h5 mb-0">JavaForca</h4>
+              <h3 class="h5 mb-0">JavaForca</h3>
               <small class="text-body-secondary ms-auto" data-testid="period">2017</small>
             </div>
             <p class="mb-2">Jogo da forca em Java, feito no ensino médio.</p>
@@ -390,8 +419,6 @@
           </div>
         </li>
       </ul>
-      </section>
-      </div>
     </section>
   </main>
   <footer class="container border-top py-3">

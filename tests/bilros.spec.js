@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('apresenta o projeto de renda de bilros com fotos', async ({ page }) => {
-  await page.goto('/#projetos');
+  await page.goto('/#destaques');
 
   const project = page.getByRole('article', { name: 'Bilros e Algoritmos' });
 

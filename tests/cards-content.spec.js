@@ -1,9 +1,12 @@
 import { expect, test } from '@playwright/test';
 
 // Textos revisados card a card.
-const cards = [
+const highlights = [
   ['Keep My Secrets Secret (KM2S)', 'navegadores agênticos através do treinamento de modelos'],
   ['Bilros e Algoritmos', 'Fiquei responsável pelo interpretador'],
+];
+
+const cards = [
   ['simple-snake-rust', 'feito para testar a linguagem'],
   ['piada-pura-implementada', 'Tópicos Especiais em Redes e Sistemas Distribuídos'],
   ['ResgatistasMQTT', 'geolocalização, que é exibida em um mapa', 'JavaScript, MQTT'],
@@ -24,12 +27,14 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/#projetos');
 });
 
-for (const [title, ...texts] of cards) {
-  test(`o card ${title} tem o texto revisado`, async ({ page }) => {
-    const card = page.locator('#projetos .card').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+for (const [id, list] of [['destaques', highlights], ['projetos', cards]]) {
+  for (const [title, ...texts] of list) {
+    test(`o card ${title} de #${id} tem o texto revisado`, async ({ page }) => {
+      const card = page.locator(`#${id} .card`).filter({ has: page.getByRole('heading', { name: title, exact: true }) });
 
-    for (const text of texts) await expect(card).toContainText(text);
-  });
+      for (const text of texts) await expect(card).toContainText(text);
+    });
+  }
 }
 
 test('o JavaForca mostra o ano, e não a última atualização', async ({ page }) => {
