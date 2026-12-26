@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('a aba Projetos destaca o KM2S com estudo de caso e site', async ({ page }) => {
+test('a seção Projetos destaca o KM2S com estudo de caso e site', async ({ page }) => {
   await page.goto('/#projetos');
 
   const highlight = page.getByRole('article', { name: 'Keep My Secrets Secret (KM2S)' });

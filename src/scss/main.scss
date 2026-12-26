@@ -2,28 +2,6 @@ body {
   font-family: system-ui, sans-serif;
 }
 
-// Abas sem JavaScript: o endereço (#inicio, #experiencia, #projetos) escolhe o painel.
-.panel {
-  display: none;
-  scroll-margin-top: 100vh; // evita que a página pule ao trocar de aba
-}
-
-// Sem um painel no endereço, mostra o Início.
-.panel:target,
-main:not(:has(.panel:target)) #inicio {
-  display: block;
-}
-
-// Destaca a aba do painel visível.
-body:not(:has(.panel:target)) .nav-link[href="#inicio"],
-body:has(#inicio:target) .nav-link[href="#inicio"],
-body:has(#experiencia:target) .nav-link[href="#experiencia"],
-body:has(#projetos:target) .nav-link[href="#projetos"] {
-  color: var(--bs-nav-tabs-link-active-color);
-  background-color: var(--bs-nav-tabs-link-active-bg);
-  border-color: var(--bs-nav-tabs-link-active-border-color);
-}
-
 // Faixa de tecnologias em loop, sem JavaScript.
 .marquee {
   overflow: hidden;
