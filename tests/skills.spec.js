@@ -30,3 +30,14 @@ test('mostra a formação e a certificação', async ({ page }) => {
   ]);
   await expect(certifications).toContainText('MuleSoft Certified Developer');
 });
+
+test('mostra os ícones do Devicon nas tecnologias', async ({ page }) => {
+  const icons = page.getByRole('region', { name: 'Habilidades' }).locator('img');
+
+  await expect(icons).toHaveCount(24);
+  for (const icon of await icons.all()) {
+    await icon.scrollIntoViewIfNeeded();
+    await expect(icon).toHaveJSProperty('complete', true);
+    expect(await icon.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);
+  }
+});
