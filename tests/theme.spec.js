@@ -50,3 +50,37 @@ test('o foco do teclado fica visível', async ({ page }) => {
   await expect(focused).toHaveCSS('outline-style', 'solid');
   await expect(focused).toHaveCSS('outline-color', 'rgb(45, 255, 158)');
 });
+
+test('os textos acompanham o tamanho de fonte escolhido no navegador', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const sizes = () => page.locator('body *').evaluateAll((elements) => elements
+    .filter((element) => element.checkVisibility()
+      && [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim()))
+    .map((element) => [
+      element.textContent.trim().slice(0, 40),
+      parseFloat(getComputedStyle(element).fontSize),
+      element.matches('h1, h2, .identity p'), // tamanho também acompanha a largura da tela
+    ]));
+  const before = await sizes();
+
+  // Mesmo efeito de dobrar a fonte padrão nas preferências do navegador.
+  await page.addStyleTag({ content: ':root { font-size: 200%; }' });
+
+  expect(before.length).toBeGreaterThan(50);
+  const after = await sizes();
+  for (const [index, [text, size, fluid]] of before.entries()) {
+    if (fluid) expect(after[index][1], text).toBeGreaterThan(size);
+    else expect(after[index][1], text).toBeCloseTo(size * 2, 0);
+  }
+});
+
+for (const width of [320, 390]) {
+  test(`com a fonte dobrada não há rolagem lateral em ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.addStyleTag({ content: ':root { font-size: 200%; }' });
+
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
