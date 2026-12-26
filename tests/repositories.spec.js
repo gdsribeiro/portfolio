@@ -70,3 +70,34 @@ test('o Bilro-IFRJ tem data, linguagem e link para o GitHub', async () => {
 test('a SARndbox não aparece em Projetos', async ({ page }) => {
   await expect(page.locator('#projetos')).not.toContainText('SARndbox');
 });
+
+const courses = {
+  'piada-pura-implementada': 'Tópicos Especiais em Redes e Sistemas Distribuídos',
+  ResgatistasMQTT: 'Sistemas Distribuídos',
+  'Linguagens Formais e Teoria da Computação': 'Linguagens Formais e Teoria da Computação',
+  'Agenda telefônica': 'Linguagens de Programação',
+  'pre-processador': 'Linguagens de Programação',
+  TAD_MaxHeap: 'Estrutura de Dados',
+  LancaBolinhas: 'Tópicos Especiais em Computação',
+};
+
+const card = (page, title) => items.filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+
+test('os trabalhos de disciplinas têm uma tag com o nome da disciplina', async ({ page }) => {
+  for (const [title, course] of Object.entries(courses)) {
+    await expect(card(page, title).getByTestId('course')).toHaveText(course);
+  }
+  await expect(items.getByTestId('course')).toHaveCount(Object.keys(courses).length);
+});
+
+test('a tag da disciplina cabe no card em tela estreita', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+
+  for (const title of Object.keys(courses)) {
+    const box = await card(page, title).boundingBox();
+    const tag = await card(page, title).getByTestId('course').boundingBox();
+
+    expect(tag.x).toBeGreaterThanOrEqual(box.x);
+    expect(tag.x + tag.width).toBeLessThanOrEqual(box.x + box.width);
+  }
+});
