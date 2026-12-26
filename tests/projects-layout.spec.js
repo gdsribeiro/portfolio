@@ -13,7 +13,7 @@ test('separa a aba Projetos em Destaques e Outros', async ({ page }) => {
   await expect(highlights.getByRole('heading', { level: 4 })).toHaveText([
     'Keep My Secrets Secret (KM2S)',
     'Bilros e Algoritmos',
-    'SARndbox: caixa de areia interativa',
+    'Construção da SARndbox',
   ]);
   await expect(others.getByRole('heading', { level: 4 })).toHaveCount(10);
 });
