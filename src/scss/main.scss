@@ -34,6 +34,8 @@ $courses: (
 );
 
 $nav-height: 3rem;
+$narrow: 399.98px; // header compacto
+$narrowest: 359.98px; // menu compacto
 $card-padding: clamp(1.25rem, 3vw, 2.125rem);
 
 :root {
@@ -113,13 +115,26 @@ ul {
   justify-content: space-between;
 }
 
+// O nome cede largura aos ícones, quebrando entre palavras. Com a fonte
+// ampliada, o texto desce para baixo da foto antes de partir uma palavra.
 .identity {
   display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
   align-items: center;
   gap: clamp(0.625rem, 1.2vw, 1rem);
-  min-width: 0;
+  min-width: min-content;
   padding: 0.625rem 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+
+  > div {
+    flex: 1 1 min-content;
+    min-width: 0;
+  }
+
+  @media (max-width: $narrow) {
+    gap: 8px;
+  }
 
   h1 {
     margin: 0;
@@ -147,10 +162,20 @@ ul {
     width: 52px;
     height: 52px;
   }
+
+  @media (max-width: $narrow) {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 .contacts {
   display: flex;
+
+  // O desenho do ícone é menor que a área de toque: a sobra entra na margem.
+  @media (max-width: $narrow) {
+    margin-right: -11px;
+  }
 
   a {
     display: flex;
@@ -169,6 +194,12 @@ ul {
   z-index: 2;
   background: $green;
 
+  @media (max-width: $narrowest) {
+    .wrap {
+      padding: 0 0.25rem;
+    }
+  }
+
   nav {
     display: flex;
     gap: clamp(0.625rem, 2vw, 1.75rem);
@@ -176,6 +207,10 @@ ul {
     max-width: 100%;
     margin: 0 auto;
     overflow-x: auto;
+
+    @media (max-width: $narrowest) {
+      gap: 0.375rem;
+    }
   }
 
   a {
@@ -289,7 +324,7 @@ ul {
   display: inline-flex;
   align-items: center;
   gap: 0.4375rem;
-  padding: 0.25rem 0.6875rem;
+  padding: 0.25rem min(0.6875rem, 3.5vw); // em vw: cabe com a fonte ampliada
   border: 1.5px solid;
   border-radius: 999px;
   font-size: 0.875rem;
@@ -306,7 +341,7 @@ ul {
 .course {
   align-self: flex-start;
   margin-top: auto;
-  padding: 0.3125rem 0.75rem;
+  padding: 0.3125rem min(0.75rem, 4vw);
   border-radius: 14px;
   font-size: 0.875rem;
   font-weight: 700;
@@ -482,6 +517,7 @@ ul {
 // Mesma altura e largura livre: as fotos aparecem inteiras, sem corte.
 .thumbs {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.625rem;
   padding: 0 $card-padding $card-padding;
 
@@ -513,6 +549,7 @@ ul {
 
 .video {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.875rem;
   font-size: 0.9375rem;
@@ -528,6 +565,7 @@ ul {
 }
 
 .video > span:last-child {
+  flex: 1 1 6rem;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -535,6 +573,7 @@ ul {
 .video-thumb {
   position: relative;
   flex: 0 0 7rem;
+  max-width: 100%;
 
   img {
     display: block;
@@ -591,7 +630,7 @@ ul {
   --bs-card-border-radius: 16px;
 
   gap: 0.75rem;
-  padding: 1.5rem;
+  padding: 1.5rem min(1.5rem, 7.5vw);
 
   h3,
   p {
