@@ -9,12 +9,17 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
   <header class="container pt-4">
-    <h1>Gabriel Ribeiro</h1>
-    <ul class="list-inline">
-      <li class="list-inline-item"><a href="https://github.com/gdsribeiro">GitHub</a></li>
-      <li class="list-inline-item"><a href="https://www.linkedin.com/in/gdsribeiro">LinkedIn</a></li>
-      <li class="list-inline-item"><a href="mailto:gdsribeiro.dev@gmail.com">E-mail</a></li>
-    </ul>
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <img class="rounded" src="./assets/profile.jpg" alt="Foto de Gabriel Ribeiro" width="96" height="96">
+      <div>
+        <h1>Gabriel Ribeiro</h1>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item"><a href="https://github.com/gdsribeiro">GitHub</a></li>
+          <li class="list-inline-item"><a href="https://www.linkedin.com/in/gdsribeiro">LinkedIn</a></li>
+          <li class="list-inline-item"><a href="mailto:gdsribeiro.dev@gmail.com">E-mail</a></li>
+        </ul>
+      </div>
+    </div>
     <nav class="nav nav-tabs">
       <a class="nav-link" href="#inicio">Início</a>
       <a class="nav-link" href="#experiencia">Experiência</a>
@@ -24,6 +29,15 @@
   <main class="container py-4 flex-grow-1">
     <section class="panel" id="inicio" aria-labelledby="title-home">
       <h2 id="title-home">Início</h2>
+      <div class="col-lg-9 mb-4">
+        <p class="h4">Desenvolvedor Fullstack</p>
+        <p>Engenheiro de Software formado em Ciência da Computação (UFF), com 3 anos de experiência em desenvolvimento fullstack adquirida em projetos de PD&amp;I e estágios em startups de tecnologia.</p>
+      </div>
+      <section class="col-lg-9 mb-4" aria-labelledby="title-about">
+        <h3 class="h4" id="title-about">Sobre</h3>
+        <p>Atuo na construção de sistemas web com Node.js, Vue.js e React, no desenvolvimento de agentes de IA e pipelines de LLM com Python, sempre em times multidisciplinares e com foco em levar soluções do protótipo à produção.</p>
+        <p>Meu TCC explorou preservação de privacidade e riscos na interação com LLMs no navegador. Dele nasceu o KM2S, uma extensão publicada na Chrome Web Store que mascara dados sensíveis durante a navegação.</p>
+      </section>
     </section>
     <section class="panel" id="experiencia" aria-labelledby="title-experience">
       <h2 id="title-experience">Experiência</h2>
