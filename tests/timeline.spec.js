@@ -26,17 +26,20 @@ test('todo item tem período e entregas', async () => {
   }
 });
 
-test('o período fica à esquerda do conteúdo no desktop e acima dele no celular', async ({ page }) => {
+test('o período fica à direita do conteúdo no desktop e acima dele no celular', async ({ page }) => {
   for (const [width, sideBySide] of [[1440, true], [390, false]]) {
     await page.setViewportSize({ width, height: 900 });
 
     for (const [list, count] of [['#experiencia', 2], ['#formacao', 2], ['#certificacoes', 1]]) {
       await expect(page.locator(`${list} .entry`)).toHaveCount(count);
       for (const item of await page.locator(`${list} .entry`).all()) {
+        const entry = await item.boundingBox();
         const title = await item.getByRole('heading', { level: 3 }).boundingBox();
         const period = await item.getByTestId('period').boundingBox();
 
-        if (sideBySide) expect(period.x + period.width).toBeLessThan(title.x);
+        expect(period.x + period.width).toBeCloseTo(entry.x + entry.width, 0);
+        await expect(item.getByTestId('period')).toHaveCSS('text-align', 'right');
+        if (sideBySide) expect(period.x).toBeGreaterThan(title.x + title.width);
         else expect(period.y + period.height).toBeLessThanOrEqual(title.y);
       }
     }
