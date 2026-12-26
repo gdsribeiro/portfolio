@@ -58,7 +58,7 @@ test('a edição de vídeo mostra dois vídeos e abre os outros três com o bot�
   await expect(links).toHaveCount(2);
 });
 
-test('as miniaturas dos vídeos carregam do próprio site', async ({ page }) => {
+test('as miniaturas dos vídeos vêm do YouTube', async ({ page }) => {
   await page.goto('/#destaques');
   await page.getByRole('button', { name: 'Ver mais 3 vídeos' }).click();
   const thumbnails = page.locator('#destaques a[href*="youtube.com"] img');
@@ -68,7 +68,8 @@ test('as miniaturas dos vídeos carregam do próprio site', async ({ page }) => 
     await thumbnail.scrollIntoViewIfNeeded();
     await expect(thumbnail).toHaveJSProperty('complete', true);
     expect(await thumbnail.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);
-    expect(new URL(await thumbnail.evaluate((element) => element.src)).host).toBe(new URL(page.url()).host);
+    const video = new URL(await thumbnail.evaluate((element) => element.closest('a').href)).searchParams.get('v');
+    await expect(thumbnail).toHaveAttribute('src', `https://i.ytimg.com/vi/${video}/mqdefault.jpg`);
   }
 });
 
