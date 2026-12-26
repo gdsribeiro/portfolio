@@ -13,6 +13,7 @@ test('separa a aba Projetos em Destaques e Outros', async ({ page }) => {
   await expect(highlights.getByRole('heading', { level: 4 })).toHaveText([
     'Keep My Secrets Secret (KM2S)',
     'Bilros e Algoritmos',
+    'SARndbox: caixa de areia interativa',
   ]);
   await expect(others.getByRole('heading', { level: 4 })).toHaveCount(10);
 });
@@ -20,7 +21,7 @@ test('separa a aba Projetos em Destaques e Outros', async ({ page }) => {
 test('todos os cards de Projetos têm o formato dos de Experiência', async ({ page }) => {
   const panel = page.getByRole('region', { name: 'Projetos', exact: true });
   const cards = panel.locator('.card');
-  await expect(cards).toHaveCount(12);
+  await expect(cards).toHaveCount(13);
   const section = await panel.boundingBox();
 
   for (const card of await cards.all()) {
