@@ -7,6 +7,8 @@ const contacts = {
 };
 
 test('o footer fica no fim da tela mesmo com pouco conteúdo', async ({ page }) => {
+  // Tela mais alta que o conteúdo, para a página não ter rolagem.
+  await page.setViewportSize({ width: 1280, height: 4000 });
   await page.goto('/');
 
   const box = await page.getByRole('contentinfo').boundingBox();
