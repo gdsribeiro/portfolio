@@ -101,3 +101,60 @@ test('a tag da disciplina cabe no card em tela estreita', async ({ page }) => {
     expect(tag.x + tag.width).toBeLessThanOrEqual(box.x + box.width);
   }
 });
+
+// Cards com um só repositório: a tag acompanha a stack na mesma linha.
+const singleRepo = ['piada-pura-implementada', 'ResgatistasMQTT', 'pre-processador', 'TAD_MaxHeap', 'LancaBolinhas'];
+
+test('a tag vem depois da stack, na mesma linha', async ({ page }) => {
+  // Sem o #projetos, para a rolagem suave não mexer nas medidas.
+  await page.goto('/');
+
+  for (const title of singleRepo) {
+    const stack = await card(page, title).locator('small', { has: page.locator('img') }).boundingBox();
+    const tag = await card(page, title).getByTestId('course').boundingBox();
+
+    expect(tag.x).toBeGreaterThan(stack.x + stack.width);
+    expect(Math.abs(tag.y + tag.height / 2 - (stack.y + stack.height / 2))).toBeLessThan(6);
+  }
+});
+
+test('com dois repositórios, a tag fica no fim do card', async ({ page }) => {
+  // Sem o #projetos, para a rolagem suave não mexer nas medidas.
+  await page.goto('/');
+
+  for (const title of ['Linguagens Formais e Teoria da Computação', 'Agenda telefônica']) {
+    const last = await card(page, title).locator('p').last().boundingBox();
+    const tag = await card(page, title).getByTestId('course').boundingBox();
+
+    expect(tag.y).toBeGreaterThanOrEqual(last.y + last.height);
+  }
+});
+
+// Razão de contraste da WCAG entre duas cores "rgb(r, g, b)".
+function contrast(first, second) {
+  const luminance = (color) => {
+    const [r, g, b] = color.match(/\d+/g).slice(0, 3).map((value) => {
+      const channel = value / 255;
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const [light, dark] = [luminance(first), luminance(second)].sort((a, b) => b - a);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+test('cada disciplina tem a sua cor, com contraste legível', async ({ page }) => {
+  const colors = new Map();
+
+  for (const [title, course] of Object.entries(courses)) {
+    const [color, background] = await card(page, title).getByTestId('course').evaluate((element) => {
+      const style = getComputedStyle(element);
+      return [style.color, style.backgroundColor];
+    });
+
+    expect(contrast(color, background), course).toBeGreaterThanOrEqual(4.5);
+    if (colors.has(course)) expect(background).toBe(colors.get(course));
+    colors.set(course, background);
+  }
+  expect(new Set(colors.values()).size).toBe(colors.size);
+});
