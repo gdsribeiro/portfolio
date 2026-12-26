@@ -4,18 +4,28 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
-test('mostra as habilidades por categoria', async ({ page }) => {
+test('mostra as tecnologias com ícone em uma faixa única', async ({ page }) => {
   const skills = page.getByRole('region', { name: 'Habilidades' });
+  const list = skills.getByRole('list', { name: 'Tecnologias' });
 
-  await expect(skills.getByRole('term')).toHaveText([
-    'Linguagens',
-    'Front-end',
-    'Back-end',
-    'IA e automação',
-    'Bancos de dados',
-    'Cloud e DevOps',
-  ]);
-  await expect(skills).toContainText('TypeScript');
+  await expect(list.getByRole('listitem')).toHaveCount(24);
+  await expect(list).toContainText('TypeScript');
+  await expect(skills.getByRole('term')).toHaveCount(0);
+  for (const icon of await list.locator('img').all()) {
+    await expect(icon).toHaveJSProperty('complete', true);
+    expect(await icon.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);
+  }
+});
+
+test('a faixa se move sozinha', async ({ page }) => {
+  await expect(page.locator('.marquee-track')).toHaveCSS('animation-name', 'marquee');
+});
+
+test('a faixa fica parada e sem repetição para quem reduz movimentos', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+
+  await expect(page.locator('.marquee-track')).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.marquee ul[aria-hidden]')).toBeHidden();
 });
 
 test('mostra a formação e a certificação', async ({ page }) => {
@@ -26,16 +36,7 @@ test('mostra a formação e a certificação', async ({ page }) => {
     'Bacharelado em Ciência da Computação',
     'Técnico em Informática',
   ]);
+  await expect(education.getByRole('img', { name: 'Instituto Federal' })).toBeVisible();
+  await expect(education.getByRole('img', { name: 'UFF' })).toBeVisible();
   await expect(certifications).toContainText('MuleSoft Certified Developer');
-});
-
-test('mostra os ícones do Devicon nas tecnologias', async ({ page }) => {
-  const icons = page.getByRole('region', { name: 'Habilidades' }).locator('img');
-
-  await expect(icons).toHaveCount(24);
-  for (const icon of await icons.all()) {
-    await icon.scrollIntoViewIfNeeded();
-    await expect(icon).toHaveJSProperty('complete', true);
-    expect(await icon.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);
-  }
 });

@@ -23,3 +23,46 @@ body:has(#projetos:target) .nav-link[href="#projetos"] {
   background-color: var(--bs-nav-tabs-link-active-bg);
   border-color: var(--bs-nav-tabs-link-active-border-color);
 }
+
+// Faixa de tecnologias em loop, sem JavaScript.
+.marquee {
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+
+  ul {
+    gap: 2rem;
+    padding-right: 2rem; // mesmo espaço entre o fim de uma cópia e o início da outra
+  }
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+// Quem desativa movimentos vê a lista parada, quebrando em linhas.
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    width: auto;
+    animation: none;
+
+    ul {
+      flex-wrap: wrap;
+      row-gap: 0.75rem;
+    }
+
+    ul[aria-hidden] {
+      display: none !important;
+    }
+  }
+}
