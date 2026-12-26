@@ -1,0 +1,775 @@
+$bg: #0b1214;
+$ink: #081012; // texto sobre fundo claro
+$muted: #b4c6c8;
+$blue: #0e2f55;
+$green: #0c3f36;
+$green-dark: #0a2521;
+$line: #1f5a50;
+$ring: #178563;
+$underline: #2fbf9b;
+$accent: #2dff9e;
+
+// Contorno das tags de stack.
+$stacks: (
+  python: #5fd4ff,
+  vuejs: #4dffa6,
+  flask: #7dfff0,
+  javascript: #ffe84a,
+  rust: #ff9d5c,
+  c: #6fb7ff,
+  java: #ff8080,
+  haskell: #c9a2ff,
+  mqtt: #d79bff,
+  ai: #ff8ad8,
+);
+
+// Preenchimento das tags de disciplina.
+$courses: (
+  networks: #3da5ff,
+  distributed: #2dff9e,
+  formal: #ff5c7a,
+  programming: #ffd60a,
+  structures: #1ff0ff,
+  special: #c77dff,
+);
+
+$nav-height: 3rem;
+$narrow: 399.98px; // header compacto
+$compact-nav: 374.98px; // menu compacto
+$card-padding: clamp(1.25rem, 3vw, 2.125rem);
+
+:root {
+  // O menu é fixo: as seções param logo abaixo dele.
+  scroll-padding-top: $nav-height;
+
+  // A foto ampliada cobre a página, que não deve rolar por trás.
+  &:has(.viewer[open]) {
+    overflow: hidden;
+  }
+}
+
+body {
+  --bs-body-color: #fff; // o tema escuro do Bootstrap usa cinza
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: 'Familjen Grotesk', system-ui, sans-serif;
+  color: #fff;
+  background: $bg;
+}
+
+main {
+  flex-grow: 1;
+}
+
+// Com a fonte ampliada, uma palavra longa quebra em vez de alargar a página.
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  margin-bottom: 1.75rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+code {
+  color: inherit;
+}
+
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid $accent;
+  outline-offset: 3px;
+}
+
+// Largura única de conteúdo para todas as seções.
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(1.125rem, 4vw, 2.5rem);
+}
+
+// Header e menu
+
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// O nome cede largura aos ícones, quebrando entre palavras. Com a fonte
+// ampliada, o texto desce para baixo da foto antes de partir uma palavra.
+.identity {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.625rem, 1.2vw, 1rem);
+  min-width: min-content;
+  padding: 0.625rem 0;
+  overflow-wrap: break-word;
+
+  > div {
+    flex: 1 1 min-content;
+    min-width: 0;
+  }
+
+  @media (max-width: $narrow) {
+    gap: 8px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.125rem, 2vw, 1.625rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin: 0.1875rem 0 0;
+    font-size: clamp(0.875rem, 1.2vw, 1rem);
+    line-height: 1.2;
+    color: $muted;
+  }
+}
+
+.identity-photo {
+  width: 68px;
+  height: 68px;
+  border: 3px solid $ring;
+  border-radius: 50%;
+
+  @media (max-width: 900px) {
+    width: 52px;
+    height: 52px;
+  }
+
+  @media (max-width: $narrow) {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.contacts {
+  display: flex;
+
+  // O desenho do ícone é menor que a área de toque: a sobra entra na margem.
+  @media (max-width: $narrow) {
+    margin-right: -11px;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+    color: #fff;
+  }
+}
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: $green;
+
+  @media (max-width: $compact-nav) {
+    .wrap {
+      padding: 0 0.125rem; // o menu é centralizado: a sobra vira margem
+    }
+  }
+
+  nav {
+    display: flex;
+    gap: clamp(0.625rem, 2vw, 1.75rem);
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    overflow-x: auto;
+
+    @media (max-width: $compact-nav) {
+      gap: 0.375rem;
+      letter-spacing: -0.01em;
+    }
+  }
+
+  a {
+    height: $nav-height;
+    padding: 0.75rem 0 0.5625rem;
+    border-bottom: 3px solid transparent;
+    font-size: clamp(0.875rem, 3.75vw, 1rem);
+    font-weight: 600;
+    line-height: 1.5rem;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &[aria-current] {
+      border-bottom-color: $accent;
+    }
+
+    // A faixa corta o que passa dela, então o foco fica por dentro.
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+}
+
+// Seções
+
+.section {
+  padding: clamp(3rem, 6vw, 5.5rem) 0;
+}
+
+.section-home {
+  scroll-margin-top: 100vh; // "Início" volta ao topo da página, com o header
+  padding: clamp(2.25rem, 5vw, 4rem) 0;
+}
+
+.section-green {
+  background: $green-dark;
+}
+
+.summary {
+  max-width: 50rem;
+  margin: 0 auto;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  text-align: justify;
+  text-indent: 2em;
+  hyphens: auto;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Listas de Experiência, Formação e Certificações
+
+.entry {
+  padding: 1.75rem 0;
+  border-top: 1px solid $line;
+
+  h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.5rem;
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+
+}
+
+.deliveries {
+  margin: 0.75rem 0 1rem;
+  padding-left: 1.25rem;
+  line-height: 1.65;
+  list-style: disc;
+}
+
+.entry-period {
+  margin-top: 0.25rem;
+  color: $muted;
+  text-align: right;
+}
+
+// Em tela estreita o período segue o título e a instituição; em tela larga, vai para a direita.
+@media (min-width: 700px) {
+  .entry-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    column-gap: 2.5rem;
+    align-items: start;
+
+    > * {
+      grid-column: 1;
+    }
+
+    > .entry-period {
+      grid-area: 1 / 2 / span 3;
+    }
+  }
+}
+
+.entry-place {
+  color: $muted;
+}
+
+.entry-school {
+  margin-top: 0.5rem;
+}
+
+// Tags
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  padding: 0.25rem min(0.6875rem, 3.5vw); // em vw: cabe com a fonte ampliada
+  border: 1.5px solid;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+@each $name, $color in $stacks {
+  .tag-#{$name} {
+    color: $color;
+  }
+}
+
+.course {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.3125rem min(0.75rem, 4vw);
+  border-radius: 14px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: $ink;
+}
+
+@each $name, $color in $courses {
+  .course-#{$name} {
+    background: $color;
+  }
+}
+
+// Ícones do Devicon que somem no fundo escuro.
+.icon-white {
+  filter: brightness(0) invert(1);
+}
+
+.icon-bright {
+  filter: brightness(1.9);
+}
+
+// Links
+
+.link {
+  display: inline-block;
+  padding: 0.625rem 0;
+  font-weight: 600;
+  color: #fff;
+  text-decoration-color: $underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.link-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5625rem;
+
+  i {
+    font-size: 20px;
+  }
+}
+
+// Cards
+
+.card {
+  --bs-card-color: #fff;
+  --bs-card-border-width: 0;
+  --bs-card-border-radius: 18px;
+
+  overflow: hidden;
+
+  h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1.5625rem;
+    line-height: 1.15;
+  }
+}
+
+.card-date {
+  margin-bottom: 0.375rem;
+  font-size: 0.9375rem;
+  color: $muted;
+}
+
+.card-blue {
+  --bs-card-bg: #{$blue};
+}
+
+.card-green {
+  --bs-card-bg: #{$green};
+}
+
+// Destaques
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+
+  .card {
+    flex: 1 1 min(100%, 26.25rem);
+  }
+
+  .card-full {
+    flex-basis: 100%;
+
+    h3 {
+      font-size: 2.125rem;
+    }
+  }
+
+  .card-narrow {
+    flex: 1 1 min(100%, 17.5rem);
+  }
+
+  .card-wide {
+    flex: 2 1 min(100%, 30rem);
+  }
+
+  .card-body {
+    padding: $card-padding;
+    line-height: 1.6;
+  }
+
+  .link {
+    margin-top: 0.375rem;
+  }
+
+  p + .link {
+    margin-top: -0.5rem;
+  }
+}
+
+.card-lead {
+  max-width: 70ch;
+  margin-bottom: 1.625rem;
+  font-size: 1.0625rem;
+}
+
+.case {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.625rem), 1fr));
+  gap: 1.75rem;
+  margin-bottom: 1.375rem;
+
+  dt {
+    margin-bottom: 0.375rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.photo {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+
+  img {
+    display: block;
+    border-radius: 8px;
+  }
+}
+
+// O card corta o que passa dele, então o foco fica por dentro.
+.photo-main {
+  width: 100%;
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+  }
+
+  &:focus-visible {
+    outline: 0;
+
+    img {
+      outline: 3px solid $accent;
+      outline-offset: -3px;
+    }
+  }
+}
+
+// Mesma altura e largura livre: as fotos aparecem inteiras, sem corte.
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  padding: 0 $card-padding $card-padding;
+
+  img {
+    width: auto;
+    height: min(15.5vw, 86px);
+  }
+}
+
+.videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.25rem), 1fr));
+  gap: 1rem 1.25rem;
+  margin-top: 1rem;
+}
+
+// Sem JavaScript, todos os vídeos ficam visíveis e o botão não aparece.
+@media (scripting: enabled) {
+  .videos:has(+ .toggle[aria-expanded='false']) {
+    display: none;
+  }
+}
+
+@media (scripting: none) {
+  .toggle {
+    display: none;
+  }
+}
+
+.video {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline $underline 2px;
+    text-underline-offset: 5px;
+  }
+}
+
+.video > span:last-child {
+  flex: 1 1 6rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.video-thumb {
+  position: relative;
+  flex: 0 0 7rem;
+  max-width: 100%;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+}
+
+.video-badge {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  display: flex;
+  padding: 0.125rem 0.3125rem;
+  border-radius: 5px;
+  background: rgb(3 7 8 / 85%);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.toggle {
+  min-height: 2.75rem;
+  margin-top: 1.125rem;
+  padding: 0.5rem 1.25rem;
+  border: 1.5px solid $underline;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #fff;
+  background: transparent;
+}
+
+// Projetos
+
+.repos {
+  display: grid;
+  gap: 1.25rem;
+
+  @media (min-width: 700px) {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 1fr;
+  }
+
+  @media (min-width: 1100px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.repo-card {
+  --bs-card-bg: #{$bg};
+  --bs-card-border-width: 1px;
+  --bs-card-border-color: #{$line};
+  --bs-card-border-radius: 16px;
+
+  gap: 0.75rem;
+  padding: 1.5rem min(1.5rem, 7.5vw);
+
+  h3,
+  p {
+    margin: 0;
+  }
+
+  h3 {
+    font-size: 1.3125rem;
+    line-height: 1.2;
+  }
+
+  // Os links de um mesmo card ficam juntos.
+  .repo + .repo {
+    margin-top: -0.75rem;
+  }
+}
+
+.repo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.875rem;
+}
+
+// Faixa de tecnologias em loop, sem JavaScript.
+
+.skills {
+  padding: 2rem 0;
+  background: $blue;
+}
+
+.marquee {
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 80s linear infinite;
+
+  ul {
+    gap: 3rem;
+    padding-right: 3rem; // mesmo espaço entre o fim de uma cópia e o início da outra
+  }
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+// Quem desativa movimentos vê a lista parada, quebrando em linhas.
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    width: auto;
+    animation: none;
+
+    ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 0.75rem;
+      padding: 0 1.5rem;
+    }
+
+    ul[aria-hidden] {
+      display: none !important;
+    }
+  }
+}
+
+// Footer
+
+.site-footer {
+  padding: 2rem 0;
+  background: $blue;
+
+  .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  strong {
+    font-size: 1.25rem;
+  }
+}
+
+// Foto ampliada
+
+.viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 72px 16px 16px; // espaço do X, para ele não cobrir a foto
+  border: 0;
+  background: rgb(3 7 8 / 94%);
+
+  &[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 10px;
+  }
+}
+
+.viewer-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 20px;
+  color: $ink;
+  background: #fff;
+}

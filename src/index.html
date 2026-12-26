@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabriel Ribeiro | Portfólio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="./scss/main.scss">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="identity">
+        <img class="identity-photo" src="./assets/profile.jpg" alt="Foto de Gabriel Ribeiro" width="68" height="68">
+        <div>
+          <h1>Gabriel Ribeiro</h1>
+          <p>Desenvolvedor Fullstack</p>
+        </div>
+      </div>
+      <ul class="contacts">
+        <li><a href="https://github.com/gdsribeiro" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.linkedin.com/in/gdsribeiro" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+        <li><a href="mailto:gdsribeiro.dev@gmail.com" aria-label="E-mail" title="E-mail"><i class="bi bi-envelope" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+  </header>
+  <div class="site-nav">
+    <div class="wrap">
+      <nav aria-label="Seções">
+        <a href="#inicio">Início</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#formacao">Formação</a>
+        <a href="#destaques">Destaques</a>
+        <a href="#projetos">Projetos</a>
+      </nav>
+    </div>
+  </div>
+  <main>
+    <section class="section section-home" id="inicio" aria-labelledby="title-home">
+      <div class="wrap">
+        <h2 class="visually-hidden" id="title-home">Início</h2>
+        <div class="summary">
+          <p>Engenheiro de Software formado em Ciência da Computação (UFF), com 3 anos de experiência em desenvolvimento fullstack adquirida em projetos de PD&amp;I e estágios em startups de tecnologia.</p>
+          <p>Atuo na construção de sistemas web com Node.js, Vue.js e React, no desenvolvimento de agentes de IA e pipelines de LLM com Python, sempre em times multidisciplinares e com foco em levar soluções do protótipo à produção.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="experiencia" aria-labelledby="title-experience">
+      <div class="wrap">
+        <h2 id="title-experience">Experiência</h2>
+        <ol class="entries" aria-label="Linha do tempo">
+          <li class="entry">
+            <div class="entry-body">
+              <h3>Estágio em Engenharia de Software</h3>
+              <p class="entry-place" data-testid="place">Duranium, remoto</p>
+              <p class="entry-period" data-testid="period">março de 2025 a abril de 2026</p>
+              <ul class="deliveries" data-testid="deliveries">
+                <li>Colaborei no processo de software de produtos SaaS.</li>
+                <li>Implementei agentes de IA para processos internos, reduzindo tempo operacional e retrabalho.</li>
+                <li>Refatorei componentes críticos, melhorando legibilidade, manutenibilidade e desempenho.</li>
+                <li>Pesquisei e criei Skills para aprimorar o GenAI Coding da equipe.</li>
+              </ul>
+              <ul class="tags" aria-label="Stack" data-testid="stack">
+                <li class="tag tag-python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/python/python-original.svg" alt="" width="16" height="16">Python</li>
+                <li class="tag tag-ai">agentes de IA</li>
+              </ul>
+            </div>
+          </li>
+          <li class="entry">
+            <div class="entry-body">
+              <h3>Programador Júnior em PD&amp;I</h3>
+              <p class="entry-place" data-testid="place">UFF em parceria com a Petrobras, Rio das Ostras</p>
+              <p class="entry-period" data-testid="period">maio de 2023 a março de 2025</p>
+              <ul class="deliveries" data-testid="deliveries">
+                <li>Manutenção e suporte de um sistema de monitoramento de BOP.</li>
+                <li>Desenvolvi um catálogo de componentes para as equipes de engenharia.</li>
+                <li>Colaborei na adaptação da arquitetura para sistemas futuros.</li>
+                <li>Auxiliei na instalação do sistema em empresas parceiras.</li>
+              </ul>
+              <ul class="tags" aria-label="Stack" data-testid="stack">
+                <li class="tag tag-vuejs"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/vuejs/vuejs-original.svg" alt="" width="16" height="16">Vue.js</li>
+                <li class="tag tag-flask"><img class="icon-white" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/flask/flask-original.svg" alt="" width="16" height="16">Flask</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="section section-green" id="formacao" aria-labelledby="title-education">
+      <div class="wrap">
+        <h2 id="title-education">Formação</h2>
+        <ol class="entries">
+          <li class="entry">
+            <div class="entry-body">
+              <h3>Bacharelado em Ciência da Computação</h3>
+              <p class="entry-school" data-testid="place">Universidade Federal Fluminense (UFF)</p>
+              <p class="entry-period" data-testid="period">setembro de 2019 a julho de 2026</p>
+            </div>
+          </li>
+          <li class="entry">
+            <div class="entry-body">
+              <h3>Técnico em Informática</h3>
+              <p class="entry-school" data-testid="place">Instituto Federal do Rio de Janeiro (IFRJ)</p>
+              <p class="entry-period" data-testid="period">agosto de 2015 a dezembro de 2018</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="section" id="certificacoes" aria-labelledby="title-certifications">
+      <div class="wrap">
+        <h2 id="title-certifications">Certificações</h2>
+        <ul class="entries">
+          <li class="entry">
+            <div class="entry-body">
+              <h3>MuleSoft Certified Developer - Level 1</h3>
+              <p data-testid="place">Salesforce</p>
+              <p class="entry-period" data-testid="period">fevereiro de 2026</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="skills" aria-labelledby="title-skills">
+      <h2 class="visually-hidden" id="title-skills">Habilidades</h2>
+      <div class="marquee">
+        <div class="marquee-track">
+          <ul class="list-unstyled d-flex mb-0" aria-label="Tecnologias">
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/typescript/typescript-original.svg" alt="TypeScript" title="TypeScript" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/python/python-original.svg" alt="Python" title="Python" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img class="icon-white" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/rust/rust-original.svg" alt="Rust" title="Rust" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/react/react-original.svg" alt="React" title="React" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/vuejs/vuejs-original.svg" alt="Vue.js" title="Vue.js" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/css3/css3-original.svg" alt="CSS" title="CSS" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/sass/sass-original.svg" alt="SCSS" title="SCSS" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/streamlit/streamlit-original.svg" alt="Streamlit" title="Streamlit" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/nodejs/nodejs-original.svg" alt="Node.js" title="Node.js" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img class="icon-white" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/express/express-original.svg" alt="Express" title="Express" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/fastapi/fastapi-original.svg" alt="FastAPI" title="FastAPI" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img class="icon-white" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/flask/flask-original.svg" alt="Flask" title="Flask" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/claude/claude-original.svg" alt="Claude Code" title="Claude Code" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/n8n/n8n-original.svg" alt="N8N" title="N8N" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" title="PostgreSQL" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/redis/redis-original.svg" alt="Redis" title="Redis" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/supabase/supabase-original.svg" alt="Supabase" title="Supabase" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img class="icon-white" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/amazonwebservices/amazonwebservices-original.svg" alt="AWS" title="AWS" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/docker/docker-original.svg" alt="Docker" title="Docker" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/git/git-original.svg" alt="Git" title="Git" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img class="icon-white" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/github/github-original.svg" alt="GitHub" title="GitHub" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/linux/linux-original.svg" alt="Linux" title="Linux" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img class="icon-white" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/railway/railway-original.svg" alt="Railway" title="Railway" width="48" height="48"></li>
+          </ul>
+          <ul class="list-unstyled d-flex mb-0" aria-hidden="true">
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/typescript/typescript-original.svg" alt="TypeScript" title="TypeScript" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/python/python-original.svg" alt="Python" title="Python" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img class="icon-white" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/rust/rust-original.svg" alt="Rust" title="Rust" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/react/react-original.svg" alt="React" title="React" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/vuejs/vuejs-original.svg" alt="Vue.js" title="Vue.js" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/css3/css3-original.svg" alt="CSS" title="CSS" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/sass/sass-original.svg" alt="SCSS" title="SCSS" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/streamlit/streamlit-original.svg" alt="Streamlit" title="Streamlit" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/nodejs/nodejs-original.svg" alt="Node.js" title="Node.js" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img class="icon-white" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/express/express-original.svg" alt="Express" title="Express" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/fastapi/fastapi-original.svg" alt="FastAPI" title="FastAPI" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img class="icon-white" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/flask/flask-original.svg" alt="Flask" title="Flask" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/claude/claude-original.svg" alt="Claude Code" title="Claude Code" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/n8n/n8n-original.svg" alt="N8N" title="N8N" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" title="PostgreSQL" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/redis/redis-original.svg" alt="Redis" title="Redis" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/supabase/supabase-original.svg" alt="Supabase" title="Supabase" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img class="icon-white" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/amazonwebservices/amazonwebservices-original.svg" alt="AWS" title="AWS" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/docker/docker-original.svg" alt="Docker" title="Docker" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/git/git-original.svg" alt="Git" title="Git" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img class="icon-white" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/github/github-original.svg" alt="GitHub" title="GitHub" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/linux/linux-original.svg" alt="Linux" title="Linux" width="48" height="48"></li>
+            <li class="d-flex align-items-center"><img class="icon-white" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/railway/railway-original.svg" alt="Railway" title="Railway" width="48" height="48"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="destaques" aria-labelledby="title-highlights">
+      <div class="wrap">
+        <h2 id="title-highlights">Destaques</h2>
+        <div class="highlights">
+          <article class="card card-blue card-full" aria-labelledby="highlight-km2s">
+            <div class="card-body">
+              <p class="card-date"><span data-testid="period">2026</span></p>
+              <h3 id="highlight-km2s">Keep My Secrets Secret (KM2S)</h3>
+              <p class="card-lead">No meu Trabalho de Conclusão de Curso (TCC) em Ciência da Computação na UFF, abordei o vazamento de dados por navegadores agênticos através do treinamento de modelos.</p>
+              <dl class="case">
+                <div>
+                  <dt>Problema</dt>
+                  <dd>Muitas soluções só cobrem o dado sensível na tela, mas ele continua no código da página, acessível a scripts e outras extensões.</dd>
+                </div>
+                <div>
+                  <dt>Decisão</dt>
+                  <dd>Remover o valor do DOM enquanto está mascarado e mantê-lo em memória até ser revelado.</dd>
+                </div>
+                <div>
+                  <dt>Resultado</dt>
+                  <dd>Extensão publicada, com filtros para CPF, CNPJ, e-mail, IP e RG, filtros próprios e nenhum dado enviado a servidores.</dd>
+                </div>
+              </dl>
+              <ul class="tags" aria-label="Stack">
+                <li class="tag tag-vuejs"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/vuejs/vuejs-original.svg" alt="" width="16" height="16">Vue</li>
+              </ul>
+              <a class="link" href="https://km2s.gdsribeiro.com.br">Abrir o site do KM2S</a>
+            </div>
+          </article>
+          <article class="card card-blue card-narrow" aria-labelledby="event-ostratech">
+            <div class="card-body">
+              <p class="card-date"><span data-testid="period">junho de 2023</span></p>
+              <h3 id="event-ostratech">Organização do OstraTech</h3>
+              <p>Participei da organização do evento.</p>
+              <a class="link link-icon" href="https://www.instagram.com/ostratech_meetup/"><i class="bi bi-instagram" aria-hidden="true"></i>Instagram</a>
+              <a class="video" href="https://www.youtube.com/watch?v=2sPeZLLYi1c">
+                <span class="video-thumb"><img src="https://i.ytimg.com/vi/2sPeZLLYi1c/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video-badge"><i class="bi bi-youtube" aria-hidden="true"></i></span></span>
+                <span>1ª edição do OstraTech</span>
+              </a>
+            </div>
+          </article>
+          <article class="card card-green card-wide" aria-labelledby="event-video">
+            <div class="card-body">
+              <p class="card-date"><span data-testid="period">outubro de 2022</span>, Instituto de Ciência e Tecnologia da UFF, Rio das Ostras</p>
+              <h3 id="event-video">Edição de vídeo na Semana de Computação</h3>
+              <div class="videos">
+                <a class="video" href="https://www.youtube.com/watch?v=cQRcmdSzAig">
+                  <span class="video-thumb"><img src="https://i.ytimg.com/vi/cQRcmdSzAig/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video-badge"><i class="bi bi-youtube" aria-hidden="true"></i></span></span>
+                  <span>Minicurso “Seja Fit, Programe Funcionalmente”</span>
+                </a>
+                <a class="video" href="https://www.youtube.com/watch?v=SWyLNcCyFVs">
+                  <span class="video-thumb"><img src="https://i.ytimg.com/vi/SWyLNcCyFVs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video-badge"><i class="bi bi-youtube" aria-hidden="true"></i></span></span>
+                  <span>GIT: ferramenta GitHub</span>
+                </a>
+              </div>
+              <div class="videos" id="more-videos">
+                <a class="video" href="https://www.youtube.com/watch?v=TXCKtU_RLWY">
+                  <span class="video-thumb"><img src="https://i.ytimg.com/vi/TXCKtU_RLWY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video-badge"><i class="bi bi-youtube" aria-hidden="true"></i></span></span>
+                  <span>Impactos de projetos P&amp;D na formação de um aluno de graduação</span>
+                </a>
+                <a class="video" href="https://www.youtube.com/watch?v=5ip72Hqa50s">
+                  <span class="video-thumb"><img src="https://i.ytimg.com/vi/5ip72Hqa50s/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video-badge"><i class="bi bi-youtube" aria-hidden="true"></i></span></span>
+                  <span>Transformando “tretas” do Twitter em dados aplicando em ciência de dados</span>
+                </a>
+                <a class="video" href="https://www.youtube.com/watch?v=OYGMFuEC5Z0">
+                  <span class="video-thumb"><img src="https://i.ytimg.com/vi/OYGMFuEC5Z0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video-badge"><i class="bi bi-youtube" aria-hidden="true"></i></span></span>
+                  <span>Low-code e model-driven no desenvolvimento de software: dois lados da mesma moeda?</span>
+                </a>
+              </div>
+              <button class="toggle" type="button" aria-controls="more-videos" aria-expanded="false">Ver mais 3 vídeos</button>
+            </div>
+          </article>
+          <article class="card card-blue" aria-labelledby="project-bilros">
+            <button class="photo photo-main" type="button" aria-label="Ampliar foto: Tela do Bilros e Algoritmos com os comandos que desenham a renda"><img src="./assets/projects/bilros-2.jpg" alt="Tela do Bilros e Algoritmos com os comandos que desenham a renda" width="1200" height="675" loading="lazy"></button>
+            <div class="card-body">
+              <p class="card-date"><span data-testid="period">2022</span></p>
+              <h3 id="project-bilros">Bilros e Algoritmos</h3>
+              <p>A renda de bilros é uma renda artesanal feita sobre uma almofada, cruzando fios enrolados em pequenas peças de madeira, os bilros. Neste projeto, você cria sua própria renda de bilros escrevendo comandos, como um programador. Fiquei responsável pelo interpretador, que transforma os comandos na renda. Foi apresentado na Semana Acadêmica do IFRJ em 2022.</p>
+              <ul class="tags" aria-label="Stack">
+                <li class="tag tag-javascript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/javascript/javascript-original.svg" alt="" width="16" height="16">JavaScript</li>
+              </ul>
+              <a class="link" href="https://github.com/Diogo2550/Bilro-IFRJ">Bilro-IFRJ no GitHub</a>
+            </div>
+            <div class="thumbs">
+              <button class="photo" type="button" aria-label="Ampliar foto: Visitantes usando o Bilros e Algoritmos em um computador"><img src="./assets/projects/bilros-1.jpg" alt="Visitantes usando o Bilros e Algoritmos em um computador" width="900" height="720" loading="lazy"></button>
+              <button class="photo" type="button" aria-label="Ampliar foto: Visitantes em volta de um computador durante a apresentação"><img src="./assets/projects/bilros-3.jpg" alt="Visitantes em volta de um computador durante a apresentação" width="931" height="524" loading="lazy"></button>
+              <button class="photo" type="button" aria-label="Ampliar foto: Grupo reunido na apresentação do projeto"><img src="./assets/projects/bilros-4.jpg" alt="Grupo reunido na apresentação do projeto" width="1600" height="1200" loading="lazy"></button>
+            </div>
+          </article>
+          <article class="card card-green" aria-labelledby="project-sarndbox">
+            <button class="photo photo-main" type="button" aria-label="Ampliar foto: Equipe ao lado do pôster sobre a construção da caixa de areia"><img src="./assets/projects/sarndbox-2.jpg" alt="Equipe ao lado do pôster sobre a construção da caixa de areia" width="1032" height="774" loading="lazy"></button>
+            <div class="card-body">
+              <p class="card-date"><span data-testid="period">2018</span></p>
+              <h3 id="project-sarndbox">Construção da SARndbox</h3>
+              <p>Fui voluntário no projeto de Iniciação Científica “Construção da “SandBox” e aplicação ao ensino de Geografia”. Ajudei a configurar a caixa de areia de realidade aumentada. Um sensor Kinect lê o relevo moldado na areia, e um projetor devolve sobre ela um mapa topográfico, com cores e curvas de nível, em tempo real. A SARndbox é um software livre criado na UC Davis, a Universidade da Califórnia em Davis.</p>
+              <a class="link" href="https://www.cs.ucdavis.edu/~okreylos/ResDev/SARndbox/MainPage.html">SARndbox na UC Davis</a>
+            </div>
+            <div class="thumbs">
+              <button class="photo" type="button" aria-label="Ampliar foto: Mapa topográfico projetado sobre a caixa de areia"><img src="./assets/projects/sarndbox-1.jpg" alt="Mapa topográfico projetado sobre a caixa de areia" width="1200" height="900" loading="lazy"></button>
+              <button class="photo" type="button" aria-label="Ampliar foto: Três participantes no IFRJ de Portas Abertas 2018"><img src="./assets/projects/sarndbox-3.jpg" alt="Três participantes no IFRJ de Portas Abertas 2018" width="1280" height="847" loading="lazy"></button>
+              <button class="photo" type="button" aria-label="Ampliar foto: Duas pessoas junto à caixa de areia com o mapa projetado"><img src="./assets/projects/sarndbox-4.jpg" alt="Duas pessoas junto à caixa de areia com o mapa projetado" width="900" height="1600" loading="lazy"></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section section-green" id="projetos" aria-labelledby="title-projects">
+      <div class="wrap">
+        <h2 id="title-projects">Projetos</h2>
+        <ul class="repos" aria-label="Repositórios">
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">atualizado em 07/2026</p>
+            <h3>Keep My Secrets Secret (KM2S)</h3>
+            <p>Extensão de navegador que mascara dados sensíveis e os remove da página enquanto estão ocultos. Projeto do meu TCC na UFF.</p>
+            <div class="repo">
+              <a class="link" href="https://km2s.gdsribeiro.com.br">Site</a>
+              <ul class="tags" aria-label="Stack">
+                <li class="tag tag-vuejs"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/vuejs/vuejs-original.svg" alt="" width="16" height="16">Vue</li>
+              </ul>
+            </div>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">atualizado em 03/2025</p>
+            <h3>simple-snake-rust</h3>
+            <p>O jogo da cobrinha em Rust, feito para testar a linguagem.</p>
+            <div class="repo">
+              <a class="link" href="https://github.com/gdsribeiro/simple-snake-rust">GitHub</a>
+              <ul class="tags" aria-label="Stack">
+                <li class="tag tag-rust"><img class="icon-white" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/rust/rust-original.svg" alt="" width="16" height="16">Rust</li>
+              </ul>
+            </div>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">atualizado em 08/2024</p>
+            <h3>piada-pura-implementada</h3>
+            <p>Implementação do PIADA PURA (Protocolo Interativo de Amigos com Diversão A rodo), com cliente e servidor em C para troca de mensagens. Projeto da disciplina de Tópicos Especiais em Redes e Sistemas Distribuídos.</p>
+            <div class="repo">
+              <a class="link" href="https://github.com/gdsribeiro/piada-pura-implementada">GitHub</a>
+              <ul class="tags" aria-label="Stack">
+                <li class="tag tag-c"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/c/c-original.svg" alt="" width="16" height="16">C</li>
+              </ul>
+            </div>
+            <span class="course course-networks" data-testid="course">Tópicos Especiais em Redes e Sistemas Distribuídos</span>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">atualizado em 12/2023</p>
+            <h3>ResgatistasMQTT</h3>
+            <p>Pessoas com um celular transmitem sua geolocalização, que é exibida em um mapa. Projeto da disciplina de Sistemas Distribuídos.</p>
+            <div class="repo">
+              <a class="link" href="https://github.com/gdsribeiro/ResgatistasMQTT">GitHub</a>
+              <ul class="tags" aria-label="Stack">
+                <li class="tag tag-javascript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/javascript/javascript-original.svg" alt="" width="16" height="16">JavaScript</li>
+                <li class="tag tag-mqtt">MQTT</li>
+              </ul>
+            </div>
+            <span class="course course-distributed" data-testid="course">Sistemas Distribuídos</span>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">atualizado em 10/2023</p>
+            <h3>dadojs</h3>
+            <p>Simulação de dados em React, feita para testar a biblioteca e me desafiar a desenhar os dados só com CSS.</p>
+            <div class="repo">
+              <a class="link" href="https://github.com/gdsribeiro/dadojs">GitHub</a>
+              <ul class="tags" aria-label="Stack">
+                <li class="tag tag-javascript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/javascript/javascript-original.svg" alt="" width="16" height="16">JavaScript</li>
+              </ul>
+            </div>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">atualizado em 12/2022</p>
+            <h3>Bilro-IFRJ</h3>
+            <p>Cria renda de bilros a partir de comandos escritos, como em um programa.</p>
+            <div class="repo">
+              <a class="link" href="https://github.com/Diogo2550/Bilro-IFRJ">GitHub</a>
+              <ul class="tags" aria-label="Stack">
+                <li class="tag tag-javascript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/javascript/javascript-original.svg" alt="" width="16" height="16">JavaScript</li>
+              </ul>
+            </div>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">atualizado em 06/2022</p>
+            <h3>Linguagens Formais e Teoria da Computação</h3>
+            <p>Trabalhos da disciplina de Linguagens Formais e Teoria da Computação na UFF. Converte um autômato finito não determinístico em uma gramática regular. Converte uma gramática livre de contexto em um autômato de pilha.</p>
+            <div class="repo">
+              <a class="link" href="https://github.com/gdsribeiro/lftc-automato-gramatica">lftc-automato-gramatica</a>
+              <ul class="tags" aria-label="Stack">
+                <li class="tag tag-python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/python/python-original.svg" alt="" width="16" height="16">Python</li>
+              </ul>
+            </div>
+            <div class="repo">
+              <a class="link" href="https://github.com/gdsribeiro/lftc-GLC-AP">lftc-GLC-AP</a>
+              <ul class="tags" aria-label="Stack">
+                <li class="tag tag-python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/python/python-original.svg" alt="" width="16" height="16">Python</li>
+              </ul>
+            </div>
+            <span class="course course-formal" data-testid="course">Linguagens Formais e Teoria da Computação</span>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">atualizado em 09/2021</p>
+            <h3>Agenda telefônica</h3>
+            <p>Trabalhos da disciplina de Linguagens de Programação na UFF. Agenda telefônica em Java. A mesma agenda reimplementada em Haskell, no paradigma funcional.</p>
+            <div class="repo">
+              <a class="link" href="https://github.com/gdsribeiro/lp-agenda-telefonica">lp-agenda-telefonica</a>
+              <ul class="tags" aria-label="Stack">
+                <li class="tag tag-java"><img class="icon-bright" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/java/java-original.svg" alt="" width="16" height="16">Java</li>
+              </ul>
+            </div>
+            <div class="repo">
+              <a class="link" href="https://github.com/gdsribeiro/lp-agenda-telefonica2">lp-agenda-telefonica2</a>
+              <ul class="tags" aria-label="Stack">
+                <li class="tag tag-haskell"><img class="icon-bright" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/haskell/haskell-original.svg" alt="" width="16" height="16">Haskell</li>
+              </ul>
+            </div>
+            <span class="course course-programming" data-testid="course">Linguagens de Programação</span>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">atualizado em 08/2021</p>
+            <h3>pre-processador</h3>
+            <p>Pré-processador para C/C++ escrito em Python, que resolve <code>#include</code> e <code>#define</code> e remove comentários, espaços e quebras de linha. Trabalho da disciplina de Linguagens de Programação na UFF.</p>
+            <div class="repo">
+              <a class="link" href="https://github.com/gdsribeiro/pre-processador">GitHub</a>
+              <ul class="tags" aria-label="Stack">
+                <li class="tag tag-python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/python/python-original.svg" alt="" width="16" height="16">Python</li>
+              </ul>
+            </div>
+            <span class="course course-programming" data-testid="course">Linguagens de Programação</span>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">atualizado em 05/2021</p>
+            <h3>TAD_MaxHeap</h3>
+            <p>Tipo abstrato de dados genérico para uma max-heap em C, com um exemplo de uso com carros. Trabalho da disciplina de Estrutura de Dados.</p>
+            <div class="repo">
+              <a class="link" href="https://github.com/gdsribeiro/TAD_MaxHeap">GitHub</a>
+              <ul class="tags" aria-label="Stack">
+                <li class="tag tag-c"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/c/c-original.svg" alt="" width="16" height="16">C</li>
+              </ul>
+            </div>
+            <span class="course course-structures" data-testid="course">Estrutura de Dados</span>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">atualizado em 05/2021</p>
+            <h3>LancaBolinhas</h3>
+            <p>Jogo educacional 2D em C, com a biblioteca PIG, sobre lançamento oblíquo: o jogador ajusta o ângulo para acertar os alvos e passar de fase. Trabalho da disciplina de Tópicos Especiais em Computação na UFF.</p>
+            <div class="repo">
+              <a class="link" href="https://github.com/gdsribeiro/LancaBolinhas">GitHub</a>
+              <ul class="tags" aria-label="Stack">
+                <li class="tag tag-c"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/c/c-original.svg" alt="" width="16" height="16">C</li>
+              </ul>
+            </div>
+            <span class="course course-special" data-testid="course">Tópicos Especiais em Computação</span>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">2017</p>
+            <h3>JavaForca</h3>
+            <p>Jogo da forca em Java, feito no ensino médio.</p>
+            <div class="repo">
+              <a class="link" href="https://github.com/gdsribeiro/JavaForca">GitHub</a>
+              <ul class="tags" aria-label="Stack">
+                <li class="tag tag-java"><img class="icon-bright" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/java/java-original.svg" alt="" width="16" height="16">Java</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <strong>Gabriel Ribeiro</strong>
+      <ul class="contacts">
+        <li><a href="https://github.com/gdsribeiro" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.linkedin.com/in/gdsribeiro" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+        <li><a href="mailto:gdsribeiro.dev@gmail.com" aria-label="E-mail" title="E-mail"><i class="bi bi-envelope" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+  </footer>
+  <dialog class="viewer" aria-label="Foto ampliada">
+    <img alt="">
+    <button class="viewer-close" type="button" aria-label="Fechar" autofocus><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+  </dialog>
+</body>
+</html>

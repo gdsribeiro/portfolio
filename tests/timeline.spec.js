@@ -1,0 +1,73 @@
+import { expect, test } from '@playwright/test';
+
+// Do mais recente para o mais antigo, pela data de início.
+const titles = [
+  'Estágio em Engenharia de Software',
+  'Programador Júnior em PD&I',
+];
+
+let items;
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/#experiencia');
+  items = page.getByRole('list', { name: 'Linha do tempo' }).locator(':scope > li');
+});
+
+test('mostra só os empregos em ordem, sem classificação nem o KM2S', async () => {
+  await expect(items.getByRole('heading', { level: 3 })).toHaveText(titles);
+  await expect(items.getByTestId('type')).toHaveCount(0);
+  await expect(items.filter({ hasText: 'KM2S' })).toHaveCount(0);
+});
+
+test('todo item tem período e entregas', async () => {
+  for (let index = 0; index < titles.length; index++) {
+    await expect(items.nth(index).getByTestId('period')).toHaveText(/20\d\d/);
+    await expect(items.nth(index).getByTestId('deliveries').getByRole('listitem').first()).toBeVisible();
+  }
+});
+
+test('o período fica à direita do conteúdo no desktop e depois do título e da instituição no celular', async ({ page }) => {
+  for (const [width, sideBySide] of [[1440, true], [768, true], [390, false]]) {
+    await page.setViewportSize({ width, height: 900 });
+
+    for (const [list, count] of [['#experiencia', 2], ['#formacao', 2], ['#certificacoes', 1]]) {
+      await expect(page.locator(`${list} .entry`)).toHaveCount(count);
+      for (const item of await page.locator(`${list} .entry`).all()) {
+        const entry = await item.boundingBox();
+        const title = await item.getByRole('heading', { level: 3 }).boundingBox();
+        const period = await item.getByTestId('period').boundingBox();
+
+        expect(period.x + period.width).toBeCloseTo(entry.x + entry.width, 0);
+        await expect(item.getByTestId('period')).toHaveCSS('text-align', 'right');
+
+        if (sideBySide) {
+          expect(period.x).toBeGreaterThan(title.x + title.width);
+          continue;
+        }
+
+        const place = await item.getByTestId('place').boundingBox();
+        expect(place.y).toBeGreaterThanOrEqual(title.y + title.height);
+        expect(period.y).toBeGreaterThanOrEqual(place.y + place.height);
+
+        const deliveries = item.getByTestId('deliveries');
+        if (await deliveries.count()) {
+          expect((await deliveries.boundingBox()).y).toBeGreaterThanOrEqual(period.y + period.height);
+        }
+      }
+    }
+  }
+});
+
+test('mostra a stack de um emprego', async () => {
+  await expect(items.filter({ hasText: 'PD&I' }).getByTestId('stack')).toContainText('Vue.js');
+});
+
+test('as datas têm o mês por extenso', async ({ page }) => {
+  await expect(page.locator('.entry').getByTestId('period')).toHaveText([
+    'março de 2025 a abril de 2026',
+    'maio de 2023 a março de 2025',
+    'setembro de 2019 a julho de 2026',
+    'agosto de 2015 a dezembro de 2018',
+    'fevereiro de 2026',
+  ]);
+});

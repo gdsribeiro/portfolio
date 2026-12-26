@@ -1,10 +1,16 @@
 # Portfólio
 
-Página estática de portfólio, em português e inglês.
+Página estática de portfólio. Hoje em português; o inglês está planejado (RF12).
 
 ## Stack
 
-HTML, SCSS, Bootstrap e JavaScript. Testes com Playwright. Publicação no GitHub Pages.
+HTML, SCSS, Bootstrap e JavaScript. Build com Vite, testes com Playwright e publicação na Vercel: a `main` vai para produção, e cada PR ganha uma prévia.
+
+## Comandos
+
+- `npm run dev`: desenvolvimento, com atualização automática (http://localhost:5173)
+- `npm run build`: gera o site em `dist/`
+- `npm test`: compila e testa
 
 ## Fluxo
 
