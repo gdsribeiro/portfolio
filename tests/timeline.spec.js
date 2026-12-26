@@ -32,6 +32,19 @@ test('todo item tem período e entregas', async () => {
   }
 });
 
+test('o OstraTech tem os links do Instagram e do YouTube', async () => {
+  const event = items.filter({ hasText: 'OstraTech' });
+
+  await expect(event.getByRole('link', { name: 'Instagram' })).toHaveAttribute(
+    'href',
+    'https://www.instagram.com/ostratech_meetup/',
+  );
+  await expect(event.getByRole('link', { name: 'YouTube' })).toHaveAttribute(
+    'href',
+    'https://www.youtube.com/watch?v=2sPeZLLYi1c',
+  );
+});
+
 test('mostra a stack de um emprego e os links de um projeto', async () => {
   await expect(items.filter({ hasText: 'PD&I' }).getByTestId('stack')).toContainText('Vue.js');
   await expect(items.filter({ hasText: 'KM2S' }).getByRole('link', { name: 'Site' })).toHaveAttribute(
