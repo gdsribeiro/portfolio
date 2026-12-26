@@ -6,6 +6,8 @@ test('apresenta a SARndbox com fotos', async ({ page }) => {
   const project = page.getByRole('article', { name: 'SARndbox: caixa de areia interativa' });
 
   await expect(project).toContainText('IFRJ, campus Arraial do Cabo');
+  await expect(project).toContainText('voluntário no projeto de Iniciação Científica');
+  await expect(project).toContainText('Construção da “SandBox” e aplicação ao ensino de Geografia');
   await expect(project.getByTestId('period')).toHaveText('2018');
   await expect(project.getByRole('img')).toHaveCount(3);
   for (const image of await project.getByRole('img').all()) {
