@@ -6,6 +6,14 @@ const contacts = {
   'E-mail': 'mailto:gdsribeiro.dev@gmail.com',
 };
 
+test('o footer fica no fim da tela mesmo com pouco conteúdo', async ({ page }) => {
+  await page.goto('/');
+
+  const box = await page.getByRole('contentinfo').boundingBox();
+
+  expect(box.y + box.height).toBeCloseTo(page.viewportSize().height, 0);
+});
+
 for (const [area, role] of [['header', 'banner'], ['footer', 'contentinfo']]) {
   test(`o ${area} tem os links de contato`, async ({ page }) => {
     await page.goto('/');
