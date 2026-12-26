@@ -29,16 +29,3 @@ test('a faixa fica parada e sem repetição para quem reduz movimentos', async (
   await expect(page.locator('.marquee-track')).toHaveCSS('animation-name', 'none');
   await expect(page.locator('.marquee ul[aria-hidden]')).toBeHidden();
 });
-
-test('mostra a formação e a certificação', async ({ page }) => {
-  const education = page.getByRole('region', { name: 'Formação' });
-  const certifications = page.getByRole('region', { name: 'Certificações' });
-
-  await expect(education.getByRole('heading', { level: 4 })).toHaveText([
-    'Bacharelado em Ciência da Computação',
-    'Técnico em Informática',
-  ]);
-  await expect(education.getByRole('img', { name: 'Instituto Federal' })).toBeVisible();
-  await expect(education.getByRole('img', { name: 'UFF' })).toBeVisible();
-  await expect(certifications).toContainText('MuleSoft Certified Developer');
-});

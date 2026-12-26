@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 // A navegação é só HTML e CSS.
 test.use({ javaScriptEnabled: false });
 
-const names = ['Início', 'Experiência', 'Destaques', 'Projetos'];
+const names = ['Início', 'Experiência', 'Formação', 'Destaques', 'Projetos'];
 const section = (page, name) => page.getByRole('region', { name, exact: true });
 const menuLink = (page, name) => page.getByRole('navigation').getByRole('link', { name, exact: true });
 
@@ -38,7 +38,7 @@ test('cada botão do menu rola até a sua seção, sem esconder as outras', asyn
   }
 });
 
-for (const [hash, name] of [['inicio', 'Início'], ['experiencia', 'Experiência'], ['destaques', 'Destaques'], ['projetos', 'Projetos']]) {
+for (const [hash, name] of [['inicio', 'Início'], ['experiencia', 'Experiência'], ['formacao', 'Formação'], ['destaques', 'Destaques'], ['projetos', 'Projetos']]) {
   test(`o link direto #${hash} abre na seção ${name}`, async ({ page }) => {
     await page.goto(`/#${hash}`);
 
