@@ -1,0 +1,41 @@
+import { expect, test } from '@playwright/test';
+
+// Do mais recente para o mais antigo, pela data de início.
+const entries = [
+  ['Projeto', 'Keep My Secrets Secret (KM2S)'],
+  ['Emprego', 'Estágio em Engenharia de Software'],
+  ['Evento', 'Organização do OstraTech'],
+  ['Emprego', 'Programador Júnior em PD&I'],
+];
+
+let items;
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/#experiencia');
+  items = page.getByRole('list', { name: 'Linha do tempo' }).locator(':scope > li');
+});
+
+test('mostra os itens em ordem, identificados por tipo', async () => {
+  await expect(items).toHaveCount(entries.length);
+
+  for (const [index, [type, title]] of entries.entries()) {
+    const item = items.nth(index);
+    await expect(item.getByRole('heading', { level: 3 })).toHaveText(title);
+    await expect(item.getByTestId('type')).toHaveText(type);
+  }
+});
+
+test('todo item tem período e entregas', async () => {
+  for (let index = 0; index < entries.length; index++) {
+    await expect(items.nth(index).getByTestId('period')).toHaveText(/20\d\d/);
+    await expect(items.nth(index).getByTestId('deliveries').getByRole('listitem').first()).toBeVisible();
+  }
+});
+
+test('mostra a stack de um emprego e os links de um projeto', async () => {
+  await expect(items.filter({ hasText: 'PD&I' }).getByTestId('stack')).toContainText('Vue.js');
+  await expect(items.filter({ hasText: 'KM2S' }).getByRole('link', { name: 'Site' })).toHaveAttribute(
+    'href',
+    'https://km2s.gdsribeiro.com.br',
+  );
+});
