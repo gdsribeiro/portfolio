@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-for (const [name, count] of [['Destaques', 5], ['Projetos', 10]]) {
+for (const [name, count] of [['Destaques', 5], ['Projetos', 12]]) {
   test(`todos os cards de ${name} têm o formato dos de Experiência`, async ({ page }) => {
     await page.goto('/');
     const panel = page.getByRole('region', { name, exact: true });

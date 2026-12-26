@@ -12,10 +12,12 @@ test.beforeEach(async ({ page }) => {
 
 test('lista os repositórios em ordem, com o JavaForca por último', async () => {
   await expect(items.getByRole('heading', { level: 3 })).toHaveText([
+    'Keep My Secrets Secret (KM2S)',
     'simple-snake-rust',
     'piada-pura-implementada',
     'ResgatistasMQTT',
     'dadojs',
+    'Bilro-IFRJ',
     'Linguagens Formais e Teoria da Computação',
     'Agenda telefônica',
     'pre-processador',
@@ -45,4 +47,26 @@ test('agrupa a agenda telefônica e os trabalhos de linguagens formais', async (
     'lftc-automato-gramatica',
     'lftc-GLC-AP',
   ]);
+});
+
+test('o KM2S tem a indicação de código privado e o link do site', async () => {
+  const km2s = items.filter({ hasText: 'KM2S' });
+
+  await expect(km2s).toContainText('código privado');
+  await expect(km2s).toContainText('atualizado em 07/2026');
+  await expect(km2s).toContainText('Vue');
+  await expect(km2s.getByRole('link')).toHaveText(['Site']);
+  await expect(km2s.getByRole('link')).toHaveAttribute('href', 'https://km2s.gdsribeiro.com.br');
+});
+
+test('o Bilro-IFRJ tem data, linguagem e link para o GitHub', async () => {
+  const bilro = items.filter({ hasText: 'Bilro-IFRJ' });
+
+  await expect(bilro).toContainText('atualizado em 12/2022');
+  await expect(bilro).toContainText('JavaScript');
+  await expect(bilro.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/Diogo2550/Bilro-IFRJ');
+});
+
+test('a SARndbox não aparece em Projetos', async ({ page }) => {
+  await expect(page.locator('#projetos')).not.toContainText('SARndbox');
 });
