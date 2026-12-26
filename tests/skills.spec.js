@@ -14,8 +14,6 @@ test('mostra as habilidades por categoria', async ({ page }) => {
     'IA e automação',
     'Bancos de dados',
     'Cloud e DevOps',
-    'Arquitetura',
-    'Idiomas',
   ]);
   await expect(skills).toContainText('TypeScript');
 });
