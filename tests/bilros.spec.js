@@ -7,7 +7,7 @@ test('apresenta o projeto de renda de bilros com fotos', async ({ page }) => {
 
   await expect(project).toContainText('renda de bilros');
   await expect(project).toContainText('Semana Acadêmica do IFRJ em 2022');
-  await expect(project.getByRole('img')).toHaveCount(2);
+  await expect(project.getByRole('img')).toHaveCount(4);
   for (const image of await project.getByRole('img').all()) {
     await image.scrollIntoViewIfNeeded();
     await expect(image).toHaveJSProperty('complete', true);
