@@ -49,10 +49,10 @@ test('agrupa a agenda telefônica e os trabalhos de linguagens formais', async (
   ]);
 });
 
-test('o KM2S tem a indicação de código privado e o link do site', async () => {
+test('o KM2S tem o link do site, sem indicação de código privado', async () => {
   const km2s = items.filter({ hasText: 'KM2S' });
 
-  await expect(km2s).toContainText('código privado');
+  await expect(km2s).not.toContainText('código privado');
   await expect(km2s).toContainText('atualizado em 07/2026');
   await expect(km2s).toContainText('Vue');
   await expect(km2s.getByRole('link')).toHaveText(['Site']);
