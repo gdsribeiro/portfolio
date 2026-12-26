@@ -268,10 +268,6 @@ ul {
 // Listas de Experiência, Formação e Certificações
 
 .entry {
-  display: flex;
-  flex-direction: row-reverse; // data à direita; em tela estreita, acima
-  flex-wrap: wrap;
-  gap: 0.5rem 2.5rem;
   padding: 1.75rem 0;
   border-top: 1px solid $line;
 
@@ -294,15 +290,27 @@ ul {
 }
 
 .entry-period {
-  flex: 0 0 min(100%, 16rem);
   margin-top: 0.25rem;
   color: $muted;
-  text-align: right;
 }
 
-.entry-body {
-  flex: 1 1 22.5rem;
-  min-width: 0;
+// Em tela estreita o período segue o título e a instituição; em tela larga, vai para a direita.
+@media (min-width: 700px) {
+  .entry-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    column-gap: 2.5rem;
+    align-items: start;
+
+    > * {
+      grid-column: 1;
+    }
+
+    > .entry-period {
+      grid-area: 1 / 2 / span 3;
+      text-align: right;
+    }
+  }
 }
 
 .entry-place {
