@@ -13,5 +13,9 @@ test('apresenta o projeto de renda de bilros com fotos', async ({ page }) => {
     await expect(image).toHaveJSProperty('complete', true);
     expect(await image.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);
   }
+  await expect(project.getByRole('link', { name: 'Bilro-IFRJ' })).toHaveAttribute(
+    'href',
+    'https://github.com/Diogo2550/Bilro-IFRJ',
+  );
   await expect(page.getByRole('heading', { name: 'Repositórios' })).toHaveCount(0);
 });
