@@ -26,21 +26,20 @@ test('todo item tem período e entregas', async () => {
   }
 });
 
-test('cada experiência é um card estreito, com o período à direita do título', async ({ page }) => {
-  const section = await page.locator('#experiencia').boundingBox();
+test('o período fica à esquerda do conteúdo no desktop e acima dele no celular', async ({ page }) => {
+  for (const [width, sideBySide] of [[1440, true], [390, false]]) {
+    await page.setViewportSize({ width, height: 900 });
 
-  for (let index = 0; index < titles.length; index++) {
-    const item = items.nth(index);
-    await expect(item).toHaveClass(/\bcard\b/);
+    for (const [list, count] of [['#experiencia', 2], ['#formacao', 2], ['#certificacoes', 1]]) {
+      await expect(page.locator(`${list} .entry`)).toHaveCount(count);
+      for (const item of await page.locator(`${list} .entry`).all()) {
+        const title = await item.getByRole('heading', { level: 3 }).boundingBox();
+        const period = await item.getByTestId('period').boundingBox();
 
-    const card = await item.boundingBox();
-    const title = await item.getByRole('heading', { level: 3 }).boundingBox();
-    const period = await item.getByTestId('period').boundingBox();
-
-    expect(card.width).toBeLessThan(section.width * 0.75);
-    expect(period.x).toBeGreaterThan(title.x + title.width);
-    expect(period.y).toBeLessThan(title.y + title.height);
-    expect(card.x + card.width - (period.x + period.width)).toBeLessThan(24);
+        if (sideBySide) expect(period.x + period.width).toBeLessThan(title.x);
+        else expect(period.y + period.height).toBeLessThanOrEqual(title.y);
+      }
+    }
   }
 });
 

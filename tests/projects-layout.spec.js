@@ -1,22 +1,37 @@
 import { expect, test } from '@playwright/test';
 
-for (const [name, count] of [['Destaques', 5], ['Projetos', 12]]) {
-  test(`todos os cards de ${name} têm o formato dos de Experiência`, async ({ page }) => {
+const cardBoxes = (page) => page.locator('#projetos .card').evaluateAll((cards) => cards.map((card) => {
+  const { left, width, height } = card.getBoundingClientRect();
+  return { left: Math.round(left), size: `${Math.round(width)}x${Math.round(height)}` };
+}));
+
+for (const [width, columns] of [[1440, 3], [1024, 2], [700, 2], [390, 1]]) {
+  test(`Projetos tem ${columns} coluna(s) em ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    const panel = page.getByRole('region', { name, exact: true });
-    const cards = panel.locator('.card');
-    await expect(cards).toHaveCount(count);
-    const section = await panel.boundingBox();
+    const boxes = await cardBoxes(page);
 
-    for (const card of await cards.all()) {
-      const box = await card.boundingBox();
-      const title = await card.getByRole('heading', { level: 3 }).boundingBox();
-      const period = await card.getByTestId('period').boundingBox();
-
-      expect(box.width).toBeLessThan(section.width * 0.75);
-      expect(period.x).toBeGreaterThan(title.x + title.width);
-      expect(period.y).toBeLessThan(title.y + title.height);
-      expect(box.x + box.width - (period.x + period.width)).toBeLessThan(24);
-    }
+    expect(boxes).toHaveLength(12);
+    expect(new Set(boxes.map(({ left }) => left)).size).toBe(columns);
+    // Mesmo tamanho a partir de 700px; no celular, altura livre.
+    if (width >= 700) expect(new Set(boxes.map(({ size }) => size)).size).toBe(1);
+    else expect(new Set(boxes.map(({ size }) => size)).size).toBeGreaterThan(1);
   });
 }
+
+test('cada card segue a ordem data, nome, descrição, links com stack e disciplina', async ({ page }) => {
+  await page.goto('/');
+
+  for (const card of await page.locator('#projetos .card').all()) {
+    const order = await card.evaluate((element) => [...element.children].map((child) => {
+      if (child.dataset.testid) return child.dataset.testid;
+      return child.className === 'repo' ? 'repo' : child.localName;
+    }).join(' '));
+
+    expect(order).toMatch(/^period h3 p( repo)+( course)?$/);
+    for (const repo of await card.locator('.repo').all()) {
+      await expect(repo.getByRole('link')).toHaveCount(1);
+      await expect(repo.locator('.tag').first()).toBeVisible();
+    }
+  }
+});

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { contrast } from './helpers.js';
 
 // A lista é HTML fixo, então funciona sem JavaScript.
 test.use({ javaScriptEnabled: false });
@@ -102,37 +103,26 @@ test('a tag da disciplina cabe no card em tela estreita', async ({ page }) => {
   }
 });
 
-test('a tag fica em uma linha própria no fim do card, com o mesmo espaçamento', async ({ page }) => {
+test('a tag da disciplina fica em uma linha própria, encostada no fim do card', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   // Sem o #projetos, para a rolagem suave não mexer nas medidas.
   await page.goto('/');
 
   for (const title of Object.keys(courses)) {
-    const { isLast, gap } = await card(page, title).getByTestId('course').evaluate((tag) => {
-      const line = tag.parentElement;
+    const { isLast, bottom, gap } = await card(page, title).getByTestId('course').evaluate((tag) => {
+      const box = tag.closest('li').getBoundingClientRect();
       return {
-        isLast: line === line.parentElement.lastElementChild && line.children.length === 1,
-        gap: tag.getBoundingClientRect().top - line.previousElementSibling.getBoundingClientRect().bottom,
+        isLast: tag === tag.parentElement.lastElementChild,
+        bottom: box.bottom - tag.getBoundingClientRect().bottom,
+        gap: tag.getBoundingClientRect().top - tag.previousElementSibling.getBoundingClientRect().bottom,
       };
     });
 
     expect(isLast, title).toBe(true);
+    expect(bottom, title).toBeCloseTo(25, 0); // padding e borda do card
     expect(gap, title).toBeGreaterThanOrEqual(8);
-    expect(gap, title).toBeLessThan(13);
   }
 });
-
-// Razão de contraste da WCAG entre duas cores "rgb(r, g, b)".
-function contrast(first, second) {
-  const luminance = (color) => {
-    const [r, g, b] = color.match(/\d+/g).slice(0, 3).map((value) => {
-      const channel = value / 255;
-      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-    });
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-  const [light, dark] = [luminance(first), luminance(second)].sort((a, b) => b - a);
-  return (light + 0.05) / (dark + 0.05);
-}
 
 test('cada disciplina tem a sua cor, com contraste legível', async ({ page }) => {
   const colors = new Map();

@@ -21,7 +21,7 @@ for (const [area, role] of [['header', 'banner'], ['footer', 'contentinfo']]) {
     await page.goto('/');
 
     for (const [name, href] of Object.entries(contacts)) {
-      await expect(page.getByRole(role).getByRole('link', { name })).toHaveAttribute('href', href);
+      await expect(page.getByRole(role).getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
     }
   });
 }
