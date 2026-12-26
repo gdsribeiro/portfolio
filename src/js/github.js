@@ -1,4 +1,4 @@
-import { chosenRepos } from './repos.js';
+import { projects } from './repos.js';
 
 const API = 'https://api.github.com/users/gdsribeiro/repos?per_page=100';
 const CACHE_KEY = 'github-repos';
@@ -23,8 +23,9 @@ function element(tag, text, className = '') {
   return node;
 }
 
-function repoItem({ name, description, language, pushed_at: pushedAt, html_url: url }) {
-  const link = element('a', name, 'fw-semibold');
+// Nome, linguagem e data de um repositório.
+function repoLine({ name, language, pushed_at: pushedAt, html_url: url }) {
+  const link = element('a', name, 'fw-semibold me-2');
   link.href = url;
 
   const updated = new Date(pushedAt).toLocaleDateString('pt-BR', {
@@ -34,21 +35,38 @@ function repoItem({ name, description, language, pushed_at: pushedAt, html_url: 
   });
   const details = [language, `atualizado em ${updated}`].filter(Boolean).join(' · ');
 
-  const item = element('li', '', 'list-group-item');
-  item.append(link);
-  if (description) item.append(element('p', description, 'mb-1'));
-  item.append(element('small', details, 'd-block text-body-secondary'));
+  const line = element('div', '');
+  line.append(link, element('small', details, 'text-body-secondary'));
+  return line;
+}
+
+function projectItem({ title, description, repos }) {
+  const item = element('li', '', 'card card-body mb-3');
+  if (title) item.append(element('h3', title, 'h5'));
+  const text = description ?? repos[0].description;
+  if (text) item.append(element('p', text, 'mb-2'));
+  item.append(...repos.map(repoLine));
   return item;
 }
 
-async function showRepos() {
-  const repos = await fetchRepos();
-  const chosen = repos
-    .filter((repo) => chosenRepos.includes(repo.name))
-    .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at));
+// Do atualizado mais recentemente para o mais antigo; "isLast" vai para o fim.
+function selectProjects(allRepos) {
+  const latest = ({ repos }) => repos.map((repo) => repo.pushed_at).sort().at(-1);
 
-  document.querySelector('#repos').replaceChildren(...chosen.map(repoItem));
-  document.querySelector('#repos-fallback').hidden = chosen.length > 0;
+  return projects
+    .map((project) => ({
+      ...project,
+      repos: project.repos.flatMap((name) => allRepos.filter((repo) => repo.name === name)),
+    }))
+    .filter(({ repos }) => repos.length > 0)
+    .sort((a, b) => Boolean(a.isLast) - Boolean(b.isLast) || latest(b).localeCompare(latest(a)));
+}
+
+async function showRepos() {
+  const items = selectProjects(await fetchRepos()).map(projectItem);
+
+  document.querySelector('#repos').replaceChildren(...items);
+  document.querySelector('#repos-fallback').hidden = items.length > 0;
 }
 
 // Se falhar, o link para o perfil continua na página.
