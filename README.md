@@ -1,10 +1,10 @@
 # Portfólio
 
-Página estática de portfólio, em português e inglês.
+Página estática de portfólio. Hoje em português; o inglês está planejado (RF12).
 
 ## Stack
 
-HTML, SCSS, Bootstrap e JavaScript. Build com Vite, testes com Playwright e publicação no GitHub Pages.
+HTML, SCSS, Bootstrap e JavaScript. Build com Vite, testes com Playwright e publicação no GitHub Pages, feita automaticamente a cada push na `main`.
 
 ## Comandos
 
