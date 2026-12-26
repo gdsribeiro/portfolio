@@ -13,16 +13,16 @@ test('a seção Destaques mostra o KM2S com estudo de caso e site', async ({ pag
   await expect(highlight.getByRole('link', { name: 'Abrir o site do KM2S' })).toHaveAttribute('href', 'https://km2s.gdsribeiro.com.br');
 });
 
-test('a seção Destaques reúne os projetos e os eventos', async ({ page }) => {
+test('a seção Destaques mostra os projetos e os eventos na ordem escolhida', async ({ page }) => {
   await page.goto('/#destaques');
   const section = page.getByRole('region', { name: 'Destaques', exact: true });
 
   await expect(section.getByRole('heading', { level: 3 })).toHaveText([
     'Keep My Secrets Secret (KM2S)',
-    'Construção da SARndbox',
-    'Bilros e Algoritmos',
     'Organização do OstraTech',
     'Edição de vídeo na Semana de Computação',
+    'Bilros e Algoritmos',
+    'Construção da SARndbox',
   ]);
 });
 
@@ -93,7 +93,7 @@ test('o KM2S ocupa a largura toda, e SARndbox e Bilros têm miniaturas no fim', 
 
   expect(sarndbox.y).toBe(bilros.y);
   expect(sarndbox.width).toBeCloseTo(bilros.width, 0);
-  expect(bilros.x + bilros.width - sarndbox.x).toBeCloseTo(km2s.width, 0);
+  expect(sarndbox.x + sarndbox.width - bilros.x).toBeCloseTo(km2s.width, 0);
 
   for (const [name, thumbnails] of [['Construção da SARndbox', 3], ['Bilros e Algoritmos', 3]]) {
     const article = page.getByRole('article', { name });

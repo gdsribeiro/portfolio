@@ -26,7 +26,7 @@ test('todo item tem período e entregas', async () => {
   }
 });
 
-test('o período fica à direita do conteúdo no desktop e acima dele no celular', async ({ page }) => {
+test('o período fica à direita do conteúdo no desktop e depois do título e da instituição no celular', async ({ page }) => {
   for (const [width, sideBySide] of [[1440, true], [768, true], [390, false]]) {
     await page.setViewportSize({ width, height: 900 });
 
@@ -39,8 +39,20 @@ test('o período fica à direita do conteúdo no desktop e acima dele no celular
 
         expect(period.x + period.width).toBeCloseTo(entry.x + entry.width, 0);
         await expect(item.getByTestId('period')).toHaveCSS('text-align', 'right');
-        if (sideBySide) expect(period.x).toBeGreaterThan(title.x + title.width);
-        else expect(period.y + period.height).toBeLessThanOrEqual(title.y);
+
+        if (sideBySide) {
+          expect(period.x).toBeGreaterThan(title.x + title.width);
+          continue;
+        }
+
+        const place = await item.getByTestId('place').boundingBox();
+        expect(place.y).toBeGreaterThanOrEqual(title.y + title.height);
+        expect(period.y).toBeGreaterThanOrEqual(place.y + place.height);
+
+        const deliveries = item.getByTestId('deliveries');
+        if (await deliveries.count()) {
+          expect((await deliveries.boundingBox()).y).toBeGreaterThanOrEqual(period.y + period.height);
+        }
       }
     }
   }
