@@ -22,7 +22,7 @@ for (const [width, height] of [[360, 740], [375, 667], [576, 900], [1920, 1080],
   });
 }
 
-for (const [width, height] of [[320, 640], [360, 740], [390, 844], [667, 375]]) {
+for (const [width, height] of [[320, 640], [360, 740], [375, 667], [390, 844], [667, 375]]) {
   test(`os cinco botões do menu cabem em uma linha em ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/');
@@ -38,6 +38,13 @@ for (const [width, height] of [[320, 640], [360, 740], [390, 844], [667, 375]]) 
       rows.add(box.y);
     }
     expect(rows.size).toBe(1);
+    // A fonte muda de largura conforme o sistema, então precisa sobrar espaço.
+    const spare = await page.getByRole('navigation').evaluate((nav) => {
+      const wrap = nav.parentElement;
+      const { paddingLeft, paddingRight } = getComputedStyle(wrap);
+      return wrap.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight) - nav.scrollWidth;
+    });
+    expect(spare).toBeGreaterThanOrEqual(8);
   });
 }
 
