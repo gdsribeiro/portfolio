@@ -32,6 +32,21 @@ test('todo item tem período e entregas', async () => {
   }
 });
 
+test('cada experiência é um card, com o período à direita do título', async () => {
+  for (let index = 0; index < entries.length; index++) {
+    const item = items.nth(index);
+    await expect(item).toHaveClass(/\bcard\b/);
+
+    const card = await item.boundingBox();
+    const title = await item.getByRole('heading', { level: 3 }).boundingBox();
+    const period = await item.getByTestId('period').boundingBox();
+
+    expect(period.x).toBeGreaterThan(title.x + title.width);
+    expect(period.y).toBeLessThan(title.y + title.height);
+    expect(card.x + card.width - (period.x + period.width)).toBeLessThan(24);
+  }
+});
+
 test('o OstraTech tem os links do Instagram e do YouTube', async () => {
   const event = items.filter({ hasText: 'OstraTech' });
 
