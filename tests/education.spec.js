@@ -4,15 +4,16 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
-test('mostra a formação em lista, com os logos', async ({ page }) => {
+test('mostra a formação em lista, sem logos das instituições', async ({ page }) => {
   const education = page.getByRole('region', { name: 'Formação', exact: true });
 
   await expect(education.getByRole('heading', { level: 3 })).toHaveText([
     'Bacharelado em Ciência da Computação',
     'Técnico em Informática',
   ]);
-  await expect(education.getByRole('img', { name: 'Instituto Federal' })).toBeVisible();
-  await expect(education.getByRole('img', { name: 'UFF' })).toBeVisible();
+  await expect(education).toContainText('Universidade Federal Fluminense (UFF)');
+  await expect(education).toContainText('Instituto Federal do Rio de Janeiro (IFRJ)');
+  await expect(education.getByRole('img')).toHaveCount(0);
 });
 
 test('as certificações têm seção própria, seguida da faixa de habilidades', async ({ page }) => {
