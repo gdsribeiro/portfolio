@@ -4,7 +4,7 @@ Página estática de portfólio. Hoje em português; o inglês está planejado (
 
 ## Stack
 
-HTML, SCSS, Bootstrap e JavaScript. Build com Vite, testes com Playwright e publicação no GitHub Pages, feita automaticamente a cada push na `main`.
+HTML, SCSS, Bootstrap e JavaScript. Build com Vite, testes com Playwright e publicação na Vercel: a `main` vai para produção, e cada PR ganha uma prévia.
 
 ## Comandos
 
