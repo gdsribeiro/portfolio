@@ -5,6 +5,7 @@ const titles = [
   'Estágio em Engenharia de Software',
   'Organização do OstraTech',
   'Programador Júnior em PD&I',
+  'Edição de vídeo na Semana de Computação',
 ];
 
 let items;
@@ -60,4 +61,11 @@ test('o OstraTech tem os links do Instagram e do YouTube', async () => {
 
 test('mostra a stack de um emprego', async () => {
   await expect(items.filter({ hasText: 'PD&I' }).getByTestId('stack')).toContainText('Vue.js');
+});
+
+test('a edição de vídeo lista os cinco vídeos editados', async () => {
+  const links = items.filter({ hasText: 'Edição de vídeo' }).getByRole('link');
+
+  await expect(links).toHaveCount(5);
+  await expect(links.first()).toHaveAttribute('href', 'https://www.youtube.com/watch?v=cQRcmdSzAig');
 });
