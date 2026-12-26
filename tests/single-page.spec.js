@@ -3,6 +3,12 @@ import { expect, test } from '@playwright/test';
 // A navegação é só HTML e CSS.
 test.use({ javaScriptEnabled: false });
 
+// Sem JavaScript, a fonte que chega depois desloca um pouco o link direto.
+// Aqui ela fica de fora, para testar só a navegação em HTML e CSS.
+test.beforeEach(async ({ page }) => {
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.abort());
+});
+
 // O menu tem cinco botões; Certificações e Habilidades entram na sequência sem botão.
 const names = ['Início', 'Experiência', 'Formação', 'Destaques', 'Projetos'];
 const sections = ['Início', 'Experiência', 'Formação', 'Certificações', 'Habilidades', 'Destaques', 'Projetos'];

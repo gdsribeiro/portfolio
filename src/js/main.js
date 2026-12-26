@@ -39,6 +39,22 @@ window.addEventListener('scroll', () => {
 
 highlightByScroll();
 
+// Link direto (#projetos): a fonte do Google Fonts pode chegar depois da
+// rolagem e mudar a altura do texto, então a seção é alinhada de novo.
+const anchor = location.hash && document.getElementById(location.hash.slice(1));
+
+if (anchor) {
+  let moved = false;
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+    window.addEventListener(type, () => { moved = true; }, { once: true, passive: true });
+  }
+  window.addEventListener('load', async () => {
+    await document.fonts.ready;
+    // Se a pessoa já mexeu na página, não puxa a rolagem de volta.
+    if (!moved) anchor.scrollIntoView({ behavior: 'instant' });
+  });
+}
+
 // Fotos: abre em um <dialog>, que já cuida do Esc, do foco preso e da volta do foco.
 const viewer = document.querySelector('.viewer');
 const viewerImage = viewer.querySelector('img');

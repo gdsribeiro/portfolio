@@ -33,15 +33,6 @@ $courses: (
   special: #c77dff,
 );
 
-// Sem troca de fonte depois da primeira pintura: ela mudaria a altura do texto,
-// e os links diretos (#projetos) parariam fora do lugar.
-@font-face {
-  font-family: 'Familjen Grotesk';
-  font-weight: 400 700;
-  font-display: optional;
-  src: url('../assets/fonts/familjen-grotesk.woff2') format('woff2');
-}
-
 $nav-height: 48px;
 $card-padding: clamp(20px, 3vw, 34px);
 
