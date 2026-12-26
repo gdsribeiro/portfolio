@@ -21,7 +21,25 @@ for (const [area, role] of [['header', 'banner'], ['footer', 'contentinfo']]) {
     await page.goto('/');
 
     for (const [name, href] of Object.entries(contacts)) {
-      await expect(page.getByRole(role).getByRole('link', { name })).toHaveAttribute('href', href);
+      await expect(page.getByRole(role).getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
     }
   });
 }
+
+test('os ícones vêm do Bootstrap Icons, sem SVG escrito na página', async ({ page }) => {
+  await page.goto('/');
+
+  for (const role of ['banner', 'contentinfo']) {
+    for (const [name, icon] of [['GitHub', 'github'], ['LinkedIn', 'linkedin'], ['E-mail', 'envelope']]) {
+      const element = page.getByRole(role).getByRole('link', { name, exact: true }).locator(`i.bi-${icon}`);
+      await expect(element).toHaveAttribute('aria-hidden', 'true');
+      // A largura vem da fonte dos ícones, que pode ainda estar chegando.
+      await expect.poll(async () => (await element.boundingBox()).width).toBeGreaterThan(10);
+    }
+  }
+  await expect(page.locator('svg')).toHaveCount(0);
+  await expect.poll(() => page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts].some((font) => font.family.includes('bootstrap-icons') && font.status === 'loaded');
+  })).toBe(true);
+});

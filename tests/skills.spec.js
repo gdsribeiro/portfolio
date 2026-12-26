@@ -18,6 +18,10 @@ test('mostra as tecnologias com ícone em uma faixa única', async ({ page }) =>
   }
 });
 
+test('a faixa não tem título visível', async ({ page }) => {
+  await expect(page.getByRole('heading', { name: 'Habilidades' })).toHaveClass(/visually-hidden/);
+});
+
 test('a faixa se move sozinha', async ({ page }) => {
   await expect(page.locator('.marquee-track')).toHaveCSS('animation-name', 'marquee');
   await expect(page.locator('.marquee-track')).toHaveCSS('animation-duration', '80s');

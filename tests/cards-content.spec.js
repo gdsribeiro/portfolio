@@ -9,7 +9,7 @@ const highlights = [
 const cards = [
   ['simple-snake-rust', 'feito para testar a linguagem'],
   ['piada-pura-implementada', 'Tópicos Especiais em Redes e Sistemas Distribuídos'],
-  ['ResgatistasMQTT', 'geolocalização, que é exibida em um mapa', 'JavaScript, MQTT'],
+  ['ResgatistasMQTT', 'geolocalização, que é exibida em um mapa', 'JavaScript', 'MQTT'],
   ['dadojs', 'desenhar os dados só com CSS'],
   [
     'Linguagens Formais e Teoria da Computação',
