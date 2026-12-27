@@ -6,7 +6,8 @@ $navy: #071a30; // footer
 $ink: #081012; // texto sobre fundo claro
 $muted: #b4c6c8;
 $blue: #0e2f55;
-$green: #0c3f36;
+$blue-light: #123a66;
+$blue-dark: #0a2342;
 $line: #1f5a50;
 $ring: #178563;
 $underline: #2fbf9b;
@@ -427,14 +428,6 @@ ul {
   color: $muted;
 }
 
-.card-blue {
-  --bs-card-bg: #{$blue};
-}
-
-.card-green {
-  --bs-card-bg: #{$green};
-}
-
 // Destaques
 
 .highlights {
@@ -444,6 +437,19 @@ ul {
 
   .card {
     flex: 1 1 min(100%, 26.25rem);
+  }
+
+  // Três azuis intercalados.
+  > .card:nth-child(3n + 1) {
+    --bs-card-bg: #{$blue};
+  }
+
+  > .card:nth-child(3n + 2) {
+    --bs-card-bg: #{$blue-light};
+  }
+
+  > .card:nth-child(3n) {
+    --bs-card-bg: #{$blue-dark};
   }
 
   .card-full {

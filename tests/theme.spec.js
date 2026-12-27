@@ -111,3 +111,12 @@ test('as seções e o footer alternam os fundos escuros', async ({ page }) => {
     await expect(page.locator(selector), selector).toHaveCSS('background-color', color);
   }
 });
+
+test('os cards de Destaques intercalam três tons de azul', async ({ page }) => {
+  await page.goto('/');
+
+  const colors = await page.locator('#destaques .card').evaluateAll((cards) => cards
+    .map((card) => getComputedStyle(card).backgroundColor));
+  const [first, second, third] = ['rgb(14, 47, 85)', 'rgb(18, 58, 102)', 'rgb(10, 35, 66)'];
+  expect(colors).toEqual([first, second, third, first, second]);
+});
