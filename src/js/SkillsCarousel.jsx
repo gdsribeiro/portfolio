@@ -2,9 +2,8 @@
 import { createElement, useState } from 'https://esm.sh/react@19.3.1';
 import { createRoot } from 'https://esm.sh/react-dom@19.3.1/client?deps=react@19.3.1';
 import { skills } from '../data/skills.js';
+import { iconUrl } from '../data/tags.js';
 import { dropIcon } from './iconDrop.js';
-
-const devicon = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons';
 
 function SkillList({ falling, onDrop, ...props }) {
   return (
@@ -15,7 +14,7 @@ function SkillList({ falling, onDrop, ...props }) {
           <img
             className={[white && 'icon-white', falling.has(name) && 'icon-fallen'].filter(Boolean).join(' ') || undefined}
             onClick={(event) => onDrop(name, event.currentTarget)}
-            src={`${devicon}/${icon}/${icon}-original.svg`}
+            src={iconUrl(icon)}
             alt={name}
             title={name}
             width="48"
