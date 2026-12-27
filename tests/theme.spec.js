@@ -94,13 +94,13 @@ test('a navbar tem o mesmo fundo do header', async ({ page }) => {
 });
 
 const backgrounds = [
-  ['#inicio', 'rgba(0, 0, 0, 0)'], // o fundo do body, #0b1214
-  ['#experiencia', 'rgb(16, 25, 29)'],
-  ['#formacao', 'rgb(7, 11, 13)'],
-  ['#certificacoes', 'rgba(0, 0, 0, 0)'], // o do body
-  ['.skills', 'rgb(22, 35, 43)'],
-  ['#destaques', 'rgb(7, 11, 13)'],
-  ['#projetos', 'rgb(16, 25, 29)'],
+  ['#inicio', 'rgb(20, 32, 39)'],
+  ['#experiencia', 'rgb(5, 8, 10)'],
+  ['#formacao', 'rgb(20, 32, 39)'],
+  ['#certificacoes', 'rgb(5, 8, 10)'],
+  ['.skills', 'rgb(27, 44, 54)'],
+  ['#destaques', 'rgb(5, 8, 10)'],
+  ['#projetos', 'rgb(20, 32, 39)'],
   ['.site-footer', 'rgb(7, 26, 48)'],
 ];
 
@@ -117,6 +117,6 @@ test('os cards de Destaques intercalam três tons de azul', async ({ page }) => 
 
   const colors = await page.locator('#destaques .card').evaluateAll((cards) => cards
     .map((card) => getComputedStyle(card).backgroundColor));
-  const [first, second, third] = ['rgb(14, 47, 85)', 'rgb(18, 58, 102)', 'rgb(10, 35, 66)'];
+  const [first, second, third] = ['rgb(10, 35, 66)', 'rgb(23, 71, 125)', 'rgb(14, 47, 85)'];
   expect(colors).toEqual([first, second, third, first, second]);
 });

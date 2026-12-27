@@ -1,12 +1,12 @@
 $bg: #0b1214;
-$bg-raised: #10191d;
-$bg-deep: #070b0d;
-$bg-skills: #16232b;
+$bg-raised: #142027;
+$bg-deep: #05080a;
+$bg-skills: #1b2c36;
 $navy: #071a30; // footer
 $ink: #081012; // texto sobre fundo claro
 $muted: #b4c6c8;
 $blue: #0e2f55;
-$blue-light: #123a66;
+$blue-light: #17477d;
 $blue-dark: #0a2342;
 $line: #1f5a50;
 $ring: #178563;
@@ -251,13 +251,15 @@ ul {
   padding: clamp(2.25rem, 5vw, 4rem) 0;
 }
 
-// Fundos intercalados; as demais seções mostram o do body.
-#experiencia,
+// Fundos intercalados entre as seções.
+#inicio,
+#formacao,
 #projetos {
   background: $bg-raised;
 }
 
-#formacao,
+#experiencia,
+#certificacoes,
 #destaques {
   background: $bg-deep;
 }
@@ -441,7 +443,7 @@ ul {
 
   // Três azuis intercalados.
   > .card:nth-child(3n + 1) {
-    --bs-card-bg: #{$blue};
+    --bs-card-bg: #{$blue-dark};
   }
 
   > .card:nth-child(3n + 2) {
@@ -449,7 +451,7 @@ ul {
   }
 
   > .card:nth-child(3n) {
-    --bs-card-bg: #{$blue-dark};
+    --bs-card-bg: #{$blue};
   }
 
   .card-full {
