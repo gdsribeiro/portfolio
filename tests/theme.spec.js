@@ -97,6 +97,7 @@ const backgrounds = [
   ['#inicio', 'rgb(20, 32, 39)'],
   ['#experiencia', 'rgb(11, 18, 20)'],
   ['#formacao', 'rgb(20, 32, 39)'],
+  ['#certificacoes', 'rgb(11, 18, 20)'],
   ['.skills', 'rgb(26, 79, 140)'],
   ['#destaques', 'rgb(11, 18, 20)'],
   ['#projetos', 'rgb(20, 32, 39)'],
