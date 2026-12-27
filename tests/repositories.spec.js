@@ -33,7 +33,7 @@ test('cada item tem data, linguagem e link para o GitHub', async ({ page }) => {
 
   await expect(snake).toContainText('atualizado em 03/2025');
   await expect(snake).toContainText('Rust');
-  await expect(snake.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+  await expect(snake.getByRole('link', { name: 'simple-snake-rust no GitHub' })).toHaveAttribute(
     'href',
     'https://github.com/gdsribeiro/simple-snake-rust',
   );
@@ -50,6 +50,41 @@ test('agrupa a agenda telefônica e os trabalhos de linguagens formais', async (
   ]);
 });
 
+test('cada link de repositório mostra o nome do repositório e o ícone do GitHub', async () => {
+  const links = items.locator('a[href^="https://github.com/"]');
+
+  await expect(links).toHaveCount(13);
+  for (const link of await links.all()) {
+    const name = (await link.getAttribute('href')).split('/').at(-1);
+
+    await expect(link).toHaveText(name);
+    // O nome visível faz parte do nome acessível, que continua dizendo o destino.
+    await expect(link).toHaveAccessibleName(`${name} no GitHub`);
+    await expect(link.locator('i.bi-github')).toHaveAttribute('aria-hidden', 'true');
+  }
+});
+
+for (const font of ['100%', '200%']) {
+  test(`em 320px, com a fonte em ${font}, os nomes dos repositórios cabem nos cards`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.evaluate((size) => { document.documentElement.style.fontSize = size; }, font);
+
+    // O card esconde o que passa da borda, então a rolagem da página não basta.
+    const cut = await items.locator('.repo a').evaluateAll((links) => links
+      .filter((link) => {
+        const card = link.closest('.card');
+        const limit = card.getBoundingClientRect().right - parseFloat(getComputedStyle(card).paddingRight);
+        const range = document.createRange();
+        range.selectNodeContents(link);
+        return range.getBoundingClientRect().right > limit + 0.5;
+      })
+      .map((link) => link.textContent.trim()));
+
+    expect(cut).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  });
+}
+
 test('o KM2S tem o link do site, sem indicação de código privado', async () => {
   const km2s = items.filter({ hasText: 'KM2S' });
 
@@ -58,6 +93,7 @@ test('o KM2S tem o link do site, sem indicação de código privado', async () =
   await expect(km2s).toContainText('Vue');
   await expect(km2s.getByRole('link')).toHaveText(['Site']);
   await expect(km2s.getByRole('link')).toHaveAttribute('href', 'https://km2s.gdsribeiro.com.br');
+  await expect(km2s.locator('.bi-github')).toHaveCount(0);
 });
 
 test('o Bilros e Algoritmos tem data, linguagem e link para o GitHub', async ({ page }) => {
@@ -65,7 +101,7 @@ test('o Bilros e Algoritmos tem data, linguagem e link para o GitHub', async ({ 
 
   await expect(bilro).toContainText('atualizado em 12/2022');
   await expect(bilro).toContainText('JavaScript');
-  await expect(bilro.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/Diogo2550/Bilro-IFRJ');
+  await expect(bilro.getByRole('link', { name: 'Bilro-IFRJ no GitHub' })).toHaveAttribute('href', 'https://github.com/Diogo2550/Bilro-IFRJ');
 });
 
 test('a SARndbox não aparece em Projetos', async ({ page }) => {
