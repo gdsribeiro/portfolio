@@ -5,6 +5,7 @@ const highlights = [
   ['Keep My Secrets Secret (KM2S)', 'navegadores agênticos através do treinamento de modelos'],
   ['Bilros e Algoritmos', 'Fiquei responsável pelo interpretador'],
   ['Organização do OstraTech', 'Participei da organização do evento, gerenciei o Instagram, com posts montados no Canva, e participei da apresentação como organizador.'],
+  ['Edição de vídeo na Semana de Computação', 'Editei os vídeos abaixo, publicados no canal do Instituto de Ciência e Tecnologia da UFF.'],
 ];
 
 const cards = [
