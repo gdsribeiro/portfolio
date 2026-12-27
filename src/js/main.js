@@ -17,12 +17,22 @@ function highlightByScroll() {
 }
 
 // Depois de um clique, a rolagem suave passa por outras seções: o destaque
-// fica no botão clicado até a rolagem parar.
-let clickTimer = null;
+// fica no botão clicado até a rolagem parar. Quem avisa é o scrollend: um
+// intervalo entre eventos não basta, porque um quadro demorado também o cria.
+// Sem scrollend no navegador, ou se o clique não rolar nada, vale o tempo.
+const hasScrollEnd = 'onscrollend' in window;
+let held = false;
+let holdTimer = null;
+
+function release() {
+  clearTimeout(holdTimer);
+  held = false;
+}
 
 function holdClick() {
-  clearTimeout(clickTimer);
-  clickTimer = setTimeout(() => { clickTimer = null; }, 150);
+  held = true;
+  clearTimeout(holdTimer);
+  holdTimer = setTimeout(release, 150);
 }
 
 for (const link of links) {
@@ -33,9 +43,12 @@ for (const link of links) {
 }
 
 window.addEventListener('scroll', () => {
-  if (clickTimer) holdClick();
-  else highlightByScroll();
+  if (!held) highlightByScroll();
+  else if (hasScrollEnd) clearTimeout(holdTimer);
+  else holdClick();
 }, { passive: true });
+
+window.addEventListener('scrollend', release);
 
 highlightByScroll();
 
