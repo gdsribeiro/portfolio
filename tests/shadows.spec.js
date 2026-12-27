@@ -28,7 +28,7 @@ for (const [device, viewport] of [['desktop', { width: 1440, height: 900 }], ['c
 
     test('as miniaturas dos vídeos têm sombra com os cantos da imagem', async ({ page }) => {
       await page.goto('/');
-      const thumbs = page.locator('.video-thumb');
+      const thumbs = page.locator('a[href*="youtube.com"] .video-thumb');
 
       await expect(thumbs).toHaveCount(6);
       for (const thumb of await thumbs.all()) {
