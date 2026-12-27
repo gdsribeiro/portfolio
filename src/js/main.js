@@ -93,7 +93,7 @@ const logoRatio = logo.getAttribute('width') / logo.getAttribute('height');
 
 function fitLogo() {
   // Sem a coluna do logo (tela estreita), volta ao tamanho do CSS.
-  if (getComputedStyle(intro).paddingLeft === '0px') {
+  if (getComputedStyle(intro).paddingRight === '0px') {
     intro.style.removeProperty('--logo-width');
     return;
   }
