@@ -9,10 +9,12 @@ test.beforeEach(async ({ page }) => {
   await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.abort());
 });
 
-// O menu tem cinco botões; Certificações e Habilidades entram na sequência sem botão.
+// O menu tem cinco botões; Habilidades entra na sequência sem botão.
 const names = ['Início', 'Experiência', 'Formação', 'Destaques', 'Projetos'];
-const sections = ['Início', 'Experiência', 'Formação', 'Certificações', 'Habilidades', 'Destaques', 'Projetos'];
-const section = (page, name) => page.getByRole('region', { name, exact: true });
+const sections = ['Início', 'Experiência', 'Formação', 'Habilidades', 'Destaques', 'Projetos'];
+// O botão "Formação" leva à seção com o título completo.
+const titles = { Formação: 'Formação e certificações' };
+const section = (page, name) => page.getByRole('region', { name: titles[name] ?? name, exact: true });
 const menuLink = (page, name) => page.getByRole('navigation').getByRole('link', { name, exact: true });
 
 // A rolagem é suave, então espera a seção encostar no menu fixo.
@@ -28,7 +30,7 @@ async function expectAtTop(page, name) {
 test('mostra todas as seções em sequência', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.locator('main').getByRole('heading', { level: 2 })).toHaveText(sections);
+  await expect(page.locator('main').getByRole('heading', { level: 2 })).toHaveText(sections.map((name) => titles[name] ?? name));
   let previousBottom = 0;
   for (const name of sections) {
     await expect(section(page, name)).toBeVisible();
