@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
 const cardBoxes = (page) => page.locator('#projetos .card').evaluateAll((cards) => cards.map((card) => {
-  const { left, width, height } = card.getBoundingClientRect();
-  return { left: Math.round(left), size: `${Math.round(width)}x${Math.round(height)}` };
+  const { left, top, width, height } = card.getBoundingClientRect();
+  return { left: Math.round(left), top: Math.round(top), width: Math.round(width), height: Math.round(height) };
 }));
 
 for (const [width, columns] of [[1440, 3], [1024, 2], [700, 2], [390, 1]]) {
@@ -13,9 +13,12 @@ for (const [width, columns] of [[1440, 3], [1024, 2], [700, 2], [390, 1]]) {
 
     expect(boxes).toHaveLength(12);
     expect(new Set(boxes.map(({ left }) => left)).size).toBe(columns);
-    // Mesmo tamanho a partir de 700px; no celular, altura livre.
-    if (width >= 700) expect(new Set(boxes.map(({ size }) => size)).size).toBe(1);
-    else expect(new Set(boxes.map(({ size }) => size)).size).toBeGreaterThan(1);
+    expect(new Set(boxes.map((box) => box.width)).size).toBe(1);
+
+    // Cards da mesma linha têm a mesma altura; cada linha segue o seu conteúdo.
+    const rows = Map.groupBy(boxes, ({ top }) => top);
+    for (const row of rows.values()) expect(new Set(row.map((box) => box.height)).size).toBe(1);
+    expect(new Set(boxes.map((box) => box.height)).size).toBeGreaterThan(1);
   });
 }
 
