@@ -1,0 +1,317 @@
+{
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/amazonwebservices/amazonwebservices-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_amazonwebservices_amazonwebservices-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/c/c-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_c_c-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/claude/claude-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_claude_claude-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/css3/css3-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_css3_css3-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/docker/docker-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_docker_docker-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/express/express-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_express_express-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/fastapi/fastapi-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_fastapi_fastapi-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/flask/flask-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_flask_flask-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/git/git-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_git_git-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/github/github-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_github_github-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/haskell/haskell-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_haskell_haskell-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/java/java-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_java_java-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/javascript/javascript-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_javascript_javascript-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/n8n/n8n-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_n8n_n8n-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/nodejs/nodejs-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_nodejs_nodejs-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/postgresql/postgresql-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_postgresql_postgresql-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/python/python-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_python_python-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/react/react-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_react_react-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/redis/redis-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_redis_redis-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/rust/rust-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_rust_rust-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/sass/sass-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_sass_sass-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/streamlit/streamlit-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_streamlit_streamlit-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/supabase/supabase-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_supabase_supabase-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/typescript/typescript-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_typescript_typescript-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/vuejs/vuejs-original.svg": {
+    "file": "cdn.jsdelivr.net/gh_devicons_devicon@v2.18.0_icons_vuejs_vuejs-original.svg",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css": {
+    "file": "cdn.jsdelivr.net/npm_bootstrap-icons@1.13.2_font_bootstrap-icons.min.css",
+    "headers": {
+      "content-type": "text/css; charset=utf-8",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/fonts/bootstrap-icons.woff2?e34853135f9e39acf64315236852cd5a": {
+    "file": "cdn.jsdelivr.net/npm_bootstrap-icons@1.13.2_font_fonts_bootstrap-icons_e9dc1c47.woff2",
+    "headers": {
+      "content-type": "font/woff2",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css": {
+    "file": "cdn.jsdelivr.net/npm_bootstrap@5.3.9_dist_css_bootstrap.min.css",
+    "headers": {
+      "content-type": "text/css; charset=utf-8",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://esm.sh/react-dom@19.3.1/X-ZHJlYWN0QDE5LjMuMQ/es2022/client.mjs": {
+    "file": "esm.sh/react-dom@19.3.1_X-ZHJlYWN0QDE5LjMuMQ_es2022_client.mjs.js",
+    "headers": {
+      "content-type": "application/javascript; charset=utf-8",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://esm.sh/react-dom@19.3.1/X-ZHJlYWN0QDE5LjMuMQ/es2022/react-dom.mjs": {
+    "file": "esm.sh/react-dom@19.3.1_X-ZHJlYWN0QDE5LjMuMQ_es2022_react-dom.mjs.js",
+    "headers": {
+      "content-type": "application/javascript; charset=utf-8",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://esm.sh/react-dom@19.3.1/client?deps=react@19.3.1": {
+    "file": "esm.sh/react-dom@19.3.1_client_023c2141.js",
+    "headers": {
+      "content-type": "application/javascript; charset=utf-8",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://esm.sh/react@19.3.1": {
+    "file": "esm.sh/react@19.3.1.js",
+    "headers": {
+      "content-type": "application/javascript; charset=utf-8",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://esm.sh/react@19.3.1/es2022/react.mjs": {
+    "file": "esm.sh/react@19.3.1_es2022_react.mjs.js",
+    "headers": {
+      "content-type": "application/javascript; charset=utf-8",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://esm.sh/scheduler@%5E0.28.0?target=es2022": {
+    "file": "esm.sh/scheduler@_5E0.28.0_087e2456.js",
+    "headers": {
+      "content-type": "application/javascript; charset=utf-8",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://esm.sh/scheduler@0.28.0/es2022/scheduler.mjs": {
+    "file": "esm.sh/scheduler@0.28.0_es2022_scheduler.mjs.js",
+    "headers": {
+      "content-type": "application/javascript; charset=utf-8",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap": {
+    "file": "fonts.googleapis.com/css2_00224952.css",
+    "headers": {
+      "content-type": "text/css; charset=utf-8",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://fonts.gstatic.com/s/familjengrotesk/v11/Qw3GZR9ZHiDnImG6-NEMQ41wby8WbHQEj6M7.woff2": {
+    "file": "fonts.gstatic.com/s_familjengrotesk_v11_Qw3GZR9ZHiDnImG6-NEMQ41wby8WbHQEj6M7.woff2",
+    "headers": {
+      "content-type": "font/woff2",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://fonts.gstatic.com/s/familjengrotesk/v11/Qw3GZR9ZHiDnImG6-NEMQ41wby8WbHUEj6M7.woff2": {
+    "file": "fonts.gstatic.com/s_familjengrotesk_v11_Qw3GZR9ZHiDnImG6-NEMQ41wby8WbHUEj6M7.woff2",
+    "headers": {
+      "content-type": "font/woff2",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://fonts.gstatic.com/s/familjengrotesk/v11/Qw3GZR9ZHiDnImG6-NEMQ41wby8WbHoEjw.woff2": {
+    "file": "fonts.gstatic.com/s_familjengrotesk_v11_Qw3GZR9ZHiDnImG6-NEMQ41wby8WbHoEjw.woff2",
+    "headers": {
+      "content-type": "font/woff2",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://i.ytimg.com/vi/2sPeZLLYi1c/mqdefault.jpg": {
+    "file": "i.ytimg.com/vi_2sPeZLLYi1c_mqdefault.jpg",
+    "headers": {
+      "content-type": "image/jpeg",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://i.ytimg.com/vi/5ip72Hqa50s/mqdefault.jpg": {
+    "file": "i.ytimg.com/vi_5ip72Hqa50s_mqdefault.jpg",
+    "headers": {
+      "content-type": "image/jpeg",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://i.ytimg.com/vi/OYGMFuEC5Z0/mqdefault.jpg": {
+    "file": "i.ytimg.com/vi_OYGMFuEC5Z0_mqdefault.jpg",
+    "headers": {
+      "content-type": "image/jpeg",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://i.ytimg.com/vi/SWyLNcCyFVs/mqdefault.jpg": {
+    "file": "i.ytimg.com/vi_SWyLNcCyFVs_mqdefault.jpg",
+    "headers": {
+      "content-type": "image/jpeg",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://i.ytimg.com/vi/TXCKtU_RLWY/mqdefault.jpg": {
+    "file": "i.ytimg.com/vi_TXCKtU_RLWY_mqdefault.jpg",
+    "headers": {
+      "content-type": "image/jpeg",
+      "access-control-allow-origin": "*"
+    }
+  },
+  "https://i.ytimg.com/vi/cQRcmdSzAig/mqdefault.jpg": {
+    "file": "i.ytimg.com/vi_cQRcmdSzAig_mqdefault.jpg",
+    "headers": {
+      "content-type": "image/jpeg",
+      "access-control-allow-origin": "*"
+    }
+  }
+}
