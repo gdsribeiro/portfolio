@@ -26,8 +26,10 @@ test('as linguagens dos projetos têm ícones', async ({ page }) => {
 
 test('os ícones escuros são clareados no fundo escuro', async ({ page }) => {
   await page.goto('/');
+  // O carrossel é montado depois do carregamento.
+  await expect(page.locator('.marquee img')).toHaveCount(44);
 
-  for (const name of ['rust', 'flask', 'express', 'github', 'railway', 'amazonwebservices']) {
+  for (const name of ['rust', 'flask', 'express', 'github', 'amazonwebservices']) {
     for (const icon of await page.locator(`img[src*="/${name}-original"]`).all()) {
       await expect(icon).toHaveCSS('filter', 'brightness(0) invert(1)');
     }

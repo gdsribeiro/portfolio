@@ -680,7 +680,7 @@ ul {
   gap: 0 0.875rem;
 }
 
-// Faixa de tecnologias em loop, sem JavaScript.
+// Faixa de tecnologias em loop. O React monta a lista; a animação é só CSS.
 
 .skills {
   padding: 2rem 0;
@@ -704,6 +704,19 @@ ul {
 
 .marquee:hover .marquee-track {
   animation-play-state: paused;
+}
+
+// Espaços reservados até o carrossel montar.
+.skill-placeholder {
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+
+@media (scripting: none) {
+  .marquee-placeholder {
+    display: none !important;
+  }
 }
 
 @keyframes marquee {
