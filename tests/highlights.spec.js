@@ -118,7 +118,7 @@ const km2sIntro = (page) => page.locator('#destaques .card-full').evaluate((card
     const { top, bottom, left, right, width, height } = card.querySelector(selector).getBoundingClientRect();
     return { top, bottom, left, right, width, height };
   };
-  return { logo: rect('.card-logo'), title: rect('h3'), lead: rect('.card-lead') };
+  return { logo: rect('.card-logo'), title: rect('h3'), lead: rect('.card-lead'), date: rect('.card-date'), intro: rect('.card-intro') };
 });
 
 test('o logo do KM2S é decorativo, vem do próprio site e não entra em Projetos', async ({ page }) => {
@@ -144,9 +144,12 @@ for (const width of [768, 1440]) {
       return Math.max(Math.abs(logo.top - title.top), Math.abs(logo.bottom - lead.bottom));
     }).toBeLessThan(3);
 
-    const { logo, title, lead } = await km2sIntro(page);
-    expect(title.left).toBeGreaterThanOrEqual(logo.right);
-    expect(lead.left).toBeGreaterThanOrEqual(logo.right);
+    const { logo, title, lead, date, intro } = await km2sIntro(page);
+    expect(logo.right).toBeCloseTo(intro.right, 0);
+    expect(title.left).toBeCloseTo(date.left, 0);
+    expect(lead.left).toBeCloseTo(date.left, 0);
+    expect(title.right).toBeLessThanOrEqual(logo.left);
+    expect(lead.right).toBeLessThanOrEqual(logo.left);
     expect(logo.width / logo.height).toBeCloseTo(66 / 80.5, 1); // sem distorção
   });
 }
@@ -166,15 +169,19 @@ test('o logo do KM2S acompanha a largura quando a janela muda', async ({ page })
 
 // Em 700px o título quebraria ao lado de um logo grande: segue pequeno.
 for (const width of [390, 700]) {
-  test(`em ${width}px o logo do KM2S fica pequeno, ao lado do título`, async ({ page }) => {
+  test(`em ${width}px o logo do KM2S fica pequeno, à direita do título`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
-    const { logo, title, lead } = await km2sIntro(page);
+    const { logo, title, lead, date, intro } = await km2sIntro(page);
+    const reserved = await page.locator('#highlight-km2s').evaluate((element) => parseFloat(getComputedStyle(element).paddingRight));
 
     expect(logo.height).toBeLessThan(50);
-    expect(title.left + await page.locator('#highlight-km2s').evaluate((element) => parseFloat(getComputedStyle(element).paddingLeft))).toBeGreaterThanOrEqual(logo.right);
+    expect(logo.right).toBeCloseTo(intro.right, 0);
+    expect(logo.top).toBeCloseTo(title.top, 0);
+    expect(title.right - reserved).toBeLessThanOrEqual(logo.left);
+    expect(title.left).toBeCloseTo(date.left, 0);
+    expect(lead.left).toBeCloseTo(date.left, 0);
     expect(lead.top).toBeGreaterThanOrEqual(logo.bottom);
-    expect(lead.left).toBeCloseTo(logo.left, 0);
   });
 }
 
