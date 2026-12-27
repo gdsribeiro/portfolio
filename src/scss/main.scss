@@ -677,6 +677,22 @@ ul {
   }
 }
 
+// Linha sem miniatura: o ícone ocupa um bloco do mesmo tamanho.
+.video-thumb-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  background: $bg-soft;
+}
+
+// Linhas seguidas direto no card, fora da grade de vídeos.
+.card-body > .video + .video {
+  margin-top: 1rem;
+}
+
 .video-badge {
   position: absolute;
   right: 5px;

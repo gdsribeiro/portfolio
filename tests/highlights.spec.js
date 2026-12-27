@@ -30,13 +30,69 @@ test('o OstraTech tem o link do Instagram e a miniatura do vídeo da 1ª ediçã
   await page.goto('/#destaques');
   const event = page.getByRole('article', { name: 'Organização do OstraTech' });
 
-  await expect(event.getByRole('link', { name: 'Instagram' })).toHaveAttribute(
-    'href',
-    'https://www.instagram.com/ostratech_meetup/',
-  );
+  const instagram = event.getByRole('link', { name: 'Instagram @ostratech_meetup', exact: true });
+  await expect(instagram).toHaveAttribute('href', 'https://www.instagram.com/ostratech_meetup/');
+  await expect(instagram).toHaveText('@ostratech_meetup');
+  await expect(instagram.locator('i.bi-instagram')).toHaveAttribute('aria-hidden', 'true');
   const video = event.getByRole('link', { name: '1ª edição do OstraTech' });
   await expect(video).toHaveAttribute('href', 'https://www.youtube.com/watch?v=2sPeZLLYi1c');
   await expect(video.locator('img')).toBeVisible();
+});
+
+const ostratechRows = (page) => page.locator('article[aria-labelledby="event-ostratech"] .video').evaluateAll((rows) => rows.map((row) => {
+  const [thumb, label] = row.children;
+  const box = (element) => element.getBoundingClientRect();
+  const icon = thumb.querySelector('.bi-instagram');
+  return {
+    href: row.href,
+    thumb: { x: box(thumb).x, y: box(thumb).y, width: box(thumb).width, height: box(thumb).height, bottom: box(thumb).bottom },
+    label: { x: box(label).x, bottom: box(label).bottom },
+    top: box(row).top,
+    bottom: box(row).bottom,
+    // Distância entre o centro do ícone e o do bloco.
+    offCenter: icon && Math.hypot(box(icon).x + box(icon).width / 2 - box(thumb).x - box(thumb).width / 2,
+      box(icon).y + box(icon).height / 2 - box(thumb).y - box(thumb).height / 2),
+  };
+}));
+
+for (const [width, font] of [[1440, '100%'], [390, '100%'], [320, '100%'], [320, '200%']]) {
+  test(`em ${width}px, com a fonte em ${font}, a linha do Instagram é igual à do vídeo e vem logo abaixo`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await page.addStyleTag({ content: `:root { font-size: ${font}; }` });
+    await page.evaluate(() => document.fonts.ready);
+
+    const [video, instagram, ...others] = await ostratechRows(page);
+
+    expect(others).toEqual([]);
+    expect(video.href).toContain('youtube.com');
+    expect(instagram.href).toContain('instagram.com');
+    expect(instagram.thumb.x).toBeCloseTo(video.thumb.x, 0);
+    expect(instagram.thumb.width).toBeCloseTo(video.thumb.width, 0);
+    expect(instagram.thumb.height).toBeCloseTo(video.thumb.height, 0);
+    expect(instagram.label.x).toBeCloseTo(video.label.x, 0);
+    expect(instagram.top).toBeGreaterThan(video.bottom);
+    expect(instagram.top - video.bottom).toBeLessThan(24 * parseFloat(font) / 100);
+    expect(instagram.offCenter).toBeLessThan(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
+
+test('o bloco do Instagram tem os cantos da miniatura, fundo escuro e o mesmo destaque do vídeo', async ({ page }) => {
+  await page.goto('/#destaques');
+  const event = page.getByRole('article', { name: 'Organização do OstraTech' });
+  const instagram = event.getByRole('link', { name: 'Instagram @ostratech_meetup' });
+
+  const block = instagram.locator('.video-thumb');
+  await expect(block).toHaveCSS('border-radius', '8px');
+  await expect(block).toHaveCSS('background-color', 'rgb(11, 18, 20)');
+
+  for (const link of [event.getByRole('link', { name: '1ª edição do OstraTech' }), instagram]) {
+    await link.hover();
+    await expect(link).toHaveCSS('text-decoration-line', 'underline');
+    await expect(link).toHaveCSS('text-decoration-color', 'rgb(47, 191, 155)');
+    await expect(link).toHaveCSS('color', 'rgb(255, 255, 255)');
+  }
 });
 
 test('a edição de vídeo mostra dois vídeos e abre os outros três com o botão', async ({ page }) => {
