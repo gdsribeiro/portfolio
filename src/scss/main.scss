@@ -265,7 +265,7 @@ ul {
 .summary {
   max-width: 50rem;
   margin: 0 auto;
-  font-size: 1.125rem;
+  font-size: 1.5rem;
   line-height: 1.65;
   text-align: justify;
   text-indent: 2em;
@@ -498,8 +498,8 @@ ul {
 }
 
 // Logo do KM2S, à direita: pequeno ao lado do título e, quando sobra largura, ocupando a
-// altura do título mais o parágrafo. A largura vem do main.js, que mede o
-// texto; fora do fluxo, o logo não interfere nessa medida.
+// altura do título mais o parágrafo, no meio do espaço entre o texto e a borda do card.
+// As duas medidas vêm do main.js; fora do fluxo, o logo não interfere nelas.
 .card-intro {
   container-type: inline-size;
 }
@@ -528,9 +528,14 @@ ul {
       padding-right: 0;
     }
 
+    // Do fim do texto até a borda do card; as margens automáticas centralizam.
+    // Sem JavaScript, o texto termina onde acaba a coluna dele.
     .card-logo {
+      left: var(--text-width, calc(100% - var(--logo-width, 5.5rem) - 1.5rem));
+      right: calc(-1 * #{$card-padding});
       width: var(--logo-width, 5.5rem);
       height: auto;
+      margin: 0 auto;
     }
   }
 }
