@@ -118,7 +118,13 @@ const km2sIntro = (page) => page.locator('#destaques .card-full').evaluate((card
     const { top, bottom, left, right, width, height } = card.querySelector(selector).getBoundingClientRect();
     return { top, bottom, left, right, width, height };
   };
-  return { logo: rect('.card-logo'), title: rect('h3'), lead: rect('.card-lead'), date: rect('.card-date'), intro: rect('.card-intro') };
+  // Onde as letras terminam, não a caixa: é o que se vê ao lado do logo.
+  const range = document.createRange();
+  const textRight = Math.max(...[...card.querySelectorAll('h3, .card-lead')].flatMap((element) => {
+    range.selectNodeContents(element);
+    return [...range.getClientRects()].map((line) => line.right);
+  }));
+  return { logo: rect('.card-logo'), title: rect('h3'), lead: rect('.card-lead'), date: rect('.card-date'), intro: rect('.card-intro'), textRight, cardRight: card.getBoundingClientRect().right };
 });
 
 test('o logo do KM2S é decorativo, vem do próprio site e não entra em Projetos', async ({ page }) => {
@@ -144,13 +150,26 @@ for (const width of [768, 1440]) {
       return Math.max(Math.abs(logo.top - title.top), Math.abs(logo.bottom - lead.bottom));
     }).toBeLessThan(3);
 
-    const { logo, title, lead, date, intro } = await km2sIntro(page);
-    expect(logo.right).toBeCloseTo(intro.right, 0);
+    const { logo, title, lead, date, textRight } = await km2sIntro(page);
     expect(title.left).toBeCloseTo(date.left, 0);
     expect(lead.left).toBeCloseTo(date.left, 0);
-    expect(title.right).toBeLessThanOrEqual(logo.left);
-    expect(lead.right).toBeLessThanOrEqual(logo.left);
+    expect(textRight).toBeLessThanOrEqual(logo.left); // a caixa do título pode passar por baixo
     expect(logo.width / logo.height).toBeCloseTo(66 / 80.5, 1); // sem distorção
+  });
+}
+
+for (const width of [768, 1024, 1440, 1920]) {
+  test(`em ${width}px o logo do KM2S fica no meio do espaço entre o texto e a borda`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+
+    await expect.poll(async () => {
+      const { logo, textRight, cardRight } = await km2sIntro(page);
+      return Math.abs((logo.left - textRight) - (cardRight - logo.right));
+    }).toBeLessThan(2);
+
+    const { logo, textRight } = await km2sIntro(page);
+    expect(logo.left).toBeGreaterThan(textRight);
   });
 }
 
