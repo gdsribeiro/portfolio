@@ -139,3 +139,14 @@ test('cada disciplina tem a sua cor, com contraste legível', async ({ page }) =
   }
   expect(new Set(colors.values()).size).toBe(colors.size);
 });
+
+test('a tag da disciplina usa uma fonte menor que a das tags de stack', async ({ page }) => {
+  const size = (locator) => locator.evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
+  const resgatistas = card(page, 'ResgatistasMQTT');
+
+  const course = await size(resgatistas.getByTestId('course'));
+  const stack = await size(resgatistas.getByRole('listitem').filter({ hasText: 'MQTT' }));
+
+  expect(course).toBe(12);
+  expect(course).toBeLessThan(stack);
+});
