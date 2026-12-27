@@ -49,14 +49,13 @@ const ostratechRows = (page) => page.locator('article[aria-labelledby="event-ost
     label: { x: box(label).x, bottom: box(label).bottom },
     top: box(row).top,
     bottom: box(row).bottom,
-    // Distância entre o centro do ícone e o do bloco.
-    offCenter: icon && Math.hypot(box(icon).x + box(icon).width / 2 - box(thumb).x - box(thumb).width / 2,
-      box(icon).y + box(icon).height / 2 - box(thumb).y - box(thumb).height / 2),
+    // Distância, na horizontal, entre o centro do ícone e o da coluna.
+    offCenter: icon && Math.abs(box(icon).x + box(icon).width / 2 - box(thumb).x - box(thumb).width / 2),
   };
 }));
 
 for (const [width, font] of [[1440, '100%'], [390, '100%'], [320, '100%'], [320, '200%']]) {
-  test(`em ${width}px, com a fonte em ${font}, a linha do Instagram é igual à do vídeo e vem logo abaixo`, async ({ page }) => {
+  test(`em ${width}px, com a fonte em ${font}, a linha do Instagram se alinha à do vídeo e vem logo abaixo`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
     await page.addStyleTag({ content: `:root { font-size: ${font}; }` });
@@ -69,7 +68,7 @@ for (const [width, font] of [[1440, '100%'], [390, '100%'], [320, '100%'], [320,
     expect(instagram.href).toContain('instagram.com');
     expect(instagram.thumb.x).toBeCloseTo(video.thumb.x, 0);
     expect(instagram.thumb.width).toBeCloseTo(video.thumb.width, 0);
-    expect(instagram.thumb.height).toBeCloseTo(video.thumb.height, 0);
+    expect(instagram.thumb.height).toBeLessThan(video.thumb.height); // sem a altura de miniatura
     expect(instagram.label.x).toBeCloseTo(video.label.x, 0);
     expect(instagram.top).toBeGreaterThan(video.bottom);
     expect(instagram.top - video.bottom).toBeLessThan(24 * parseFloat(font) / 100);
@@ -78,14 +77,15 @@ for (const [width, font] of [[1440, '100%'], [390, '100%'], [320, '100%'], [320,
   });
 }
 
-test('o bloco do Instagram tem os cantos da miniatura, fundo escuro e o mesmo destaque do vídeo', async ({ page }) => {
+test('o Instagram mostra só o ícone, sem bloco nem sombra, com o mesmo destaque do vídeo', async ({ page }) => {
   await page.goto('/#destaques');
   const event = page.getByRole('article', { name: 'Organização do OstraTech' });
   const instagram = event.getByRole('link', { name: 'Instagram @ostratech_meetup' });
 
-  const block = instagram.locator('.video-thumb');
-  await expect(block).toHaveCSS('border-radius', '8px');
-  await expect(block).toHaveCSS('background-color', 'rgb(11, 18, 20)');
+  await expect(instagram.locator('.video-thumb')).toHaveCount(0);
+  const column = instagram.locator('.video-icon');
+  await expect(column).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(column).toHaveCSS('box-shadow', 'none');
 
   for (const link of [event.getByRole('link', { name: '1ª edição do OstraTech' }), instagram]) {
     await link.hover();

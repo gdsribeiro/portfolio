@@ -698,15 +698,12 @@ ul {
   }
 }
 
-// Linha sem miniatura: o ícone ocupa um bloco do mesmo tamanho.
-.video-thumb-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 16 / 9;
-  border-radius: 8px;
+// Linha sem miniatura: o ícone fica em uma coluna da mesma largura, e os textos se alinham.
+.video-icon {
+  flex: 0 0 7rem;
+  max-width: 100%;
   font-size: 1.5rem;
-  background: $bg-soft;
+  text-align: center;
 }
 
 // Linhas seguidas direto no card, fora da grade de vídeos.
