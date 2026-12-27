@@ -38,6 +38,20 @@ for (const [device, viewport] of [['desktop', { width: 1440, height: 900 }], ['c
       }
     });
 
+    test('as miniaturas das fotos têm sombra com os cantos da imagem, e a foto do topo não', async ({ page }) => {
+      await page.goto('/');
+      const thumbs = page.locator('#destaques .thumbs img');
+
+      await expect(thumbs).toHaveCount(6);
+      for (const thumb of await thumbs.all()) {
+        await expect(thumb).toHaveCSS('box-shadow', thumbShadow);
+        await expect(thumb).toHaveCSS('border-radius', '8px');
+      }
+      for (const photo of await page.locator('.photo-main img').all()) {
+        await expect(photo).toHaveCSS('box-shadow', 'none');
+      }
+    });
+
     test('os cards de Projetos têm brilho verde', async ({ page }) => {
       await page.goto('/');
 
@@ -53,12 +67,24 @@ test('nenhum outro elemento ganha sombra', async ({ page }) => {
   await page.waitForLoadState('networkidle');
 
   const others = await page.locator('body *').evaluateAll((elements) => elements
-    .filter((element) => !element.matches('.highlights .card, .video-thumb, .repo-card'))
+    .filter((element) => !element.matches('.highlights .card, .video-thumb, .thumbs img, .repo-card'))
     .filter((element) => [null, '::before', '::after']
       .some((pseudo) => getComputedStyle(element, pseudo).boxShadow !== 'none'))
     .map((element) => element.outerHTML.slice(0, 80)));
 
   expect(others).toEqual([]);
+});
+
+test('o foco continua visível nas miniaturas das fotos', async ({ page }) => {
+  await page.goto('/');
+  const button = page.locator('#destaques .thumbs button').first();
+  await button.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+
+  await expect(button).toBeFocused();
+  await expect(button).toHaveCSS('outline-style', 'solid');
+  await expect(button).toHaveCSS('outline-color', 'rgb(45, 255, 158)');
 });
 
 test('os cards não reagem ao passar o mouse', async ({ page }) => {

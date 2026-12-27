@@ -51,7 +51,7 @@ $compact-nav: 374.98px; // menu compacto
 $card-padding: clamp(1.25rem, 3vw, 2.125rem);
 $thumb-radius: 8px;
 
-// Profundidade: só cards de Destaques, miniaturas dos vídeos e cards de Projetos.
+// Profundidade: só cards de Destaques, miniaturas (vídeos e fotos) e cards de Projetos.
 $highlight-shadow: 0 2px 4px rgb(0 0 0 / 45%), 0 8px 20px rgb(0 0 0 / 40%);
 $highlight-edge: inset 0 1px 0 rgb(255 255 255 / 9%); // fio de luz no topo
 $thumb-shadow: 0 2px 6px rgb(0 0 0 / 45%);
@@ -602,7 +602,7 @@ ul {
 
   img {
     display: block;
-    border-radius: 8px;
+    border-radius: $thumb-radius;
   }
 }
 
@@ -636,6 +636,7 @@ ul {
   img {
     width: auto;
     height: min(15.5vw, 86px);
+    box-shadow: $thumb-shadow;
   }
 }
 
