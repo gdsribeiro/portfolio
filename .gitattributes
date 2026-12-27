@@ -1,0 +1,4 @@
+# Cópias do CDN: bytes exatos, senão o integrity do Bootstrap não confere.
+tests/cdn/** -text
+# No diff do PR, o GitHub recolhe os arquivos baixados; o manifest fica aberto.
+tests/cdn/*/** linguist-generated
