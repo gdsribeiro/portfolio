@@ -746,6 +746,15 @@ ul {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 0.875rem;
+
+  // Nomes longos de repositório quebram em vez de sair do card.
+  .link {
+    overflow-wrap: anywhere;
+
+    i {
+      flex-shrink: 0;
+    }
+  }
 }
 
 // Faixa de tecnologias em loop. O React monta a lista; a animação é só CSS.
