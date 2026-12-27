@@ -117,6 +117,6 @@ test('os cards de Destaques intercalam três tons de azul', async ({ page }) => 
 
   const colors = await page.locator('#destaques .card').evaluateAll((cards) => cards
     .map((card) => getComputedStyle(card).backgroundColor));
-  const [first, second, third] = ['rgb(10, 35, 66)', 'rgb(23, 71, 125)', 'rgb(14, 47, 85)'];
+  const [first, second, third] = ['rgb(6, 26, 51)', 'rgb(26, 79, 140)', 'rgb(17, 56, 96)'];
   expect(colors).toEqual([first, second, third, first, second]);
 });
