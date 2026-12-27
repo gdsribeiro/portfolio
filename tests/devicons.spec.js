@@ -26,7 +26,8 @@ test('as linguagens dos projetos têm ícones', async ({ page }) => {
 
 test('os ícones escuros são clareados no fundo escuro', async ({ page }) => {
   await page.goto('/');
-  // O carrossel é montado depois do carregamento.
+  // O carrossel é montado quando a faixa chega perto da tela.
+  await page.locator('.marquee').scrollIntoViewIfNeeded();
   await expect(page.locator('.marquee img')).toHaveCount(44);
 
   for (const name of ['rust', 'flask', 'express', 'github', 'amazonwebservices']) {

@@ -50,6 +50,9 @@ if (anchor) {
   }
   window.addEventListener('load', async () => {
     await document.fonts.ready;
+    // A rolagem suave do navegador até a seção pode estar em andamento, e
+    // alinhar no mesmo quadro para no lugar errado: espera dois quadros.
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     // Se a pessoa já mexeu na página, não puxa a rolagem de volta.
     if (!moved) anchor.scrollIntoView({ behavior: 'instant' });
   });
