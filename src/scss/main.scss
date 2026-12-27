@@ -333,6 +333,20 @@ ul {
   margin-top: 0.5rem;
 }
 
+.entry-thesis {
+  margin-top: 0.75rem;
+  line-height: 1.65;
+}
+
+.entry-link {
+  justify-self: start; // só o texto é clicável, não a coluna inteira
+}
+
+// O link do TCC para no topo do card, e não no título, para mostrar a data.
+#highlight-km2s {
+  scroll-margin-top: calc(#{$card-padding} + 2.5rem);
+}
+
 // Tags
 
 .tags {
