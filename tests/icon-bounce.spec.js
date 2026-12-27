@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 const region = (page) => page.getByRole('region', { name: 'Habilidades' });
 // As duas cópias da lista, para o loop.
 const icons = (page, name) => page.locator(`.marquee img[alt="${name}"]`);
-const bouncing = (page) => page.locator('.skills .icon-bounce-layer img');
+const bouncing = (page) => page.locator('.icon-bounce-layer img');
 
 const pageSize = (page) => page.evaluate(() => {
   const { scrollWidth, scrollHeight } = document.documentElement;
@@ -24,8 +24,7 @@ async function openCarousel(page) {
 }
 
 async function click(page, name) {
-  await page.locator('.marquee').hover(); // pausa a faixa
-  await icons(page, name).first().click();
+  await icons(page, name).first().click({ force: true }); // a faixa não para de andar
 }
 
 test('o ícone clicado quica, some e volta à faixa', async ({ page }) => {
@@ -52,34 +51,36 @@ test('o ícone clicado quica, some e volta à faixa', async ({ page }) => {
 });
 
 for (const width of [390, 1440]) {
-  test(`em ${width}px o ícone quica sem sair da faixa e some no chão dela`, async ({ page }) => {
+  test(`em ${width}px o ícone bate uma vez no chão da faixa e segue até o fim da página`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await openCarousel(page);
 
     await click(page, 'JavaScript');
 
     // Percorre a animação quadro a quadro, sem depender do relógio.
-    const frames = await bouncing(page).evaluate((img) => {
+    const { frames, pageBottom } = await bouncing(page).evaluate((img) => {
       const animation = img.getAnimations()[0];
       animation.pause();
-      const strip = document.querySelector('.skills').getBoundingClientRect();
+      const strip = document.querySelector('.skills');
       const end = animation.effect.getComputedTiming().endTime;
-      return Array.from({ length: 400 }, (_, index) => {
-        animation.currentTime = (end * index) / 400;
-        const box = img.getBoundingClientRect();
-        return { above: box.top - strip.top, below: strip.bottom - box.bottom, opacity: Number(getComputedStyle(img).opacity) };
-      });
+      return {
+        pageBottom: document.documentElement.scrollHeight,
+        frames: Array.from({ length: 1000 }, (_, index) => {
+          animation.currentTime = (end * index) / 1000;
+          const box = img.getBoundingClientRect();
+          return { top: box.top + scrollY, below: strip.getBoundingClientRect().bottom - box.bottom };
+        }),
+      };
     });
 
-    expect(Math.min(...frames.map(({ above }) => above))).toBeGreaterThanOrEqual(0);
-    expect(Math.min(...frames.map(({ below }) => below))).toBeGreaterThanOrEqual(-0.5);
-    // Cada vez que chega ao chão conta uma batida.
-    const landings = frames.filter(({ below }, index) => below < 2 && frames[index - 1]?.below >= 2);
-    expect(landings.length).toBeGreaterThanOrEqual(3);
-    expect(frames.at(-1).below).toBeLessThan(1);
-    expect(frames.at(-1).opacity).toBeLessThan(0.1);
+    // A batida: desce até o chão da faixa e volta a subir. Só acontece uma vez.
+    const turns = frames.filter(({ top }, index) => index > 0 && index < frames.length - 1
+      && top > frames[index - 1].top && top >= frames[index + 1].top);
+    expect(turns).toHaveLength(1);
+    expect(Math.abs(turns[0].below)).toBeLessThan(3);
+    expect(frames.at(-1).top).toBeGreaterThan(pageBottom - 60);
 
-    await bouncing(page).evaluate((img) => img.getAnimations()[0].play());
+    await bouncing(page).evaluate((img) => img.getAnimations()[0].finish());
     await expect(bouncing(page)).toHaveCount(0);
   });
 }
@@ -90,7 +91,7 @@ test('ícones diferentes quicam ao mesmo tempo, sem repetir o que já saiu do lu
   await click(page, 'JavaScript');
   await click(page, 'TypeScript');
   // O lugar vazio não solta um segundo ícone.
-  await icons(page, 'JavaScript').first().click();
+  await icons(page, 'JavaScript').first().click({ force: true });
 
   await expect(bouncing(page)).toHaveCount(2);
 });
@@ -99,8 +100,35 @@ test('nada acontece para quem reduz movimentos', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openCarousel(page);
 
-  await icons(page, 'JavaScript').first().click();
+  await icons(page, 'JavaScript').first().click({ force: true });
 
   await expect(bouncing(page)).toHaveCount(0);
   await expect(icons(page, 'JavaScript').first()).toHaveCSS('opacity', '1');
+});
+
+test('o ícone passa por trás dos cards e do menu', async ({ page }) => {
+  await openCarousel(page);
+  await click(page, 'JavaScript');
+
+  for (const selector of ['.highlights .card-body', '.repo-card', '.site-nav']) {
+    const covered = await page.evaluate((target) => {
+      const cover = document.querySelector(target);
+      cover.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const box = cover.getBoundingClientRect();
+      const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];
+
+      // Leva o ícone para cima do alvo e vê quem fica na frente.
+      const img = document.querySelector('.icon-bounce-layer img');
+      for (const animation of img.getAnimations()) {
+        animation.pause();
+        animation.currentTime = 0; // sem deslocamento
+      }
+      img.style.pointerEvents = 'auto';
+      img.style.left = `${x + scrollX - img.width / 2}px`;
+      img.style.top = `${y + scrollY - img.height / 2}px`;
+      return cover.contains(document.elementFromPoint(x, y));
+    }, selector);
+
+    expect(covered, selector).toBe(true);
+  }
 });
