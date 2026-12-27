@@ -22,7 +22,17 @@ $stacks: (
   java: #ff8080,
   haskell: #c9a2ff,
   mqtt: #d79bff,
-  ai: #ff8ad8,
+  streamlit: #ff7b7b,
+  nodejs: #8fd96b,
+  react: #61dafb,
+  n8n: #ff7a9c,
+  claude: #e8906c,
+  aws: #ffb547,
+  docker: #4db8ff,
+  supabase: #5ee6a8,
+  redis: #ff6f61,
+  github: #e6edf3,
+  postgresql: #8fb4e8,
 );
 
 // Preenchimento das tags de disciplina.
@@ -39,6 +49,13 @@ $nav-height: 3rem;
 $narrow: 399.98px; // header compacto
 $compact-nav: 374.98px; // menu compacto
 $card-padding: clamp(1.25rem, 3vw, 2.125rem);
+$thumb-radius: 8px;
+
+// Profundidade: só cards de Destaques, miniaturas (vídeos e fotos) e cards de Projetos.
+$highlight-shadow: 0 2px 4px rgb(0 0 0 / 45%), 0 8px 20px rgb(0 0 0 / 40%);
+$highlight-edge: inset 0 1px 0 rgb(255 255 255 / 9%); // fio de luz no topo
+$thumb-shadow: 0 2px 6px rgb(0 0 0 / 45%);
+$repo-glow: 0 0 20px rgb(45 255 158 / 13%);
 
 :root {
   // O menu é fixo: as seções param logo abaixo dele.
@@ -266,7 +283,7 @@ ul {
 .summary {
   max-width: 50rem;
   margin: 0 auto;
-  font-size: 1.125rem;
+  font-size: 1.5rem;
   line-height: 1.65;
   text-align: justify;
   text-indent: 2em;
@@ -331,6 +348,20 @@ ul {
 
 .entry-school {
   margin-top: 0.5rem;
+}
+
+.entry-thesis {
+  margin-top: 0.75rem;
+  line-height: 1.65;
+}
+
+.entry-link {
+  justify-self: start; // só o texto é clicável, não a coluna inteira
+}
+
+// O link do TCC para no topo do card, e não no título, para mostrar a data.
+#highlight-km2s {
+  scroll-margin-top: calc(#{$card-padding} + 2.5rem);
 }
 
 // Tags
@@ -439,6 +470,17 @@ ul {
 
   .card {
     flex: 1 1 min(100%, 26.25rem);
+    box-shadow: $highlight-shadow;
+
+    // Em camada própria: no card em si, a foto do topo cobriria o fio.
+    &::after {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: $highlight-edge;
+      content: '';
+      pointer-events: none;
+    }
   }
 
   // Três azuis intercalados.
@@ -485,8 +527,8 @@ ul {
 }
 
 // Logo do KM2S, à direita: pequeno ao lado do título e, quando sobra largura, ocupando a
-// altura do título mais o parágrafo. A largura vem do main.js, que mede o
-// texto; fora do fluxo, o logo não interfere nessa medida.
+// altura do título mais o parágrafo, no meio do espaço entre o texto e a borda do card.
+// As duas medidas vêm do main.js; fora do fluxo, o logo não interfere nelas.
 .card-intro {
   container-type: inline-size;
 }
@@ -515,9 +557,14 @@ ul {
       padding-right: 0;
     }
 
+    // Do fim do texto até a borda do card; as margens automáticas centralizam.
+    // Sem JavaScript, o texto termina onde acaba a coluna dele.
     .card-logo {
+      left: var(--text-width, calc(100% - var(--logo-width, 5.5rem) - 1.5rem));
+      right: calc(-1 * #{$card-padding});
       width: var(--logo-width, 5.5rem);
       height: auto;
+      margin: 0 auto;
     }
   }
 }
@@ -555,7 +602,7 @@ ul {
 
   img {
     display: block;
-    border-radius: 8px;
+    border-radius: $thumb-radius;
   }
 }
 
@@ -589,6 +636,7 @@ ul {
   img {
     width: auto;
     height: min(15.5vw, 86px);
+    box-shadow: $thumb-shadow;
   }
 }
 
@@ -639,12 +687,14 @@ ul {
   position: relative;
   flex: 0 0 7rem;
   max-width: 100%;
+  border-radius: $thumb-radius; // a sombra acompanha os cantos da imagem
+  box-shadow: $thumb-shadow;
 
   img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 8px;
+    border-radius: inherit;
   }
 }
 
@@ -695,6 +745,7 @@ ul {
 
   gap: 0.75rem;
   padding: 1.5rem min(1.5rem, 7.5vw);
+  box-shadow: $repo-glow;
 
   h3,
   p {
@@ -717,6 +768,15 @@ ul {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 0.875rem;
+
+  // Nomes longos de repositório quebram em vez de sair do card.
+  .link {
+    overflow-wrap: anywhere;
+
+    i {
+      flex-shrink: 0;
+    }
+  }
 }
 
 // Faixa de tecnologias em loop. O React monta a lista; a animação é só CSS.
@@ -741,10 +801,6 @@ ul {
   }
 }
 
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
 // Queda do ícone clicado: o lugar fica vazio e o ícone volta aos poucos.
 .marquee img {
   transition: opacity 0.4s;
@@ -753,13 +809,13 @@ ul {
     cursor: pointer;
   }
 
-  &.icon-fallen {
+  &.icon-bouncing {
     opacity: 0;
     transition: none;
   }
 }
 
-.icon-drop-layer {
+.icon-bounce-layer {
   position: absolute;
   inset: 0;
   z-index: 1;

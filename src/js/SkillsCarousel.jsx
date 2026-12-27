@@ -2,20 +2,19 @@
 import { createElement, useState } from 'https://esm.sh/react@19.3.1';
 import { createRoot } from 'https://esm.sh/react-dom@19.3.1/client?deps=react@19.3.1';
 import { skills } from '../data/skills.js';
-import { dropIcon } from './iconDrop.js';
+import { iconUrl } from '../data/tags.js';
+import { bounceIcon } from './iconBounce.js';
 
-const devicon = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons';
-
-function SkillList({ falling, onDrop, ...props }) {
+function SkillList({ bouncing, onBounce, ...props }) {
   return (
     <ul className="list-unstyled d-flex mb-0" {...props}>
       {skills.map(({ name, icon, white }) => (
         <li className="d-flex align-items-center" key={name}>
-          {/* Sem botão: a queda é só enfeite, não uma ação da página. */}
+          {/* Sem botão: o quique é só enfeite, não uma ação da página. */}
           <img
-            className={[white && 'icon-white', falling.has(name) && 'icon-fallen'].filter(Boolean).join(' ') || undefined}
-            onClick={(event) => onDrop(name, event.currentTarget)}
-            src={`${devicon}/${icon}/${icon}-original.svg`}
+            className={[white && 'icon-white', bouncing.has(name) && 'icon-bouncing'].filter(Boolean).join(' ') || undefined}
+            onClick={(event) => onBounce(name, event.currentTarget)}
+            src={iconUrl(icon)}
             alt={name}
             title={name}
             width="48"
@@ -29,20 +28,20 @@ function SkillList({ falling, onDrop, ...props }) {
 
 // A segunda cópia emenda o loop e fica fora dos leitores de tela.
 function SkillsCarousel() {
-  // Ícones em queda: o lugar deles fica vazio nas duas cópias.
-  const [falling, setFalling] = useState(() => new Set());
+  // Ícones quicando: o lugar deles fica vazio nas duas cópias.
+  const [bouncing, setBouncing] = useState(() => new Set());
 
-  async function drop(name, icon) {
-    if (falling.has(name) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setFalling((names) => new Set(names).add(name));
-    await dropIcon(icon);
-    setFalling((names) => new Set([...names].filter((other) => other !== name)));
+  async function bounce(name, icon) {
+    if (bouncing.has(name) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setBouncing((names) => new Set(names).add(name));
+    await bounceIcon(icon);
+    setBouncing((names) => new Set([...names].filter((other) => other !== name)));
   }
 
   return (
     <div className="marquee-track">
-      <SkillList aria-label="Tecnologias" falling={falling} onDrop={drop} />
-      <SkillList aria-hidden="true" falling={falling} onDrop={drop} />
+      <SkillList aria-label="Tecnologias" bouncing={bouncing} onBounce={bounce} />
+      <SkillList aria-hidden="true" bouncing={bouncing} onBounce={bounce} />
     </div>
   );
 }

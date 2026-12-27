@@ -17,12 +17,22 @@ function highlightByScroll() {
 }
 
 // Depois de um clique, a rolagem suave passa por outras seções: o destaque
-// fica no botão clicado até a rolagem parar.
-let clickTimer = null;
+// fica no botão clicado até a rolagem parar. Quem avisa é o scrollend: um
+// intervalo entre eventos não basta, porque um quadro demorado também o cria.
+// Sem scrollend no navegador, ou se o clique não rolar nada, vale o tempo.
+const hasScrollEnd = 'onscrollend' in window;
+let held = false;
+let holdTimer = null;
+
+function release() {
+  clearTimeout(holdTimer);
+  held = false;
+}
 
 function holdClick() {
-  clearTimeout(clickTimer);
-  clickTimer = setTimeout(() => { clickTimer = null; }, 150);
+  held = true;
+  clearTimeout(holdTimer);
+  holdTimer = setTimeout(release, 150);
 }
 
 for (const link of links) {
@@ -33,9 +43,12 @@ for (const link of links) {
 }
 
 window.addEventListener('scroll', () => {
-  if (clickTimer) holdClick();
-  else highlightByScroll();
+  if (!held) highlightByScroll();
+  else if (hasScrollEnd) clearTimeout(holdTimer);
+  else holdClick();
 }, { passive: true });
+
+window.addEventListener('scrollend', release);
 
 highlightByScroll();
 
@@ -84,7 +97,7 @@ toggle.addEventListener('click', () => {
 });
 
 // Logo do KM2S: em tela larga, tem a altura do título mais o parágrafo, que
-// muda com a largura e com a fonte.
+// muda com a largura e com a fonte. Fica no meio do espaço que sobra ao lado.
 const intro = document.querySelector('.card-intro-layout');
 const introTitle = intro.querySelector('h3');
 const introLead = intro.querySelector('.card-lead');
@@ -99,9 +112,18 @@ function fitLogo() {
   }
   const height = introLead.getBoundingClientRect().bottom - introTitle.getBoundingClientRect().top;
   intro.style.setProperty('--logo-width', `${height * logoRatio}px`);
+  // Onde as letras terminam, já com a largura do logo descontada.
+  const range = document.createRange();
+  const right = Math.max(...[introTitle, introLead].flatMap((element) => {
+    range.selectNodeContents(element);
+    return [...range.getClientRects()].map((line) => line.right);
+  }));
+  intro.style.setProperty('--text-width', `${right - intro.getBoundingClientRect().left}px`);
 }
 
 // Um logo maior estreita o texto e pode aumentar a altura: o observador mede
 // de novo, no quadro seguinte, até estabilizar.
 const introSizes = new ResizeObserver(() => requestAnimationFrame(fitLogo));
 for (const element of [introTitle, introLead]) introSizes.observe(element);
+// A fonte pode mudar o fim das linhas sem mudar o tamanho dos blocos.
+document.fonts.ready.then(fitLogo);

@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import { skills } from './src/data/skills.js';
+import { describeTag, parseStack } from './src/data/tags.js';
 
 // Preenche a faixa de Habilidades antes de o React montar, a partir da mesma
 // lista: espaços do tamanho dos ícones, para a página não pular, e os nomes em
@@ -17,9 +18,34 @@ function skillsFallback() {
   };
 }
 
+// Preenche as listas de stack com o mesmo conteúdo que o React monta depois:
+// é o que aparece enquanto ele não chega, sem JavaScript ou com o CDN fora do ar.
+function stackTagsFallback() {
+  const tag = (label, eager) => {
+    const { className, icon } = describeTag(label);
+    const iconClass = icon?.className ? `class="${icon.className}" ` : '';
+    const image = icon
+      ? `<img ${iconClass}src="${icon.src}" alt="" width="16" height="16"${eager ? '' : ' loading="lazy"'}>`
+      : '';
+    return `<li class="${className}">${image}${label}</li>`;
+  };
+
+  return {
+    name: 'stack-tags-fallback',
+    transformIndexHtml(html) {
+      let listIndex = 0;
+      return html.replace(/(<ul\b[^>]*\bdata-stack="([^"]*)"[^>]*>)(<\/ul>)/g, (match, open, stack, close) => {
+        const first = listIndex++ === 0;
+        const tags = parseStack(stack).map((label, index) => tag(label, first && index === 0)).join('');
+        return open + tags + close;
+      });
+    },
+  };
+}
+
 export default defineConfig({
   root: 'src',
-  plugins: [skillsFallback()],
+  plugins: [skillsFallback(), stackTagsFallback()],
   // JSX sem instalar o React: cada arquivo importa createElement do CDN.
   oxc: {
     jsx: { runtime: 'classic', pragma: 'createElement' },
