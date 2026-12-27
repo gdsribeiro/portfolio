@@ -58,3 +58,22 @@ test('o clique não passa o destaque pelas seções do caminho', async ({ page }
 
   expect([...new Set(await page.evaluate(() => window.seen))]).toEqual(['Projetos']);
 });
+
+test('um intervalo sem quadros no meio da rolagem não solta o destaque do clique', async ({ page }) => {
+  // O relógio falso adianta os timers da página sem parar a rolagem nativa.
+  await page.clock.install();
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => {
+    window.seen = [];
+    new MutationObserver(() => {
+      window.seen.push(document.querySelector('nav [aria-current]')?.textContent);
+    }).observe(document.querySelector('nav'), { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
+  });
+  await page.getByRole('navigation').getByRole('link', { name: 'Projetos' }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
+  await page.clock.runFor(200);
+  await expect.poll(async () => (await page.locator('#projetos').boundingBox()).y).toBeLessThan(200);
+
+  expect([...new Set(await page.evaluate(() => window.seen))]).toEqual(['Projetos']);
+});
