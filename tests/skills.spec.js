@@ -9,10 +9,14 @@ const names = [
 const reactCdn = 'https://esm.sh/**';
 const region = (page) => page.getByRole('region', { name: 'Habilidades' });
 const technologies = (page) => region(page).getByRole('list', { name: 'Tecnologias' });
+// O carrossel só é montado quando a faixa chega perto da tela.
+const scrollToCarousel = (page) => page.locator('.marquee').scrollIntoViewIfNeeded();
 
 test.describe('com o carrossel montado', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
+    await scrollToCarousel(page);
+    await expect(page.locator('.marquee img')).toHaveCount(names.length * 2);
   });
 
   test('mostra as tecnologias com ícone em uma faixa única', async ({ page }) => {
@@ -76,6 +80,7 @@ for (const width of [390, 1440]) {
       await page.goto('/', { waitUntil: 'domcontentloaded' });
       const before = (await region(page).boundingBox()).height;
 
+      await scrollToCarousel(page);
       release();
       await expect(technologies(page).getByRole('img')).toHaveCount(names.length);
       expect((await region(page).boundingBox()).height).toBe(before);
@@ -86,6 +91,9 @@ for (const width of [390, 1440]) {
 test('o resto da página funciona sem o CDN do React', async ({ page }) => {
   await page.route(reactCdn, (route) => route.abort());
   await page.goto('/');
+  const failed = page.waitForEvent('requestfailed', (request) => request.url().startsWith('https://esm.sh/'));
+  await scrollToCarousel(page);
+  await failed;
 
   const menuLink = page.getByRole('navigation').getByRole('link', { name: 'Projetos' });
   await menuLink.click();
