@@ -484,16 +484,41 @@ ul {
   }
 }
 
-// Logo ao lado do título, com a altura de uma linha.
-.card-logo-title {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
+// Logo do KM2S: pequeno ao lado do título e, quando sobra largura, ocupando a
+// altura do título mais o parágrafo. A largura vem do main.js, que mede o
+// texto; fora do fluxo, o logo não interfere nessa medida.
+.card-intro {
+  container-type: inline-size;
+}
 
-  img {
-    flex: none;
-    width: 1.15em;
-    height: 1.15em;
+.card-intro-layout {
+  $line: 2.444rem; // uma linha do título
+
+  position: relative;
+
+  h3 {
+    padding-left: calc(#{$line} * 0.82 + 0.75rem);
+  }
+
+  .card-logo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: auto;
+    height: $line;
+  }
+
+  @container (min-width: 40rem) {
+    padding-left: calc(var(--logo-width, 5.5rem) + 1.5rem);
+
+    h3 {
+      padding-left: 0;
+    }
+
+    .card-logo {
+      width: var(--logo-width, 5.5rem);
+      height: auto;
+    }
   }
 }
 

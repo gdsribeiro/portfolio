@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- Cadeado com barra de redação. Fundo transparente, proporção correta
-       e ~10% de margem de segurança. Cor: #F2B21D. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="17 8.5 66 80.5">
+  <!-- Cadeado com barra de redação. Fundo transparente, e o viewBox
+       recortado na parte visível. Cor: #F2B21D. -->
 
   <!-- Shackle (alça): arco com traço arredondado -->
   <path d="M31 47 V33 a19 19 0 0 1 38 0 V47" fill="none" stroke="#F2B21D" stroke-width="11" stroke-linecap="round"/>
