@@ -1,0 +1,26 @@
+// Tecnologias do carrossel de Habilidades, na ordem em que aparecem.
+// icon: nome no Devicon. white: ícone escuro, clareado no fundo escuro.
+export const skills = [
+  { name: 'JavaScript', icon: 'javascript' },
+  { name: 'TypeScript', icon: 'typescript' },
+  { name: 'Python', icon: 'python' },
+  { name: 'Rust', icon: 'rust', white: true },
+  { name: 'React', icon: 'react' },
+  { name: 'Vue.js', icon: 'vuejs' },
+  { name: 'CSS', icon: 'css3' },
+  { name: 'SCSS', icon: 'sass' },
+  { name: 'Streamlit', icon: 'streamlit' },
+  { name: 'Node.js', icon: 'nodejs' },
+  { name: 'Express', icon: 'express', white: true },
+  { name: 'FastAPI', icon: 'fastapi' },
+  { name: 'Flask', icon: 'flask', white: true },
+  { name: 'Claude Code', icon: 'claude' },
+  { name: 'N8N', icon: 'n8n' },
+  { name: 'PostgreSQL', icon: 'postgresql' },
+  { name: 'Redis', icon: 'redis' },
+  { name: 'Supabase', icon: 'supabase' },
+  { name: 'AWS', icon: 'amazonwebservices', white: true },
+  { name: 'Docker', icon: 'docker' },
+  { name: 'Git', icon: 'git' },
+  { name: 'GitHub', icon: 'github', white: true },
+];
