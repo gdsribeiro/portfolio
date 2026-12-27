@@ -484,6 +484,44 @@ ul {
   }
 }
 
+// Logo do KM2S, à direita: pequeno ao lado do título e, quando sobra largura, ocupando a
+// altura do título mais o parágrafo. A largura vem do main.js, que mede o
+// texto; fora do fluxo, o logo não interfere nessa medida.
+.card-intro {
+  container-type: inline-size;
+}
+
+.card-intro-layout {
+  $line: 2.444rem; // uma linha do título
+
+  position: relative;
+
+  h3 {
+    padding-right: calc(#{$line} * 0.82 + 0.75rem);
+  }
+
+  .card-logo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: auto;
+    height: $line;
+  }
+
+  @container (min-width: 40rem) {
+    padding-right: calc(var(--logo-width, 5.5rem) + 1.5rem);
+
+    h3 {
+      padding-right: 0;
+    }
+
+    .card-logo {
+      width: var(--logo-width, 5.5rem);
+      height: auto;
+    }
+  }
+}
+
 .card-lead {
   max-width: 70ch;
   margin-bottom: 1.625rem;

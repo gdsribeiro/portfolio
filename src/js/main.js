@@ -82,3 +82,26 @@ toggle.addEventListener('click', () => {
   toggle.setAttribute('aria-expanded', String(expanded));
   toggle.textContent = expanded ? 'Ver menos' : moreLabel;
 });
+
+// Logo do KM2S: em tela larga, tem a altura do título mais o parágrafo, que
+// muda com a largura e com a fonte.
+const intro = document.querySelector('.card-intro-layout');
+const introTitle = intro.querySelector('h3');
+const introLead = intro.querySelector('.card-lead');
+const logo = intro.querySelector('.card-logo');
+const logoRatio = logo.getAttribute('width') / logo.getAttribute('height');
+
+function fitLogo() {
+  // Sem a coluna do logo (tela estreita), volta ao tamanho do CSS.
+  if (getComputedStyle(intro).paddingRight === '0px') {
+    intro.style.removeProperty('--logo-width');
+    return;
+  }
+  const height = introLead.getBoundingClientRect().bottom - introTitle.getBoundingClientRect().top;
+  intro.style.setProperty('--logo-width', `${height * logoRatio}px`);
+}
+
+// Um logo maior estreita o texto e pode aumentar a altura: o observador mede
+// de novo, no quadro seguinte, até estabilizar.
+const introSizes = new ResizeObserver(() => requestAnimationFrame(fitLogo));
+for (const element of [introTitle, introLead]) introSizes.observe(element);

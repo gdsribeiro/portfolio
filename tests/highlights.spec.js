@@ -112,3 +112,87 @@ test('as datas dos destaques têm o mês por extenso', async ({ page }) => {
   const dates = page.locator('#destaques .card-date').getByTestId('period');
   await expect(dates.filter({ hasText: ' de ' })).toHaveText(['junho de 2023', 'outubro de 2022']);
 });
+
+const km2sIntro = (page) => page.locator('#destaques .card-full').evaluate((card) => {
+  const rect = (selector) => {
+    const { top, bottom, left, right, width, height } = card.querySelector(selector).getBoundingClientRect();
+    return { top, bottom, left, right, width, height };
+  };
+  return { logo: rect('.card-logo'), title: rect('h3'), lead: rect('.card-lead'), date: rect('.card-date'), intro: rect('.card-intro') };
+});
+
+test('o logo do KM2S é decorativo, vem do próprio site e não entra em Projetos', async ({ page }) => {
+  await page.goto('/');
+  const logo = page.locator('#destaques .card-logo');
+
+  await expect(page.locator('#highlight-km2s')).toHaveAccessibleName('Keep My Secrets Secret (KM2S)');
+  await expect(logo).toHaveAttribute('alt', '');
+  await expect(logo).not.toHaveAttribute('src', /km2s\.gdsribeiro\.com\.br/);
+  await logo.scrollIntoViewIfNeeded();
+  await expect.poll(() => logo.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('#projetos .card-logo, #projetos h3 img')).toHaveCount(0);
+});
+
+// Em 768px o parágrafo quebra em mais linhas, e o logo tem de crescer junto.
+for (const width of [768, 1440]) {
+  test(`em ${width}px o logo do KM2S tem a altura do título mais o parágrafo`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+
+    await expect.poll(async () => {
+      const { logo, title, lead } = await km2sIntro(page);
+      return Math.max(Math.abs(logo.top - title.top), Math.abs(logo.bottom - lead.bottom));
+    }).toBeLessThan(3);
+
+    const { logo, title, lead, date, intro } = await km2sIntro(page);
+    expect(logo.right).toBeCloseTo(intro.right, 0);
+    expect(title.left).toBeCloseTo(date.left, 0);
+    expect(lead.left).toBeCloseTo(date.left, 0);
+    expect(title.right).toBeLessThanOrEqual(logo.left);
+    expect(lead.right).toBeLessThanOrEqual(logo.left);
+    expect(logo.width / logo.height).toBeCloseTo(66 / 80.5, 1); // sem distorção
+  });
+}
+
+test('o logo do KM2S acompanha a largura quando a janela muda', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto('/');
+
+  for (const width of [1440, 390, 768]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect.poll(async () => {
+      const { logo, title, lead } = await km2sIntro(page);
+      return width < 700 ? logo.height < 50 : Math.abs(logo.height - (lead.bottom - title.top)) < 3;
+    }, `${width}px`).toBe(true);
+  }
+});
+
+// Em 700px o título quebraria ao lado de um logo grande: segue pequeno.
+for (const width of [390, 700]) {
+  test(`em ${width}px o logo do KM2S fica pequeno, à direita do título`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const { logo, title, lead, date, intro } = await km2sIntro(page);
+    const reserved = await page.locator('#highlight-km2s').evaluate((element) => parseFloat(getComputedStyle(element).paddingRight));
+
+    expect(logo.height).toBeLessThan(50);
+    expect(logo.right).toBeCloseTo(intro.right, 0);
+    expect(logo.top).toBeCloseTo(title.top, 0);
+    expect(title.right - reserved).toBeLessThanOrEqual(logo.left);
+    expect(title.left).toBeCloseTo(date.left, 0);
+    expect(lead.left).toBeCloseTo(date.left, 0);
+    expect(lead.top).toBeGreaterThanOrEqual(logo.bottom);
+  });
+}
+
+for (const font of ['100%', '200%']) {
+  test(`em 320px, com a fonte em ${font}, o card do KM2S não rola para o lado`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('/');
+    await page.addStyleTag({ content: `:root { font-size: ${font}; }` });
+
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    const { logo, lead } = await km2sIntro(page);
+    expect(lead.top).toBeGreaterThanOrEqual(logo.bottom);
+  });
+}
