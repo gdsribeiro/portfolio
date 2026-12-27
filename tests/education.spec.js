@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 const thesis = 'Preservando privacidade em navegadores agênticos: uma extensão para mascaramento de dados sensíveis';
 

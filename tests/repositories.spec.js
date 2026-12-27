@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 import { contrast } from './helpers.js';
 
 // A lista é HTML fixo, então funciona sem JavaScript.

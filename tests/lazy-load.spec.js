@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 const viewports = [{ width: 390, height: 844 }, { width: 1440, height: 900 }];
 const carouselIcons = (page) => page.locator('.marquee img');

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 const names = [
   'JavaScript', 'TypeScript', 'Python', 'Rust', 'React', 'Vue.js', 'CSS', 'SCSS',

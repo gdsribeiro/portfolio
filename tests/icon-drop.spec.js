@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 const region = (page) => page.getByRole('region', { name: 'Habilidades' });
 // As duas cópias da lista, para o loop.

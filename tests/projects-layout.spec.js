@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 const cardBoxes = (page) => page.locator('#projetos .card').evaluateAll((cards) => cards.map((card) => {
   const { left, top, width, height } = card.getBoundingClientRect();

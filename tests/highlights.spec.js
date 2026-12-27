@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 test('a seção Destaques mostra o KM2S com estudo de caso e site', async ({ page }) => {
   await page.goto('/#destaques');

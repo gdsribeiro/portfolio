@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 // A navegação é só HTML e CSS.
 test.use({ javaScriptEnabled: false });

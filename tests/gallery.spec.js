@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 const photos = [
   'Mapa topográfico projetado sobre a caixa de areia',

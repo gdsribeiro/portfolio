@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 test('apresenta o projeto de renda de bilros com fotos', async ({ page }) => {
   await page.goto('/#destaques');

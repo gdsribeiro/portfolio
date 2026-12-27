@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 const current = (page) => page.getByRole('navigation').locator('[aria-current="location"]');
 

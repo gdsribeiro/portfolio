@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 // Do mais recente para o mais antigo, pela data de início.
 const titles = [

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 test('o Início apresenta nome, foto, cargo e resumo', async ({ page }) => {
   await page.goto('/');

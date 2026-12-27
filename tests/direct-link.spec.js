@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 // Com JavaScript e as fontes do Google: a altura do texto muda enquanto a
 // rolagem até a seção acontece.

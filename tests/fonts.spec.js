@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 test('a fonte do texto vem do Google Fonts, sem arquivo no site', async ({ page }) => {
   const fonts = [];

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 import { contrast } from './helpers.js';
 
 const widths = [320, 390, 768, 1024, 1440];

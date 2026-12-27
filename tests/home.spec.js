@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 test('a página inicial abre com o nome e o CSS compilado', async ({ page }) => {
   await page.goto('/');

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 test('apresenta a construção da SARndbox com referência à UC Davis e fotos', async ({ page }) => {
   await page.goto('/#destaques');
