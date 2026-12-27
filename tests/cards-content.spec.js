@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test';
 const highlights = [
   ['Keep My Secrets Secret (KM2S)', 'navegadores agênticos através do treinamento de modelos'],
   ['Bilros e Algoritmos', 'Fiquei responsável pelo interpretador'],
+  ['Organização do OstraTech', 'Participei da organização do evento, gerenciei o Instagram, com posts montados no Canva, e participei da apresentação como organizador.'],
 ];
 
 const cards = [
