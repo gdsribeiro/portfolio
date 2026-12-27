@@ -113,32 +113,79 @@ test('as datas dos destaques têm o mês por extenso', async ({ page }) => {
   await expect(dates.filter({ hasText: ' de ' })).toHaveText(['junho de 2023', 'outubro de 2022']);
 });
 
-test('o card do KM2S em Destaques mostra o logo ao lado do título, sem mudar o nome', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto('/');
-  const title = page.locator('#highlight-km2s');
-  const logo = title.locator('img');
+const km2sIntro = (page) => page.locator('#destaques .card-full').evaluate((card) => {
+  const rect = (selector) => {
+    const { top, bottom, left, right, width, height } = card.querySelector(selector).getBoundingClientRect();
+    return { top, bottom, left, right, width, height };
+  };
+  return { logo: rect('.card-logo'), title: rect('h3'), lead: rect('.card-lead') };
+});
 
-  await expect(title).toHaveAccessibleName('Keep My Secrets Secret (KM2S)');
+test('o logo do KM2S é decorativo, vem do próprio site e não entra em Projetos', async ({ page }) => {
+  await page.goto('/');
+  const logo = page.locator('#destaques .card-logo');
+
+  await expect(page.locator('#highlight-km2s')).toHaveAccessibleName('Keep My Secrets Secret (KM2S)');
   await expect(logo).toHaveAttribute('alt', '');
   await expect(logo).not.toHaveAttribute('src', /km2s\.gdsribeiro\.com\.br/);
   await logo.scrollIntoViewIfNeeded();
   await expect.poll(() => logo.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
-
-  // Alinhado à primeira linha, e o texto, mesmo quebrado, fica ao lado.
-  const { image, text } = await title.evaluate((heading) => {
-    const range = document.createRange();
-    range.selectNodeContents(heading.lastChild);
-    const rect = (box) => ({ left: box.left, right: box.right, top: box.top, height: box.height });
-    return {
-      image: rect(heading.querySelector('img').getBoundingClientRect()),
-      text: [...range.getClientRects()].map(rect),
-    };
-  });
-
-  expect(text.length).toBeGreaterThan(1);
-  for (const line of text) expect(line.left).toBeGreaterThanOrEqual(image.right);
-  expect(Math.abs(image.top + image.height / 2 - (text[0].top + text[0].height / 2))).toBeLessThan(5);
-
-  await expect(page.locator('#projetos img[src*="km2s"], #projetos h3 img')).toHaveCount(0);
+  await expect(page.locator('#projetos .card-logo, #projetos h3 img')).toHaveCount(0);
 });
+
+// Em 768px o parágrafo quebra em mais linhas, e o logo tem de crescer junto.
+for (const width of [768, 1440]) {
+  test(`em ${width}px o logo do KM2S tem a altura do título mais o parágrafo`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+
+    await expect.poll(async () => {
+      const { logo, title, lead } = await km2sIntro(page);
+      return Math.max(Math.abs(logo.top - title.top), Math.abs(logo.bottom - lead.bottom));
+    }).toBeLessThan(3);
+
+    const { logo, title, lead } = await km2sIntro(page);
+    expect(title.left).toBeGreaterThanOrEqual(logo.right);
+    expect(lead.left).toBeGreaterThanOrEqual(logo.right);
+    expect(logo.width / logo.height).toBeCloseTo(66 / 80.5, 1); // sem distorção
+  });
+}
+
+test('o logo do KM2S acompanha a largura quando a janela muda', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto('/');
+
+  for (const width of [1440, 390, 768]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect.poll(async () => {
+      const { logo, title, lead } = await km2sIntro(page);
+      return width < 700 ? logo.height < 50 : Math.abs(logo.height - (lead.bottom - title.top)) < 3;
+    }, `${width}px`).toBe(true);
+  }
+});
+
+// Em 700px o título quebraria ao lado de um logo grande: segue pequeno.
+for (const width of [390, 700]) {
+  test(`em ${width}px o logo do KM2S fica pequeno, ao lado do título`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const { logo, title, lead } = await km2sIntro(page);
+
+    expect(logo.height).toBeLessThan(50);
+    expect(title.left + await page.locator('#highlight-km2s').evaluate((element) => parseFloat(getComputedStyle(element).paddingLeft))).toBeGreaterThanOrEqual(logo.right);
+    expect(lead.top).toBeGreaterThanOrEqual(logo.bottom);
+    expect(lead.left).toBeCloseTo(logo.left, 0);
+  });
+}
+
+for (const font of ['100%', '200%']) {
+  test(`em 320px, com a fonte em ${font}, o card do KM2S não rola para o lado`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('/');
+    await page.addStyleTag({ content: `:root { font-size: ${font}; }` });
+
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    const { logo, lead } = await km2sIntro(page);
+    expect(lead.top).toBeGreaterThanOrEqual(logo.bottom);
+  });
+}
