@@ -112,3 +112,33 @@ test('as datas dos destaques têm o mês por extenso', async ({ page }) => {
   const dates = page.locator('#destaques .card-date').getByTestId('period');
   await expect(dates.filter({ hasText: ' de ' })).toHaveText(['junho de 2023', 'outubro de 2022']);
 });
+
+test('o card do KM2S em Destaques mostra o logo ao lado do título, sem mudar o nome', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/');
+  const title = page.locator('#highlight-km2s');
+  const logo = title.locator('img');
+
+  await expect(title).toHaveAccessibleName('Keep My Secrets Secret (KM2S)');
+  await expect(logo).toHaveAttribute('alt', '');
+  await expect(logo).not.toHaveAttribute('src', /km2s\.gdsribeiro\.com\.br/);
+  await logo.scrollIntoViewIfNeeded();
+  await expect.poll(() => logo.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+
+  // Alinhado à primeira linha, e o texto, mesmo quebrado, fica ao lado.
+  const { image, text } = await title.evaluate((heading) => {
+    const range = document.createRange();
+    range.selectNodeContents(heading.lastChild);
+    const rect = (box) => ({ left: box.left, right: box.right, top: box.top, height: box.height });
+    return {
+      image: rect(heading.querySelector('img').getBoundingClientRect()),
+      text: [...range.getClientRects()].map(rect),
+    };
+  });
+
+  expect(text.length).toBeGreaterThan(1);
+  for (const line of text) expect(line.left).toBeGreaterThanOrEqual(image.right);
+  expect(Math.abs(image.top + image.height / 2 - (text[0].top + text[0].height / 2))).toBeLessThan(5);
+
+  await expect(page.locator('#projetos img[src*="km2s"], #projetos h3 img')).toHaveCount(0);
+});
