@@ -84,3 +84,30 @@ for (const width of [320, 390]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }
+
+test('a navbar tem o mesmo fundo do header', async ({ page }) => {
+  await page.goto('/');
+
+  // O header não pinta fundo próprio: mostra o do body.
+  await expect(page.locator('.site-header')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(page.locator('.site-nav')).toHaveCSS('background-color', 'rgb(11, 18, 20)');
+});
+
+const backgrounds = [
+  ['#inicio', 'rgba(0, 0, 0, 0)'], // o fundo do body, #0b1214
+  ['#experiencia', 'rgb(16, 25, 29)'],
+  ['#formacao', 'rgb(7, 11, 13)'],
+  ['#certificacoes', 'rgba(0, 0, 0, 0)'], // o do body
+  ['.skills', 'rgb(22, 35, 43)'],
+  ['#destaques', 'rgb(7, 11, 13)'],
+  ['#projetos', 'rgb(16, 25, 29)'],
+  ['.site-footer', 'rgb(7, 26, 48)'],
+];
+
+test('as seções e o footer alternam os fundos escuros', async ({ page }) => {
+  await page.goto('/');
+
+  for (const [selector, color] of backgrounds) {
+    await expect(page.locator(selector), selector).toHaveCSS('background-color', color);
+  }
+});

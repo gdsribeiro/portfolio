@@ -1,9 +1,12 @@
 $bg: #0b1214;
+$bg-raised: #10191d;
+$bg-deep: #070b0d;
+$bg-skills: #16232b;
+$navy: #071a30; // footer
 $ink: #081012; // texto sobre fundo claro
 $muted: #b4c6c8;
 $blue: #0e2f55;
 $green: #0c3f36;
-$green-dark: #0a2521;
 $line: #1f5a50;
 $ring: #178563;
 $underline: #2fbf9b;
@@ -192,7 +195,7 @@ ul {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: $green;
+  background: $bg;
 
   @media (max-width: $compact-nav) {
     .wrap {
@@ -247,8 +250,15 @@ ul {
   padding: clamp(2.25rem, 5vw, 4rem) 0;
 }
 
-.section-green {
-  background: $green-dark;
+// Fundos intercalados; as demais seções mostram o do body.
+#experiencia,
+#projetos {
+  background: $bg-raised;
+}
+
+#formacao,
+#destaques {
+  background: $bg-deep;
 }
 
 .summary {
@@ -668,7 +678,7 @@ ul {
 
 .skills {
   padding: 2rem 0;
-  background: $blue;
+  background: $bg-skills;
 }
 
 .marquee {
@@ -719,7 +729,7 @@ ul {
 
 .site-footer {
   padding: 2rem 0;
-  background: $blue;
+  background: $navy;
 
   .wrap {
     display: flex;
