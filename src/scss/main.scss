@@ -801,10 +801,6 @@ ul {
   }
 }
 
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
 // Queda do ícone clicado: o lugar fica vazio e o ícone volta aos poucos.
 .marquee img {
   transition: opacity 0.4s;
@@ -813,13 +809,13 @@ ul {
     cursor: pointer;
   }
 
-  &.icon-fallen {
+  &.icon-bouncing {
     opacity: 0;
     transition: none;
   }
 }
 
-.icon-drop-layer {
+.icon-bounce-layer {
   position: absolute;
   inset: 0;
   z-index: 1;

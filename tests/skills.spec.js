@@ -47,14 +47,14 @@ test.describe('com o carrossel montado', () => {
     await expect(page.getByRole('heading', { name: 'Habilidades' })).toHaveClass(/visually-hidden/);
   });
 
-  test('a faixa se move sozinha e pausa com o mouse', async ({ page }) => {
+  test('a faixa se move sozinha e não para com o mouse em cima', async ({ page }) => {
     const track = page.locator('.marquee-track');
 
     await expect(track).toHaveCSS('animation-name', 'marquee');
     await expect(track).toHaveCSS('animation-duration', '80s');
     await expect(track).toHaveCSS('animation-play-state', 'running');
     await page.locator('.marquee').hover();
-    await expect(track).toHaveCSS('animation-play-state', 'paused');
+    await expect(track).toHaveCSS('animation-play-state', 'running');
   });
 
   test('a faixa fica parada e sem repetição para quem reduz movimentos', async ({ page }) => {
