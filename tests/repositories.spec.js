@@ -14,22 +14,22 @@ test.beforeEach(async ({ page }) => {
 test('lista os repositórios em ordem, com o JavaForca por último', async () => {
   await expect(items.getByRole('heading', { level: 3 })).toHaveText([
     'Keep My Secrets Secret (KM2S)',
-    'simple-snake-rust',
-    'piada-pura-implementada',
-    'ResgatistasMQTT',
-    'dadojs',
-    'Bilro-IFRJ',
-    'Linguagens Formais e Teoria da Computação',
-    'Agenda telefônica',
-    'pre-processador',
-    'TAD_MaxHeap',
-    'LancaBolinhas',
-    'JavaForca',
+    'Jogo da cobrinha em Rust',
+    'PIADA PURA',
+    'Resgatistas MQTT',
+    'DadoJS',
+    'Bilros e Algoritmos',
+    'Conversores de autômatos e gramáticas',
+    'Agenda telefônica em dois paradigmas',
+    'Pré-processador de C/C++',
+    'Max-heap genérica em C',
+    'Lança Bolinhas',
+    'Jogo da forca em Java',
   ]);
 });
 
-test('cada item tem data, linguagem e link para o GitHub', async () => {
-  const snake = items.filter({ hasText: 'simple-snake-rust' });
+test('cada item tem data, linguagem e link para o GitHub', async ({ page }) => {
+  const snake = card(page, 'Jogo da cobrinha em Rust');
 
   await expect(snake).toContainText('atualizado em 03/2025');
   await expect(snake).toContainText('Rust');
@@ -39,12 +39,12 @@ test('cada item tem data, linguagem e link para o GitHub', async () => {
   );
 });
 
-test('agrupa a agenda telefônica e os trabalhos de linguagens formais', async () => {
-  await expect(items.filter({ hasText: 'Agenda telefônica' }).getByRole('link')).toHaveText([
+test('agrupa a agenda telefônica e os trabalhos de linguagens formais', async ({ page }) => {
+  await expect(card(page, 'Agenda telefônica em dois paradigmas').getByRole('link')).toHaveText([
     'lp-agenda-telefonica',
     'lp-agenda-telefonica2',
   ]);
-  await expect(items.filter({ hasText: 'Linguagens Formais' }).getByRole('link')).toHaveText([
+  await expect(card(page, 'Conversores de autômatos e gramáticas').getByRole('link')).toHaveText([
     'lftc-automato-gramatica',
     'lftc-GLC-AP',
   ]);
@@ -60,8 +60,8 @@ test('o KM2S tem o link do site, sem indicação de código privado', async () =
   await expect(km2s.getByRole('link')).toHaveAttribute('href', 'https://km2s.gdsribeiro.com.br');
 });
 
-test('o Bilro-IFRJ tem data, linguagem e link para o GitHub', async () => {
-  const bilro = items.filter({ hasText: 'Bilro-IFRJ' });
+test('o Bilros e Algoritmos tem data, linguagem e link para o GitHub', async ({ page }) => {
+  const bilro = card(page, 'Bilros e Algoritmos');
 
   await expect(bilro).toContainText('atualizado em 12/2022');
   await expect(bilro).toContainText('JavaScript');
@@ -73,13 +73,13 @@ test('a SARndbox não aparece em Projetos', async ({ page }) => {
 });
 
 const courses = {
-  'piada-pura-implementada': 'Tópicos Especiais em Redes e Sistemas Distribuídos',
-  ResgatistasMQTT: 'Sistemas Distribuídos',
-  'Linguagens Formais e Teoria da Computação': 'Linguagens Formais e Teoria da Computação',
-  'Agenda telefônica': 'Linguagens de Programação',
-  'pre-processador': 'Linguagens de Programação',
-  TAD_MaxHeap: 'Estrutura de Dados',
-  LancaBolinhas: 'Tópicos Especiais em Computação',
+  'PIADA PURA': 'Tópicos Especiais em Redes e Sistemas Distribuídos',
+  'Resgatistas MQTT': 'Sistemas Distribuídos',
+  'Conversores de autômatos e gramáticas': 'Linguagens Formais e Teoria da Computação',
+  'Agenda telefônica em dois paradigmas': 'Linguagens de Programação',
+  'Pré-processador de C/C++': 'Linguagens de Programação',
+  'Max-heap genérica em C': 'Estrutura de Dados',
+  'Lança Bolinhas': 'Tópicos Especiais em Computação',
 };
 
 const card = (page, title) => items.filter({ has: page.getByRole('heading', { name: title, exact: true }) });
@@ -138,4 +138,15 @@ test('cada disciplina tem a sua cor, com contraste legível', async ({ page }) =
     colors.set(course, background);
   }
   expect(new Set(colors.values()).size).toBe(colors.size);
+});
+
+test('a tag da disciplina usa uma fonte menor que a das tags de stack', async ({ page }) => {
+  const size = (locator) => locator.evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
+  const resgatistas = card(page, 'Resgatistas MQTT');
+
+  const course = await size(resgatistas.getByTestId('course'));
+  const stack = await size(resgatistas.getByRole('listitem').filter({ hasText: 'MQTT' }));
+
+  expect(course).toBe(12);
+  expect(course).toBeLessThan(stack);
 });
