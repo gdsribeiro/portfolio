@@ -58,8 +58,20 @@ test('o período fica à direita do conteúdo no desktop e depois do título e d
   }
 });
 
-test('mostra a stack de um emprego', async () => {
-  await expect(items.filter({ hasText: 'PD&I' }).getByTestId('stack')).toContainText('Vue.js');
+const stacks = [
+  ['Python', 'Streamlit', 'Node.js', 'React', 'n8n', 'Claude Code', 'AWS', 'Docker', 'Supabase', 'Redis', 'GitHub'],
+  ['Vue.js', 'Flask', 'PostgreSQL', 'Docker', 'GitHub'],
+];
+
+test('mostra a stack de cada emprego, com um ícone por tecnologia', async () => {
+  for (const [index, stack] of stacks.entries()) {
+    const tags = items.nth(index).getByTestId('stack').getByRole('listitem');
+
+    await expect(tags).toHaveText(stack);
+    for (const tag of await tags.all()) {
+      await expect(tag.locator('img')).toHaveCount(1);
+    }
+  }
 });
 
 test('as datas têm o mês por extenso', async ({ page }) => {

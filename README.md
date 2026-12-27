@@ -4,7 +4,7 @@ Página estática de portfólio. Hoje em português; o inglês está planejado (
 
 ## Stack
 
-HTML, SCSS, Bootstrap e JavaScript, com o carrossel de Habilidades em React, carregado por CDN (esm.sh), fora do `package.json` e do bundle. A lista de tecnologias fica em `src/data/skills.js`. Build com Vite, testes com Playwright e publicação na Vercel: a `main` vai para produção, e cada PR ganha uma prévia.
+HTML, SCSS, Bootstrap e JavaScript, com o carrossel de Habilidades e as tags de stack em React, carregado por CDN (esm.sh), fora do `package.json` e do bundle. A lista de tecnologias fica em `src/data/skills.js`, e cada card diz em `data-stack` quais mostra; o build gera a versão reserva das tags. Build com Vite, testes com Playwright e publicação na Vercel: a `main` vai para produção, e cada PR ganha uma prévia.
 
 ## Comandos
 

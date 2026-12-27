@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./scss/main.scss">
   <script type="module" src="./js/main.js"></script>
   <script type="module" src="./js/skills.js"></script>
+  <script type="module" src="./js/tags.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -69,10 +70,7 @@
                 <li>Refatorei componentes críticos, melhorando legibilidade, manutenibilidade e desempenho.</li>
                 <li>Pesquisei e criei Skills para aprimorar o GenAI Coding da equipe.</li>
               </ul>
-              <ul class="tags" aria-label="Stack" data-testid="stack">
-                <li class="tag tag-python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/python/python-original.svg" alt="" width="16" height="16">Python</li>
-                <li class="tag tag-ai">agentes de IA</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-testid="stack" data-stack="Python, Streamlit, Node.js, React, n8n, Claude Code, AWS, Docker, Supabase, Redis, GitHub"></ul>
             </div>
           </li>
           <li class="entry">
@@ -86,10 +84,7 @@
                 <li>Colaborei na adaptação da arquitetura para sistemas futuros.</li>
                 <li>Auxiliei na instalação do sistema em empresas parceiras.</li>
               </ul>
-              <ul class="tags" aria-label="Stack" data-testid="stack">
-                <li class="tag tag-vuejs"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/vuejs/vuejs-original.svg" alt="" width="16" height="16" loading="lazy">Vue.js</li>
-                <li class="tag tag-flask"><img class="icon-white" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/flask/flask-original.svg" alt="" width="16" height="16" loading="lazy">Flask</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-testid="stack" data-stack="Vue.js, Flask, PostgreSQL, Docker, GitHub"></ul>
             </div>
           </li>
         </ol>
@@ -166,9 +161,7 @@
                   <dd>Extensão publicada, com filtros para CPF, CNPJ, e-mail, IP e RG, filtros próprios e nenhum dado enviado a servidores.</dd>
                 </div>
               </dl>
-              <ul class="tags" aria-label="Stack">
-                <li class="tag tag-vuejs"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/vuejs/vuejs-original.svg" alt="" width="16" height="16" loading="lazy">Vue</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-stack="Vue"></ul>
               <a class="link" href="https://km2s.gdsribeiro.com.br">Abrir o site do KM2S</a>
             </div>
           </article>
@@ -221,9 +214,7 @@
               <p class="card-date"><span data-testid="period">2022</span></p>
               <h3 id="project-bilros">Bilros e Algoritmos</h3>
               <p>A renda de bilros é uma renda artesanal feita sobre uma almofada, cruzando fios enrolados em pequenas peças de madeira, os bilros. Neste projeto, você cria sua própria renda de bilros escrevendo comandos, como um programador. Fiquei responsável pelo interpretador, que transforma os comandos na renda. Foi apresentado na Semana Acadêmica do IFRJ em 2022.</p>
-              <ul class="tags" aria-label="Stack">
-                <li class="tag tag-javascript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/javascript/javascript-original.svg" alt="" width="16" height="16" loading="lazy">JavaScript</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-stack="JavaScript"></ul>
               <a class="link" href="https://github.com/Diogo2550/Bilro-IFRJ">Bilro-IFRJ no GitHub</a>
             </div>
             <div class="thumbs">
@@ -259,9 +250,7 @@
             <p>Extensão de navegador que mascara dados sensíveis e os retira da página enquanto estão ocultos. É o projeto do meu TCC na UFF.</p>
             <div class="repo">
               <a class="link" href="https://km2s.gdsribeiro.com.br">Site</a>
-              <ul class="tags" aria-label="Stack">
-                <li class="tag tag-vuejs"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/vuejs/vuejs-original.svg" alt="" width="16" height="16" loading="lazy">Vue</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-stack="Vue"></ul>
             </div>
           </li>
           <li class="card repo-card">
@@ -270,9 +259,7 @@
             <p>O clássico jogo da cobrinha, que fiz para experimentar a linguagem Rust.</p>
             <div class="repo">
               <a class="link" href="https://github.com/gdsribeiro/simple-snake-rust">GitHub</a>
-              <ul class="tags" aria-label="Stack">
-                <li class="tag tag-rust"><img class="icon-white" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/rust/rust-original.svg" alt="" width="16" height="16" loading="lazy">Rust</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-stack="Rust"></ul>
             </div>
           </li>
           <li class="card repo-card">
@@ -281,9 +268,7 @@
             <p>Cliente e servidor em C para troca de mensagens, com um protocolo próprio: o Protocolo Interativo de Amigos com Diversão A rodo. O servidor usa threads para atender vários clientes.</p>
             <div class="repo">
               <a class="link" href="https://github.com/gdsribeiro/piada-pura-implementada">GitHub</a>
-              <ul class="tags" aria-label="Stack">
-                <li class="tag tag-c"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/c/c-original.svg" alt="" width="16" height="16" loading="lazy">C</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-stack="C"></ul>
             </div>
             <span class="course course-networks" data-testid="course">Tópicos Especiais em Redes e Sistemas Distribuídos</span>
           </li>
@@ -293,10 +278,7 @@
             <p>Mostra em um mapa a localização de pessoas, transmitida pelo celular delas via MQTT.</p>
             <div class="repo">
               <a class="link" href="https://github.com/gdsribeiro/ResgatistasMQTT">GitHub</a>
-              <ul class="tags" aria-label="Stack">
-                <li class="tag tag-javascript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/javascript/javascript-original.svg" alt="" width="16" height="16" loading="lazy">JavaScript</li>
-                <li class="tag tag-mqtt">MQTT</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-stack="JavaScript, MQTT"></ul>
             </div>
             <span class="course course-distributed" data-testid="course">Sistemas Distribuídos</span>
           </li>
@@ -306,9 +288,7 @@
             <p>Simulador de dados em React. O desafio foi desenhar os dados só com CSS.</p>
             <div class="repo">
               <a class="link" href="https://github.com/gdsribeiro/dadojs">GitHub</a>
-              <ul class="tags" aria-label="Stack">
-                <li class="tag tag-javascript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/javascript/javascript-original.svg" alt="" width="16" height="16" loading="lazy">JavaScript</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-stack="JavaScript"></ul>
             </div>
           </li>
           <li class="card repo-card">
@@ -317,9 +297,7 @@
             <p>Cria renda de bilros a partir de comandos escritos, como em um programa. Fui responsável pelo interpretador dos comandos.</p>
             <div class="repo">
               <a class="link" href="https://github.com/Diogo2550/Bilro-IFRJ">GitHub</a>
-              <ul class="tags" aria-label="Stack">
-                <li class="tag tag-javascript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/javascript/javascript-original.svg" alt="" width="16" height="16" loading="lazy">JavaScript</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-stack="JavaScript"></ul>
             </div>
           </li>
           <li class="card repo-card">
@@ -328,15 +306,11 @@
             <p>Dois programas feitos em grupo: um converte autômato finito não determinístico em gramática regular; o outro, gramática livre de contexto em autômato de pilha.</p>
             <div class="repo">
               <a class="link" href="https://github.com/gdsribeiro/lftc-automato-gramatica">lftc-automato-gramatica</a>
-              <ul class="tags" aria-label="Stack">
-                <li class="tag tag-python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/python/python-original.svg" alt="" width="16" height="16" loading="lazy">Python</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-stack="Python"></ul>
             </div>
             <div class="repo">
               <a class="link" href="https://github.com/gdsribeiro/lftc-GLC-AP">lftc-GLC-AP</a>
-              <ul class="tags" aria-label="Stack">
-                <li class="tag tag-python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/python/python-original.svg" alt="" width="16" height="16" loading="lazy">Python</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-stack="Python"></ul>
             </div>
             <span class="course course-formal" data-testid="course">Linguagens Formais e Teoria da Computação</span>
           </li>
@@ -346,15 +320,11 @@
             <p>A mesma agenda feita duas vezes: orientada a objetos, em Java, e funcional, em Haskell.</p>
             <div class="repo">
               <a class="link" href="https://github.com/gdsribeiro/lp-agenda-telefonica">lp-agenda-telefonica</a>
-              <ul class="tags" aria-label="Stack">
-                <li class="tag tag-java"><img class="icon-bright" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/java/java-original.svg" alt="" width="16" height="16" loading="lazy">Java</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-stack="Java"></ul>
             </div>
             <div class="repo">
               <a class="link" href="https://github.com/gdsribeiro/lp-agenda-telefonica2">lp-agenda-telefonica2</a>
-              <ul class="tags" aria-label="Stack">
-                <li class="tag tag-haskell"><img class="icon-bright" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/haskell/haskell-original.svg" alt="" width="16" height="16" loading="lazy">Haskell</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-stack="Haskell"></ul>
             </div>
             <span class="course course-programming" data-testid="course">Linguagens de Programação</span>
           </li>
@@ -364,9 +334,7 @@
             <p>Escrito em Python, resolve <code>#include</code> e <code>#define</code> e remove comentários, espaços e quebras de linha.</p>
             <div class="repo">
               <a class="link" href="https://github.com/gdsribeiro/pre-processador">GitHub</a>
-              <ul class="tags" aria-label="Stack">
-                <li class="tag tag-python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/python/python-original.svg" alt="" width="16" height="16" loading="lazy">Python</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-stack="Python"></ul>
             </div>
             <span class="course course-programming" data-testid="course">Linguagens de Programação</span>
           </li>
@@ -376,9 +344,7 @@
             <p>Tipo abstrato de dados que aceita qualquer tipo de elemento, com um exemplo que usa carros.</p>
             <div class="repo">
               <a class="link" href="https://github.com/gdsribeiro/TAD_MaxHeap">GitHub</a>
-              <ul class="tags" aria-label="Stack">
-                <li class="tag tag-c"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/c/c-original.svg" alt="" width="16" height="16" loading="lazy">C</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-stack="C"></ul>
             </div>
             <span class="course course-structures" data-testid="course">Estrutura de Dados</span>
           </li>
@@ -388,9 +354,7 @@
             <p>Jogo educacional 2D sobre lançamento oblíquo, em C com a biblioteca PIG. O jogador ajusta o ângulo para acertar os alvos e passar de fase.</p>
             <div class="repo">
               <a class="link" href="https://github.com/gdsribeiro/LancaBolinhas">GitHub</a>
-              <ul class="tags" aria-label="Stack">
-                <li class="tag tag-c"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/c/c-original.svg" alt="" width="16" height="16" loading="lazy">C</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-stack="C"></ul>
             </div>
             <span class="course course-special" data-testid="course">Tópicos Especiais em Computação</span>
           </li>
@@ -400,9 +364,7 @@
             <p>Um dos meus primeiros programas, feito no ensino médio.</p>
             <div class="repo">
               <a class="link" href="https://github.com/gdsribeiro/JavaForca">GitHub</a>
-              <ul class="tags" aria-label="Stack">
-                <li class="tag tag-java"><img class="icon-bright" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/java/java-original.svg" alt="" width="16" height="16" loading="lazy">Java</li>
-              </ul>
+              <ul class="tags" aria-label="Stack" data-stack="Java"></ul>
             </div>
           </li>
         </ul>
