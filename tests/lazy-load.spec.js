@@ -3,15 +3,6 @@ import { expect, test } from '@playwright/test';
 const viewports = [{ width: 390, height: 844 }, { width: 1440, height: 900 }];
 const carouselIcons = (page) => page.locator('.marquee img');
 
-// Guarda os pedidos ao CDN do React desde a abertura da página.
-function watchReact(page) {
-  const requests = [];
-  page.on('request', (request) => {
-    if (request.url().startsWith('https://esm.sh/')) requests.push(request.url());
-  });
-  return requests;
-}
-
 // Quanto falta rolar até o topo da faixa aparecer no fim da tela.
 const distanceToCarousel = (page) => page.locator('.marquee')
   .evaluate((element) => element.getBoundingClientRect().top - window.innerHeight);
@@ -20,12 +11,14 @@ for (const viewport of viewports) {
   test.describe(`em ${viewport.width}px`, () => {
     test.use({ viewport });
 
-    test('não baixa o React ao abrir a página', async ({ page }) => {
-      const requests = watchReact(page);
+    test('não monta o carrossel ao abrir a página', async ({ page }) => {
+      const requests = [];
+      page.on('request', (request) => requests.push(request.url()));
       await page.goto('/');
       await page.waitForLoadState('networkidle');
 
-      expect(requests).toEqual([]);
+      // O React é baixado pelas tags, mas o código do carrossel espera a faixa.
+      expect(requests.filter((url) => url.includes('SkillsCarousel'))).toEqual([]);
       await expect(carouselIcons(page)).toHaveCount(0);
     });
 

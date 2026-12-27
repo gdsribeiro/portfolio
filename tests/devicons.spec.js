@@ -10,6 +10,8 @@ async function expectLoaded(icons) {
 
 test('a stack das experiências tem ícones', async ({ page }) => {
   await page.goto('/#experiencia');
+  // O React troca os elementos das tags: espera ele terminar.
+  await page.waitForLoadState('networkidle');
   const icons = page.locator('#experiencia [data-testid="stack"] img');
 
   await expect(icons).toHaveCount(16); // 11 na Duranium e 5 na UFF
@@ -18,6 +20,8 @@ test('a stack das experiências tem ícones', async ({ page }) => {
 
 test('as linguagens dos projetos têm ícones', async ({ page }) => {
   await page.goto('/#projetos');
+  // O React troca os elementos das tags: espera ele terminar.
+  await page.waitForLoadState('networkidle');
   const icons = page.locator('#projetos .tag img');
 
   await expect(icons).toHaveCount(14);

@@ -109,6 +109,8 @@ test('com a fonte dobrada, as fotos pequenas não se sobrepõem', async ({ page 
 test('com a fonte dobrada, as tags e as disciplinas cabem nos cards', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/');
+  // O React troca os elementos das tags: espera ele terminar.
+  await page.waitForLoadState('networkidle');
   await doubleFont(page);
   await page.evaluate(() => document.fonts.ready);
 

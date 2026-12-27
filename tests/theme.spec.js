@@ -54,6 +54,8 @@ test('o foco do teclado fica visível', async ({ page }) => {
 test('os textos acompanham o tamanho de fonte escolhido no navegador', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
+  // As duas medições precisam dos mesmos elementos: espera o React das tags.
+  await page.waitForLoadState('networkidle');
   const sizes = () => page.locator('body *').evaluateAll((elements) => elements
     .filter((element) => element.checkVisibility()
       && [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim()))

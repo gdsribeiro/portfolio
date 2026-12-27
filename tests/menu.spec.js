@@ -44,6 +44,8 @@ test('o clique destaca o botão, mesmo quando a seção não alcança o topo', a
 
 test('o clique não passa o destaque pelas seções do caminho', async ({ page }) => {
   await page.goto('/');
+  // A montagem das tags no meio da rolagem atrasaria os eventos dela.
+  await page.waitForLoadState('networkidle');
   await page.evaluate(() => {
     window.seen = [];
     new MutationObserver(() => {
