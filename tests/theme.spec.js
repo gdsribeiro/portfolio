@@ -6,7 +6,7 @@ const widths = [320, 390, 768, 1024, 1440];
 test('a página usa o fundo escuro com texto branco', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(11, 18, 20)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(5, 8, 10)');
   await expect(page.locator('body')).toHaveCSS('color', 'rgb(255, 255, 255)');
 });
 
@@ -90,18 +90,18 @@ test('a navbar tem o mesmo fundo do header', async ({ page }) => {
 
   // O header não pinta fundo próprio: mostra o do body.
   await expect(page.locator('.site-header')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-  await expect(page.locator('.site-nav')).toHaveCSS('background-color', 'rgb(11, 18, 20)');
+  await expect(page.locator('.site-nav')).toHaveCSS('background-color', 'rgb(5, 8, 10)');
 });
 
 const backgrounds = [
   ['#inicio', 'rgb(20, 32, 39)'],
-  ['#experiencia', 'rgb(5, 8, 10)'],
+  ['#experiencia', 'rgb(11, 18, 20)'],
   ['#formacao', 'rgb(20, 32, 39)'],
-  ['#certificacoes', 'rgb(5, 8, 10)'],
-  ['.skills', 'rgb(27, 44, 54)'],
-  ['#destaques', 'rgb(5, 8, 10)'],
+  ['#certificacoes', 'rgb(11, 18, 20)'],
+  ['.skills', 'rgb(26, 79, 140)'],
+  ['#destaques', 'rgb(11, 18, 20)'],
   ['#projetos', 'rgb(20, 32, 39)'],
-  ['.site-footer', 'rgb(7, 26, 48)'],
+  ['.site-footer', 'rgb(6, 26, 51)'],
 ];
 
 test('as seções e o footer alternam os fundos escuros', async ({ page }) => {
@@ -110,6 +110,12 @@ test('as seções e o footer alternam os fundos escuros', async ({ page }) => {
   for (const [selector, color] of backgrounds) {
     await expect(page.locator(selector), selector).toHaveCSS('background-color', color);
   }
+});
+
+test('os cards de Projetos mantêm o fundo próprio', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.locator('.repo-card').first()).toHaveCSS('background-color', 'rgb(11, 18, 20)');
 });
 
 test('os cards de Destaques intercalam três tons de azul', async ({ page }) => {

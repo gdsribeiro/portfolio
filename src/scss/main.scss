@@ -1,8 +1,6 @@
-$bg: #0b1214;
+$bg: #05080a;
 $bg-raised: #142027;
-$bg-deep: #05080a;
-$bg-skills: #1b2c36;
-$navy: #071a30; // footer
+$bg-soft: #0b1214;
 $ink: #081012; // texto sobre fundo claro
 $muted: #b4c6c8;
 $blue: #113860;
@@ -261,7 +259,7 @@ ul {
 #experiencia,
 #certificacoes,
 #destaques {
-  background: $bg-deep;
+  background: $bg-soft;
 }
 
 .summary {
@@ -651,7 +649,7 @@ ul {
 }
 
 .repo-card {
-  --bs-card-bg: #{$bg};
+  --bs-card-bg: #{$bg-soft};
   --bs-card-border-width: 1px;
   --bs-card-border-color: #{$line};
   --bs-card-border-radius: 16px;
@@ -686,7 +684,7 @@ ul {
 
 .skills {
   padding: 2rem 0;
-  background: $bg-skills;
+  background: $blue-light;
 }
 
 .marquee {
@@ -737,7 +735,7 @@ ul {
 
 .site-footer {
   padding: 2rem 0;
-  background: $navy;
+  background: $blue-dark;
 
   .wrap {
     display: flex;
