@@ -1,9 +1,11 @@
-$bg: #0b1214;
+$bg: #05080a;
+$bg-raised: #142027;
+$bg-soft: #0b1214;
 $ink: #081012; // texto sobre fundo claro
 $muted: #b4c6c8;
-$blue: #0e2f55;
-$green: #0c3f36;
-$green-dark: #0a2521;
+$blue: #113860;
+$blue-light: #1a4f8c;
+$blue-dark: #061a33;
 $line: #1f5a50;
 $ring: #178563;
 $underline: #2fbf9b;
@@ -192,7 +194,7 @@ ul {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: $green;
+  background: $bg;
 
   @media (max-width: $compact-nav) {
     .wrap {
@@ -247,8 +249,17 @@ ul {
   padding: clamp(2.25rem, 5vw, 4rem) 0;
 }
 
-.section-green {
-  background: $green-dark;
+// Fundos intercalados entre as seções.
+#inicio,
+#formacao,
+#projetos {
+  background: $bg-raised;
+}
+
+#experiencia,
+#certificacoes,
+#destaques {
+  background: $bg-soft;
 }
 
 .summary {
@@ -417,14 +428,6 @@ ul {
   color: $muted;
 }
 
-.card-blue {
-  --bs-card-bg: #{$blue};
-}
-
-.card-green {
-  --bs-card-bg: #{$green};
-}
-
 // Destaques
 
 .highlights {
@@ -434,6 +437,19 @@ ul {
 
   .card {
     flex: 1 1 min(100%, 26.25rem);
+  }
+
+  // Três azuis intercalados.
+  > .card:nth-child(3n + 1) {
+    --bs-card-bg: #{$blue-dark};
+  }
+
+  > .card:nth-child(3n + 2) {
+    --bs-card-bg: #{$blue-light};
+  }
+
+  > .card:nth-child(3n) {
+    --bs-card-bg: #{$blue};
   }
 
   .card-full {
@@ -633,7 +649,7 @@ ul {
 }
 
 .repo-card {
-  --bs-card-bg: #{$bg};
+  --bs-card-bg: #{$bg-soft};
   --bs-card-border-width: 1px;
   --bs-card-border-color: #{$line};
   --bs-card-border-radius: 16px;
@@ -668,7 +684,7 @@ ul {
 
 .skills {
   padding: 2rem 0;
-  background: $blue;
+  background: $blue-light;
 }
 
 .marquee {
@@ -719,7 +735,7 @@ ul {
 
 .site-footer {
   padding: 2rem 0;
-  background: $blue;
+  background: $blue-dark;
 
   .wrap {
     display: flex;
