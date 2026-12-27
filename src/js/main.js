@@ -84,7 +84,7 @@ toggle.addEventListener('click', () => {
 });
 
 // Logo do KM2S: em tela larga, tem a altura do título mais o parágrafo, que
-// muda com a largura e com a fonte.
+// muda com a largura e com a fonte. Fica no meio do espaço que sobra ao lado.
 const intro = document.querySelector('.card-intro-layout');
 const introTitle = intro.querySelector('h3');
 const introLead = intro.querySelector('.card-lead');
@@ -99,9 +99,18 @@ function fitLogo() {
   }
   const height = introLead.getBoundingClientRect().bottom - introTitle.getBoundingClientRect().top;
   intro.style.setProperty('--logo-width', `${height * logoRatio}px`);
+  // Onde as letras terminam, já com a largura do logo descontada.
+  const range = document.createRange();
+  const right = Math.max(...[introTitle, introLead].flatMap((element) => {
+    range.selectNodeContents(element);
+    return [...range.getClientRects()].map((line) => line.right);
+  }));
+  intro.style.setProperty('--text-width', `${right - intro.getBoundingClientRect().left}px`);
 }
 
 // Um logo maior estreita o texto e pode aumentar a altura: o observador mede
 // de novo, no quadro seguinte, até estabilizar.
 const introSizes = new ResizeObserver(() => requestAnimationFrame(fitLogo));
 for (const element of [introTitle, introLead]) introSizes.observe(element);
+// A fonte pode mudar o fim das linhas sem mudar o tamanho dos blocos.
+document.fonts.ready.then(fitLogo);
