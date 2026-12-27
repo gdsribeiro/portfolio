@@ -33,3 +33,22 @@ test('o resumo são dois parágrafos justificados em um bloco centralizado', asy
     expect(Math.abs(box.x + box.width / 2 - pageWidth / 2)).toBeLessThan(2);
   }
 });
+
+for (const width of [390, 1440]) {
+  test(`em ${width}px o resumo tem fonte de 1.5rem`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+
+    for (const paragraph of await page.locator('.summary p').all()) {
+      await expect(paragraph).toHaveCSS('font-size', '24px');
+    }
+  });
+}
+
+test('em 320px, com a fonte em 200%, o resumo não rola para o lado', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/');
+  await page.addStyleTag({ content: ':root { font-size: 200%; }' });
+
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
