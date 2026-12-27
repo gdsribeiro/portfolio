@@ -484,6 +484,19 @@ ul {
   }
 }
 
+// Logo ao lado do título, com a altura de uma linha.
+.card-logo-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  img {
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+  }
+}
+
 .card-lead {
   max-width: 70ch;
   margin-bottom: 1.625rem;
