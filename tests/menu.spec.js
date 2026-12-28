@@ -22,12 +22,26 @@ test('os botões do menu ficam centralizados', async ({ page }) => {
   expect(Math.abs((first.x + last.x + last.width) / 2 - clientWidth / 2)).toBeLessThan(2);
 });
 
+test('o botão mostra a linha verde com o mouse em cima e a tira quando ele sai', async ({ page }) => {
+  await page.goto('/');
+  const link = page.getByRole('navigation').getByRole('link', { name: 'Projetos' });
+  await expect(link).toHaveCSS('border-bottom-color', 'rgba(0, 0, 0, 0)');
+
+  await link.hover();
+  await expect(link).toHaveCSS('border-bottom-color', 'rgb(45, 255, 158)');
+  // O destaque da seção atual continua no lugar.
+  await expect(current(page)).toHaveText(['Início']);
+
+  await page.mouse.move(5, 500);
+  await expect(link).toHaveCSS('border-bottom-color', 'rgba(0, 0, 0, 0)');
+});
+
 test('o botão da seção atual fica destacado conforme a rolagem', async ({ page }) => {
   await page.goto('/');
   await expect(current(page)).toHaveText(['Início']);
   await expect(current(page)).toHaveCSS('border-bottom-color', 'rgb(45, 255, 158)');
 
-  for (const [id, name] of [['experiencia', 'Experiência'], ['certificacoes', 'Formação'], ['destaques', 'Destaques'], ['projetos', 'Projetos'], ['inicio', 'Início']]) {
+  for (const [id, name] of [['experiencia', 'Experiência'], ['destaques', 'Destaques'], ['projetos', 'Projetos'], ['certificacoes', 'Certificações'], ['cursos', 'Certificações'], ['inicio', 'Início']]) {
     await page.evaluate((target) => document.getElementById(target).scrollIntoView({ behavior: 'instant' }), id);
     await expect(current(page)).toHaveText([name]);
   }

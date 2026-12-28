@@ -22,7 +22,7 @@ test('a foto abre ampliada, sem legenda, e o foco vai para Fechar', async ({ pag
   await expect(dialog(page).getByRole('button', { name: 'Fechar' })).toBeFocused();
 });
 
-test('a foto ampliada tem só o X para fechar, e as setas não trocam a foto', async ({ page }) => {
+test('a foto ampliada tem só o X como botão, e as setas não trocam a foto', async ({ page }) => {
   await photo(page, photos[0]).click();
 
   await expect(dialog(page).getByRole('button')).toHaveCount(1);
@@ -49,6 +49,22 @@ test('o X fecha e devolve o foco para a foto', async ({ page }) => {
   await expect(photo(page, photos[2])).toBeFocused();
 });
 
+test('clicar fora da foto ampliada fecha e devolve o foco para a foto', async ({ page }) => {
+  await photo(page, photos[0]).click();
+  // O <dialog> ocupa a tela toda: o canto é a área escura em volta da foto.
+  await dialog(page).click({ position: { x: 8, y: 8 } });
+
+  await expect(dialog(page)).toBeHidden();
+  await expect(photo(page, photos[0])).toBeFocused();
+});
+
+test('clicar na própria foto ampliada não fecha', async ({ page }) => {
+  await photo(page, photos[0]).click();
+  await dialog(page).getByRole('img').click();
+
+  await expect(dialog(page)).toBeVisible();
+});
+
 // Foto em pé, a mais difícil de caber.
 for (const [width, height] of [[320, 568], [667, 375], [1440, 900]]) {
   test(`a foto ampliada e o X cabem na tela em ${width}px`, async ({ page }) => {
@@ -66,7 +82,7 @@ for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     const images = page.locator('.photo img');
 
-    await expect(images).toHaveCount(8);
+    await expect(images).toHaveCount(12);
     for (const image of await images.all()) {
       await image.scrollIntoViewIfNeeded();
       await expect(image).toHaveJSProperty('complete', true);

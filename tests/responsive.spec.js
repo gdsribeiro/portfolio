@@ -22,14 +22,14 @@ for (const [width, height] of [[360, 740], [375, 667], [576, 900], [1920, 1080],
   });
 }
 
-for (const [width, height] of [[320, 640], [360, 740], [375, 667], [390, 844], [667, 375]]) {
-  test(`os cinco botões do menu cabem em uma linha em ${width}x${height}`, async ({ page }) => {
+for (const [width, height] of [[667, 375], [768, 1024], [1440, 900]]) {
+  test(`os seis botões do menu cabem em uma linha em ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
     const links = page.getByRole('navigation').getByRole('link');
 
-    await expect(links).toHaveCount(5);
+    await expect(links).toHaveCount(6);
     const rows = new Set();
     for (const link of await links.all()) {
       await expect(link).toBeInViewport({ ratio: 1 });
@@ -38,13 +38,26 @@ for (const [width, height] of [[320, 640], [360, 740], [375, 667], [390, 844], [
       rows.add(box.y);
     }
     expect(rows.size).toBe(1);
-    // A fonte muda de largura conforme o sistema, então precisa sobrar espaço.
-    const spare = await page.getByRole('navigation').evaluate((nav) => {
-      const wrap = nav.parentElement;
-      const { paddingLeft, paddingRight } = getComputedStyle(wrap);
-      return wrap.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight) - nav.scrollWidth;
-    });
-    expect(spare).toBeGreaterThanOrEqual(8);
+  });
+}
+
+// No celular os botões não cabem: o menu desliza e traz o da seção atual.
+for (const width of [320, 390]) {
+  test(`em ${width}px o menu desliza até o botão da seção atual`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const link = (name) => page.getByRole('navigation').getByRole('link', { name });
+    await expect(link('Início')).toBeInViewport({ ratio: 1 });
+    await expect(link('Certificações')).not.toBeInViewport({ ratio: 1 });
+
+    for (const [id, name] of [['certificacoes', 'Certificações'], ['destaques', 'Destaques'], ['inicio', 'Início']]) {
+      await page.evaluate((target) => document.getElementById(target).scrollIntoView({ behavior: 'instant' }), id);
+      await expect(link(name)).toHaveAttribute('aria-current', 'location');
+      await expect(link(name)).toBeInViewport({ ratio: 1 });
+    }
+    expect((await link('Início').boundingBox()).height).toBeGreaterThanOrEqual(44);
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
   });
 }
 
@@ -103,7 +116,7 @@ test('com a fonte dobrada, as fotos pequenas não se sobrepõem', async ({ page 
     return boxes.filter((box, index) => box.right > card.right || boxes.slice(index + 1).some((other) => box.left < other.right
       && other.left < box.right && box.top < other.bottom && other.top < box.bottom)).length;
   }));
-  expect(rows).toEqual([0, 0]);
+  expect(rows).toEqual([0, 0, 0]);
 });
 
 test('com a fonte dobrada, as tags e as disciplinas cabem nos cards', async ({ page }) => {
@@ -123,3 +136,19 @@ test('com a fonte dobrada, as tags e as disciplinas cabem nos cards', async ({ p
     .map((tag) => tag.textContent.trim()));
   expect(cut).toEqual([]);
 });
+
+// Enquanto a fonte do Google não chega, o texto usa a fonte reserva, que pode
+// ser mais larga. A Verdana é uma das mais largas.
+for (const family of ['system-ui', 'Verdana']) {
+  test(`em 320px, com a fonte em 200% e a reserva ${family}, a página não rola para o lado`, async ({ page }) => {
+    await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.abort());
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('/');
+    await page.evaluate((name) => {
+      document.documentElement.style.fontSize = '200%';
+      document.body.style.fontFamily = name;
+    }, family);
+
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
+  });
+}

@@ -100,6 +100,7 @@ const backgrounds = [
   ['#experiencia', 'rgb(11, 18, 20)'],
   ['#formacao', 'rgb(20, 32, 39)'],
   ['#certificacoes', 'rgb(11, 18, 20)'],
+  ['#cursos', 'rgb(20, 32, 39)'],
   ['.skills', 'rgb(26, 79, 140)'],
   ['#destaques', 'rgb(11, 18, 20)'],
   ['#projetos', 'rgb(20, 32, 39)'],
@@ -126,5 +127,18 @@ test('os cards de Destaques intercalam três tons de azul', async ({ page }) => 
   const colors = await page.locator('#destaques .card').evaluateAll((cards) => cards
     .map((card) => getComputedStyle(card).backgroundColor));
   const [first, second, third] = ['rgb(6, 26, 51)', 'rgb(26, 79, 140)', 'rgb(17, 56, 96)'];
-  expect(colors).toEqual([first, second, third, first, second]);
+  expect(colors).toEqual([first, second, third, first, second, third]);
+});
+
+test('o texto selecionado usa o verde de detalhe com letra escura', async ({ page }) => {
+  await page.goto('/');
+
+  const selectors = ['body', 'h2', '.site-nav a', '.tag', '#destaques .card p', '#destaques .card a', '.repo-card p'];
+  for (const selector of selectors) {
+    const selection = await page.locator(selector).first().evaluate((element) => {
+      const { backgroundColor, color } = getComputedStyle(element, '::selection');
+      return { backgroundColor, color };
+    });
+    expect(selection, selector).toEqual({ backgroundColor: 'rgb(45, 255, 158)', color: 'rgb(8, 16, 18)' });
+  }
 });
