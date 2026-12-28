@@ -1,48 +1,52 @@
 import { expect, test } from '@playwright/test';
 
-// Área: assuntos visíveis com a linha fechada e cursos, com escola e conclusão.
+// Alura, por área: assuntos visíveis com a linha fechada e cursos, com a conclusão.
 const areas = {
-  'Back-end': ['Node.js, Java, MySQL e C#', [
-    ['Rest com NodeJS: API com Express e MySQL', 'Alura, 01/2021'],
-    ['NodeJS: Streaming de dados e Repositório', 'Alura, 06/2021'],
-    ['C#: criando sua primeira aplicação', 'Alura, 07/2026'],
-    ['Java básico', 'Curso em Vídeo, 01/2021'],
-    ['Java orientado a objetos', 'Curso em Vídeo, 02/2021'],
-    ['MySQL', 'Curso em Vídeo, 06/2021'],
+  'Back-end': ['Node.js e C#', [
+    ['Rest com NodeJS: API com Express e MySQL', '01/2021'],
+    ['NodeJS: Streaming de dados e Repositório', '06/2021'],
+    ['C#: criando sua primeira aplicação', '07/2026'],
   ]],
   'Front-end': ['JavaScript, Sass, LESS, Webpack e Gulp', [
-    ['Gulp: automação de tarefas front-end', 'Alura, 01/2021'],
-    ['LESS: CSS simples e produtivo', 'Alura, 01/2021'],
-    ['Webpack: Manipulando módulos na sua webapp', 'Alura, 02/2021'],
-    ['JavaScript: de padrões a uma abordagem funcional', 'Alura, 02/2022'],
-    ['JavaScript na Web: manipule o DOM com JavaScript', 'Alura, 01/2021'],
-    ['Front-end UI: Efeito paralaxe e carrossel', 'Alura, 05/2021'],
-    ['JS na Web: Armazenando dados no navegador', 'Alura, 01/2021'],
-    ['Sass: O CSS com superpoderes', 'Alura, 06/2021'],
-    ['JS na web: CRUD com JavaScript assíncrono', 'Alura, 01/2021'],
+    ['Gulp: automação de tarefas front-end', '01/2021'],
+    ['LESS: CSS simples e produtivo', '01/2021'],
+    ['Webpack: Manipulando módulos na sua webapp', '02/2021'],
+    ['JavaScript: de padrões a uma abordagem funcional', '02/2022'],
+    ['JavaScript na Web: manipule o DOM com JavaScript', '01/2021'],
+    ['Front-end UI: Efeito paralaxe e carrossel', '05/2021'],
+    ['JS na Web: Armazenando dados no navegador', '01/2021'],
+    ['Sass: O CSS com superpoderes', '06/2021'],
+    ['JS na web: CRUD com JavaScript assíncrono', '01/2021'],
   ]],
   DevOps: ['Linux, Windows, Docker, Git e NGINX', [
-    ['Linux I: conhecendo e utilizando o terminal', 'Alura, 01/2021'],
-    ['Linux II: programas, processos e pacotes', 'Alura, 01/2021'],
-    ['Windows Prompt: Trabalhando na linha de comando', 'Alura, 01/2021'],
-    ['Docker: Criando containers sem dor de cabeça', 'Alura, 07/2021'],
-    ['Git e Github: controle e compartilhe seu código', 'Alura, 12/2020'],
-    ['Git e Github: estratégias de ramificação, Conflitos e Pull Requests', 'Alura, 01/2021'],
-    ['NGINX: servidor Web, Proxy Reverso e API Gateway', 'Alura, 07/2021'],
-    ['NGINX: performance, FastCGI e HTTPS', 'Alura, 09/2021'],
+    ['Linux I: conhecendo e utilizando o terminal', '01/2021'],
+    ['Linux II: programas, processos e pacotes', '01/2021'],
+    ['Windows Prompt: Trabalhando na linha de comando', '01/2021'],
+    ['Docker: Criando containers sem dor de cabeça', '07/2021'],
+    ['Git e Github: controle e compartilhe seu código', '12/2020'],
+    ['Git e Github: estratégias de ramificação, Conflitos e Pull Requests', '01/2021'],
+    ['NGINX: servidor Web, Proxy Reverso e API Gateway', '07/2021'],
+    ['NGINX: performance, FastCGI e HTTPS', '09/2021'],
   ]],
   'UX & Design': ['Usabilidade e experiência do usuário', [
-    ['UX Usability: facilite a vida do seu usuário no mobile', 'Alura, 07/2021'],
-    ['UX: entenda a experiência de usuário', 'Alura, 06/2021'],
+    ['UX Usability: facilite a vida do seu usuário no mobile', '07/2021'],
+    ['UX: entenda a experiência de usuário', '06/2021'],
   ]],
   Cloud: ['Amazon EC2 e Amazon VPC', [
-    ['Amazon EC2: alta disponibilidade e escalabilidade em uma aplicação', 'Alura, 07/2026'],
-    ['Amazon VPC: configurando redes na AWS', 'Alura, 07/2026'],
+    ['Amazon EC2: alta disponibilidade e escalabilidade em uma aplicação', '07/2026'],
+    ['Amazon VPC: configurando redes na AWS', '07/2026'],
   ]],
 };
 
+const video = [
+  ['Java básico', '01/2021'],
+  ['Java orientado a objetos', '02/2021'],
+  ['MySQL', '06/2021'],
+];
+
 const section = (page) => page.getByRole('region', { name: 'Cursos', exact: true });
-const rows = (page) => section(page).locator('details');
+const school = (page, name) => section(page).locator('.school').filter({ has: page.getByRole('heading', { level: 3, name, exact: true }) });
+const rows = (page) => school(page, 'Alura').locator('details');
 const openAll = async (page) => {
   for (const summary of await rows(page).locator('summary').all()) await summary.click();
 };
@@ -56,8 +60,24 @@ test('os cursos têm seção própria, a última da página, depois das certific
   await expect(page.locator('main > section').last()).toHaveAccessibleName('Cursos');
 });
 
+test('a Alura e o Curso em Vídeo ficam separados, com o total de cada um', async ({ page }) => {
+  await expect(section(page).getByRole('heading', { level: 3 })).toHaveText(['Alura', 'Curso em Vídeo']);
+  await expect(school(page, 'Alura').locator('.school-count')).toHaveText('24 cursos');
+  await expect(school(page, 'Curso em Vídeo').locator('.school-count')).toHaveText('3 cursos');
+});
+
+test('os cursos do Curso em Vídeo aparecem direto, sem precisar abrir', async ({ page }) => {
+  const entry = school(page, 'Curso em Vídeo');
+  await expect(entry.locator('details')).toHaveCount(0);
+  await expect(entry.getByRole('listitem')).toHaveCount(video.length);
+  for (const [index, [name, date]] of video.entries()) {
+    await expect(entry.getByRole('listitem').nth(index).locator('span')).toHaveText([name, date]);
+    await expect(entry.getByRole('listitem').nth(index)).toBeVisible();
+  }
+});
+
 test('cada área mostra os assuntos e a quantidade antes de abrir', async ({ page }) => {
-  await expect(section(page).getByRole('heading', { level: 3 })).toHaveText(Object.keys(areas));
+  await expect(school(page, 'Alura').getByRole('heading', { level: 4 })).toHaveText(Object.keys(areas));
   for (const [index, [topics, courses]] of Object.values(areas).entries()) {
     const row = rows(page).nth(index);
     await expect(row.getByRole('list')).toBeHidden();
@@ -68,7 +88,7 @@ test('cada área mostra os assuntos e a quantidade antes de abrir', async ({ pag
   }
 });
 
-test('cada curso mostra a escola e o mês de conclusão, sem carga horária', async ({ page }) => {
+test('cada curso da Alura mostra o mês de conclusão, sem carga horária', async ({ page }) => {
   for (const [index, [, courses]] of Object.values(areas).entries()) {
     await expect(rows(page).nth(index).locator('li > span:first-child')).toHaveText(courses.map(([name]) => name));
     await expect(rows(page).nth(index).locator('li > span:last-child')).toHaveText(courses.map(([, info]) => info));
@@ -119,8 +139,8 @@ for (const [width, font] of [[320, '100%'], [320, '200%'], [768, '100%'], [1440,
     await openAll(page);
 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    const cut = await rows(page).evaluateAll((all) => all.flatMap((row) => [...row.querySelectorAll('h3, p, span')]
-      .filter((text) => text.getBoundingClientRect().right > row.getBoundingClientRect().right + 1)
+    const cut = await section(page).locator('.school').evaluateAll((all) => all.flatMap((school) => [...school.querySelectorAll('h3, h4, p, span')]
+      .filter((text) => text.getBoundingClientRect().right > school.getBoundingClientRect().right + 1)
       .map((text) => text.textContent)));
     expect(cut).toEqual([]);
   });

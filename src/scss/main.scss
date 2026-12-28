@@ -364,8 +364,39 @@ ul {
   scroll-margin-top: calc(#{$card-padding} + 2.5rem);
 }
 
-// Cursos: uma linha <details> por área, que abre sem JavaScript. Fechada, já
-// mostra os assuntos e a quantidade.
+// Cursos: um bloco por escola. Na Alura, cada área é uma linha <details>, que
+// abre sem JavaScript e, fechada, já mostra os assuntos e a quantidade.
+
+.school {
+  padding-top: 1.75rem;
+  border-top: 1px solid $line;
+
+  + .school {
+    margin-top: 1.75rem;
+  }
+
+  > .course-list {
+    padding-bottom: 0;
+  }
+}
+
+.school-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+
+  h3,
+  p {
+    margin: 0;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+}
 
 .course-area {
   border-top: 1px solid $line;
@@ -375,7 +406,7 @@ ul {
     grid-template-columns: minmax(0, 1fr) auto auto;
     gap: 0.25rem 1rem;
     align-items: center;
-    padding: 1.5rem 0;
+    padding: 1.125rem 0;
     list-style: none;
 
     &::-webkit-details-marker {
@@ -387,13 +418,14 @@ ul {
     }
   }
 
-  h3,
+  h4,
   p {
     margin: 0;
   }
 
-  h3 {
-    font-size: 1.5rem;
+  h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
   }
 
   .bi-chevron-down {
@@ -414,6 +446,7 @@ ul {
   grid-column: 1 / -1;
 }
 
+.school-count,
 .course-count,
 .course-info {
   color: $muted;
