@@ -86,6 +86,11 @@ for (const button of document.querySelectorAll('.photo')) {
 
 viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
 
+// O <dialog> ocupa a tela toda: clicar fora da foto é clicar nele mesmo.
+viewer.addEventListener('click', ({ target }) => {
+  if (target === viewer) viewer.close();
+});
+
 // Vídeos: o CSS esconde os extras enquanto o botão está recolhido.
 const toggle = document.querySelector('.toggle');
 const moreLabel = toggle.textContent;
