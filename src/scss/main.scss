@@ -372,6 +372,14 @@ ul {
   margin-top: 1rem;
 }
 
+.course-list {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  line-height: 1.65;
+  list-style: disc;
+  overflow-wrap: anywhere;
+}
+
 .course-group {
   min-width: 0;
   border: 1px solid $line;
@@ -403,25 +411,9 @@ ul {
     transform: rotate(180deg);
   }
 
-  ul {
-    padding: 0 min(1rem, 5vw) 0.5rem;
-  }
-
-  // No celular, o mês de conclusão fica sempre abaixo do nome.
-  li {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 1rem;
-    padding: 0.5rem 0;
-    border-top: 1px solid $line;
-    line-height: 1.5;
-
-    > span:first-child {
-      flex: 1 1 22rem;
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
+  .course-list {
+    margin: 0;
+    padding: 0 min(1rem, 5vw) 0.875rem calc(min(1rem, 5vw) + 1.25rem);
   }
 }
 
