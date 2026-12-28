@@ -34,6 +34,8 @@ test('cada card segue a ordem data, nome, descrição, links com stack e discipl
     expect(order).toMatch(/^period h3 p( repo)+( course)?$/);
     for (const repo of await card.locator('.repo').all()) {
       await expect(repo.getByRole('link')).toHaveCount(1);
+      // O KM2S só tem o link do site, sem tag.
+      if (await repo.getByRole('link', { name: 'Site', exact: true }).count()) continue;
       await expect(repo.locator('.tag').first()).toBeVisible();
     }
   }

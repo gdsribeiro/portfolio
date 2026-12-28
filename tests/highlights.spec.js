@@ -9,6 +9,7 @@ test('a seção Destaques mostra o KM2S com estudo de caso e site', async ({ pag
   for (const term of ['Problema', 'Decisão', 'Resultado']) {
     await expect(highlight.getByRole('term').filter({ hasText: term })).toBeVisible();
   }
+  await expect(highlight).not.toContainText('Vue');
   await expect(highlight.getByRole('link')).toHaveText(['Abrir o site do KM2S']);
   await expect(highlight.getByRole('link', { name: 'Abrir o site do KM2S' })).toHaveAttribute('href', 'https://km2s.gdsribeiro.com.br');
 });

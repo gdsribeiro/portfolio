@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 const stacks = [
   ['Python', 'Streamlit', 'Node.js', 'React', 'n8n', 'Claude Code', 'AWS', 'Docker', 'Supabase', 'Redis', 'GitHub'],
   ['Vue.js', 'Flask', 'PostgreSQL', 'Docker', 'GitHub'],
-  ['Vue'], ['JavaScript'], ['Vue'], ['Rust'], ['C'], ['JavaScript', 'MQTT'], ['JavaScript'],
+  ['JavaScript'], ['Rust'], ['C'], ['JavaScript', 'MQTT'], ['JavaScript'],
   ['JavaScript'], ['Python'], ['Python'], ['Java'], ['Haskell'], ['Python'], ['C'], ['C'], ['Java'],
 ];
 
@@ -96,6 +96,6 @@ test.describe('sem JavaScript', () => {
 
     await expectStacks(page);
     await expect(page.locator('#experiencia .tag').first()).toBeVisible();
-    await expect(page.locator('.tag img')).toHaveCount(32);
+    await expect(page.locator('.tag img')).toHaveCount(30);
   });
 });
