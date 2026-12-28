@@ -18,7 +18,7 @@ for (const [device, viewport] of [['desktop', { width: 1440, height: 900 }], ['c
       await page.goto('/');
       const cards = page.locator('.highlights .card');
 
-      await expect(cards).toHaveCount(5);
+      await expect(cards).toHaveCount(6);
       for (const card of await cards.all()) {
         await expect(card).toHaveCSS('box-shadow', highlightShadow);
         // O fio fica numa camada acima do conteúdo, que não pode bloquear o clique na foto.
@@ -42,7 +42,7 @@ for (const [device, viewport] of [['desktop', { width: 1440, height: 900 }], ['c
       await page.goto('/');
       const thumbs = page.locator('#destaques .thumbs img');
 
-      await expect(thumbs).toHaveCount(6);
+      await expect(thumbs).toHaveCount(9);
       for (const thumb of await thumbs.all()) {
         await expect(thumb).toHaveCSS('box-shadow', thumbShadow);
         await expect(thumb).toHaveCSS('border-radius', '8px');
