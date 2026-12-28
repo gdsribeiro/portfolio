@@ -79,6 +79,11 @@ body {
   background: $bg;
 }
 
+::selection {
+  color: $ink;
+  background: $accent;
+}
+
 main {
   flex-grow: 1;
 }
