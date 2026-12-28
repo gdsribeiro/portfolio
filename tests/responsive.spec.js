@@ -123,3 +123,19 @@ test('com a fonte dobrada, as tags e as disciplinas cabem nos cards', async ({ p
     .map((tag) => tag.textContent.trim()));
   expect(cut).toEqual([]);
 });
+
+// Enquanto a fonte do Google não chega, o texto usa a fonte reserva, que pode
+// ser mais larga. A Verdana é uma das mais largas.
+for (const family of ['system-ui', 'Verdana']) {
+  test(`em 320px, com a fonte em 200% e a reserva ${family}, a página não rola para o lado`, async ({ page }) => {
+    await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.abort());
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('/');
+    await page.evaluate((name) => {
+      document.documentElement.style.fontSize = '200%';
+      document.body.style.fontFamily = name;
+    }, family);
+
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
+  });
+}
