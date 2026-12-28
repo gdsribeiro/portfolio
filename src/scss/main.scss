@@ -407,7 +407,7 @@ ul {
     padding: 0 min(1rem, 5vw) 0.5rem;
   }
 
-  // No celular, a carga horária fica sempre abaixo do nome.
+  // No celular, o mês de conclusão fica sempre abaixo do nome.
   li {
     display: flex;
     flex-wrap: wrap;
@@ -427,7 +427,6 @@ ul {
 
 .course-info {
   font-size: 0.9375rem;
-  font-weight: 400;
   color: $muted;
 }
 
