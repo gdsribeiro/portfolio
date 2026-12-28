@@ -103,7 +103,7 @@ test('com a fonte dobrada, as fotos pequenas não se sobrepõem', async ({ page 
     return boxes.filter((box, index) => box.right > card.right || boxes.slice(index + 1).some((other) => box.left < other.right
       && other.left < box.right && box.top < other.bottom && other.top < box.bottom)).length;
   }));
-  expect(rows).toEqual([0, 0]);
+  expect(rows).toEqual([0, 0, 0]);
 });
 
 test('com a fonte dobrada, as tags e as disciplinas cabem nos cards', async ({ page }) => {

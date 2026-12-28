@@ -23,6 +23,7 @@ test('a seção Destaques mostra os projetos e os eventos na ordem escolhida', a
     'Edição de vídeo na Semana de Computação',
     'Bilros e Algoritmos',
     'Construção da SARndbox',
+    'Competições de programação',
   ]);
 });
 

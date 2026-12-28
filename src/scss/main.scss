@@ -504,6 +504,22 @@ ul {
     }
   }
 
+  // Foto em pé, estreita, ao lado do texto; quando não cabem os dois, ela fica em cima
+  // e ocupa a largura toda. O texto cresce muito mais, para a foto não alargar.
+  .card-media {
+    flex-flow: row wrap;
+    flex-basis: 100%;
+
+    .photo-main {
+      flex: 1 1 min(100%, 17.5rem);
+    }
+  }
+
+  .card-content {
+    flex: 999 1 min(100%, 14rem);
+    min-width: 0;
+  }
+
   .card-narrow {
     flex: 1 1 min(100%, 17.5rem);
   }

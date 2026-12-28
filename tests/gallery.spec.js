@@ -66,7 +66,7 @@ for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     const images = page.locator('.photo img');
 
-    await expect(images).toHaveCount(8);
+    await expect(images).toHaveCount(12);
     for (const image of await images.all()) {
       await image.scrollIntoViewIfNeeded();
       await expect(image).toHaveJSProperty('complete', true);
