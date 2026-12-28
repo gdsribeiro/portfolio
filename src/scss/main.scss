@@ -254,6 +254,17 @@ ul {
       border-bottom-color: $accent;
     }
 
+    // Só com mouse: no toque, o hover ficaria preso no botão depois do clique.
+    @media (hover: hover) {
+      &:hover {
+        border-bottom-color: $accent;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: border-bottom-color 0.15s ease-out;
+    }
+
     // A faixa corta o que passa dela, então o foco fica por dentro.
     &:focus-visible {
       outline-offset: -3px;
