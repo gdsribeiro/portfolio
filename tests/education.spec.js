@@ -18,17 +18,12 @@ test('mostra a formação em lista, sem logos das instituições', async ({ page
   await expect(education.getByRole('img')).toHaveCount(0);
 });
 
-test('as certificações e os cursos têm seção própria, seguida da faixa de habilidades', async ({ page }) => {
-  const certifications = page.getByRole('region', { name: 'Certificações e cursos' });
+test('as certificações têm seção própria, depois dos projetos', async ({ page }) => {
+  const certifications = page.getByRole('region', { name: 'Certificações' });
 
-  await expect(certifications.getByRole('heading', { level: 3 })).toHaveText([
-    'MuleSoft Certified Developer - Level 1',
-    'Alura',
-    'Curso em Vídeo',
-  ]);
-  await expect(certifications.getByTestId('period').first()).toHaveText('fevereiro de 2026');
-  await expect(page.locator('#certificacoes + section')).toHaveAccessibleName('Habilidades');
-  await expect(page.locator('#formacao + section')).toHaveAccessibleName('Certificações e cursos');
+  await expect(certifications.getByRole('heading', { level: 3 })).toHaveText('MuleSoft Certified Developer - Level 1');
+  await expect(certifications.getByTestId('period')).toHaveText('fevereiro de 2026');
+  await expect(page.locator('#projetos + section')).toHaveAccessibleName('Certificações');
 });
 
 test('só o bacharelado mostra o título do TCC', async ({ page }) => {

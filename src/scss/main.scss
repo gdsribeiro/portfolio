@@ -47,7 +47,6 @@ $courses: (
 
 $nav-height: 3rem;
 $narrow: 399.98px; // header compacto
-$compact-nav: 374.98px; // menu compacto
 $card-padding: clamp(1.25rem, 3vw, 2.125rem);
 $thumb-radius: 8px;
 
@@ -220,23 +219,17 @@ ul {
   z-index: 3; // acima dos cards e dos ícones em queda
   background: $bg;
 
-  @media (max-width: $compact-nav) {
-    .wrap {
-      padding: 0 0.125rem; // o menu é centralizado: a sobra vira margem
-    }
-  }
-
   nav {
     display: flex;
-    gap: clamp(0.625rem, 2vw, 1.75rem);
+    gap: clamp(1.125rem, 2vw, 1.75rem);
     width: fit-content;
     max-width: 100%;
     margin: 0 auto;
-    overflow-x: auto;
+    overflow-x: auto; // no celular os botões não cabem, e o menu desliza
+    scrollbar-width: none;
 
-    @media (max-width: $compact-nav) {
-      gap: 0.375rem;
-      letter-spacing: -0.01em;
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
     }
   }
 
@@ -276,6 +269,7 @@ ul {
 // Fundos intercalados entre as seções.
 #inicio,
 #formacao,
+#cursos,
 #projetos {
   background: $bg-raised;
 }
@@ -300,7 +294,7 @@ ul {
   }
 }
 
-// Listas de Experiência, Formação e Certificações e cursos
+// Listas de Experiência, Formação e Certificações
 
 .entry {
   padding: 1.75rem 0;
@@ -370,62 +364,76 @@ ul {
   scroll-margin-top: calc(#{$card-padding} + 2.5rem);
 }
 
-// Cursos: uma caixa <details> por área, que abre sem JavaScript.
+// Cursos: uma linha <details> por área, que abre sem JavaScript. Fechada, já
+// mostra os assuntos e a quantidade.
 
-.courses {
-  display: grid;
-  gap: 0.625rem;
-  margin-top: 1rem;
-}
-
-.course-list {
-  margin-top: 0.75rem;
-  padding-left: 1.25rem;
-  line-height: 1.65;
-  list-style: disc;
-  overflow-wrap: anywhere;
-}
-
-.course-group {
-  min-width: 0;
-  border: 1px solid $line;
-  border-radius: 12px;
-  background: $bg-raised;
+.course-area {
+  border-top: 1px solid $line;
 
   summary {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0.25rem 1rem;
     align-items: center;
-    gap: 0.75rem;
-    min-height: 2.75rem;
-    padding: 0.625rem min(1rem, 5vw);
-    border-radius: inherit;
-    font-weight: 600;
+    padding: 1.5rem 0;
     list-style: none;
 
     &::-webkit-details-marker {
       display: none;
     }
 
-    > span:first-child {
-      flex: 1;
-      min-width: 0;
-      overflow-wrap: anywhere;
+    &:hover .bi-chevron-down {
+      color: $accent;
+    }
+  }
+
+  h3,
+  p {
+    margin: 0;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  .bi-chevron-down {
+    font-size: 1.125rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 0.2s ease-out;
     }
   }
 
   &[open] .bi-chevron-down {
     transform: rotate(180deg);
   }
+}
 
-  .course-list {
-    margin: 0;
-    padding: 0 min(1rem, 5vw) 0.875rem calc(min(1rem, 5vw) + 1.25rem);
+.course-topics {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+
+.course-count,
+.course-info {
+  color: $muted;
+}
+
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.125rem 2.5rem;
+  padding: 0.25rem 0 2rem;
+  line-height: 1.5;
+
+  span {
+    display: block;
+    overflow-wrap: anywhere;
   }
 }
 
 .course-info {
   font-size: 0.9375rem;
-  color: $muted;
 }
 
 // Tags

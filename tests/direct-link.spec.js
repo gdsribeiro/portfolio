@@ -6,7 +6,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 
   test.describe(`em ${viewport.width}px`, () => {
     test.use({ viewport });
 
-    for (const id of ['formacao', 'destaques', 'projetos']) {
+    for (const id of ['formacao', 'destaques', 'projetos', 'certificacoes']) {
       test(`o link direto para #${id} continua na seção depois de tudo carregar`, async ({ page }) => {
         await page.goto(`/#${id}`);
         await page.waitForLoadState('networkidle');

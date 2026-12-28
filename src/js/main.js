@@ -1,13 +1,19 @@
 // Menu: destaca o botão da seção que está logo abaixo do menu fixo.
 const menu = document.querySelector('.site-nav');
-const links = [...document.querySelectorAll('nav a')];
+const nav = menu.querySelector('nav');
+const links = [...nav.querySelectorAll('a')];
 const targets = links.map((link) => document.querySelector(link.hash));
 
 function highlight(current) {
+  if (current.hasAttribute('aria-current')) return;
   for (const link of links) {
     if (link === current) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
+  // No celular o menu desliza: deixa o botão atual no meio.
+  const { left, width } = current.getBoundingClientRect();
+  const area = nav.getBoundingClientRect();
+  nav.scrollBy({ left: left + width / 2 - area.left - area.width / 2 });
 }
 
 function highlightByScroll() {
