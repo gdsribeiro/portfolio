@@ -90,7 +90,7 @@ test('o KM2S tem o link do site, sem indicação de código privado', async () =
 
   await expect(km2s).not.toContainText('código privado');
   await expect(km2s).toContainText('atualizado em 07/2026');
-  await expect(km2s).toContainText('Vue');
+  await expect(km2s.getByRole('listitem')).toHaveCount(0);
   await expect(km2s.getByRole('link')).toHaveText(['Site']);
   await expect(km2s.getByRole('link')).toHaveAttribute('href', 'https://km2s.gdsribeiro.com.br');
   await expect(km2s.locator('.bi-github')).toHaveCount(0);
