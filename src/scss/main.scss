@@ -83,6 +83,12 @@ main {
   flex-grow: 1;
 }
 
+// Reserva a largura do ícone: sem isso, a fonte de ícones que chega depois quebra
+// uma linha nos cards e tira o link direto do lugar.
+.bi::before {
+  min-width: 1em;
+}
+
 // Com a fonte ampliada, uma palavra longa quebra em vez de alargar a página.
 h2,
 h3 {
