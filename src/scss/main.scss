@@ -47,7 +47,6 @@ $courses: (
 
 $nav-height: 3rem;
 $narrow: 399.98px; // header compacto
-$compact-nav: 374.98px; // menu compacto
 $card-padding: clamp(1.25rem, 3vw, 2.125rem);
 $thumb-radius: 8px;
 
@@ -86,6 +85,12 @@ body {
 
 main {
   flex-grow: 1;
+}
+
+// Reserva a largura do ícone: sem isso, a fonte de ícones que chega depois quebra
+// uma linha nos cards e tira o link direto do lugar.
+.bi::before {
+  min-width: 1em;
 }
 
 // Com a fonte ampliada, uma palavra longa quebra em vez de alargar a página.
@@ -219,23 +224,17 @@ ul {
   z-index: 3; // acima dos cards e dos ícones em queda
   background: $bg;
 
-  @media (max-width: $compact-nav) {
-    .wrap {
-      padding: 0 0.125rem; // o menu é centralizado: a sobra vira margem
-    }
-  }
-
   nav {
     display: flex;
-    gap: clamp(0.625rem, 2vw, 1.75rem);
+    gap: clamp(1.125rem, 2vw, 1.75rem);
     width: fit-content;
     max-width: 100%;
     margin: 0 auto;
-    overflow-x: auto;
+    overflow-x: auto; // no celular os botões não cabem, e o menu desliza
+    scrollbar-width: none;
 
-    @media (max-width: $compact-nav) {
-      gap: 0.375rem;
-      letter-spacing: -0.01em;
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
     }
   }
 
@@ -286,6 +285,7 @@ ul {
 // Fundos intercalados entre as seções.
 #inicio,
 #formacao,
+#cursos,
 #projetos {
   background: $bg-raised;
 }
@@ -379,6 +379,111 @@ ul {
 // O link do TCC para no topo do card, e não no título, para mostrar a data.
 #highlight-km2s {
   scroll-margin-top: calc(#{$card-padding} + 2.5rem);
+}
+
+// Cursos: um bloco por escola. Na Alura, cada área é uma linha <details>, que
+// abre sem JavaScript e, fechada, já mostra os assuntos e a quantidade.
+
+.school {
+  padding-top: 1.75rem;
+  border-top: 1px solid $line;
+
+  + .school {
+    margin-top: 1.75rem;
+  }
+
+  > .course-list {
+    padding-bottom: 0;
+  }
+}
+
+.school-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+
+  h3,
+  p {
+    margin: 0;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+}
+
+.course-area {
+  border-top: 1px solid $line;
+
+  summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0.25rem 1rem;
+    align-items: center;
+    padding: 1.125rem 0;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover .bi-chevron-down {
+      color: $accent;
+    }
+  }
+
+  h4,
+  p {
+    margin: 0;
+  }
+
+  h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .bi-chevron-down {
+    font-size: 1.125rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 0.2s ease-out;
+    }
+  }
+
+  &[open] .bi-chevron-down {
+    transform: rotate(180deg);
+  }
+}
+
+.course-topics {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+
+.school-count,
+.course-count,
+.course-info {
+  color: $muted;
+}
+
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.125rem 2.5rem;
+  padding: 0.25rem 0 2rem;
+  line-height: 1.5;
+
+  span {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+}
+
+.course-info {
+  font-size: 0.9375rem;
 }
 
 // Tags
