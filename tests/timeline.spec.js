@@ -30,7 +30,7 @@ test('o período fica à direita do conteúdo no desktop e depois do título e d
   for (const [width, sideBySide] of [[1440, true], [768, true], [390, false]]) {
     await page.setViewportSize({ width, height: 900 });
 
-    for (const [list, count] of [['#experiencia', 2], ['#formacao', 2], ['#certificacoes', 1]]) {
+    for (const [list, count] of [['#experiencia', 2], ['#formacao', 2], ['#certificacoes', 3]]) {
       await expect(page.locator(`${list} .entry`)).toHaveCount(count);
       for (const item of await page.locator(`${list} .entry`).all()) {
         const entry = await item.boundingBox();
@@ -81,5 +81,7 @@ test('as datas têm o mês por extenso', async ({ page }) => {
     'setembro de 2019 a julho de 2026',
     'agosto de 2015 a dezembro de 2018',
     'fevereiro de 2026',
+    'novembro de 2020 a julho de 2026',
+    'janeiro a junho de 2021',
   ]);
 });

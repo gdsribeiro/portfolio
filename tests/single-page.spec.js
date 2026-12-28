@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 
 // O menu tem cinco botões; Certificações e Habilidades entram na sequência sem botão.
 const names = ['Início', 'Experiência', 'Formação', 'Destaques', 'Projetos'];
-const sections = ['Início', 'Experiência', 'Formação', 'Certificações', 'Habilidades', 'Destaques', 'Projetos'];
+const sections = ['Início', 'Experiência', 'Formação', 'Certificações e cursos', 'Habilidades', 'Destaques', 'Projetos'];
 const section = (page, name) => page.getByRole('region', { name, exact: true });
 const menuLink = (page, name) => page.getByRole('navigation').getByRole('link', { name, exact: true });
 
