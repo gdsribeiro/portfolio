@@ -316,6 +316,7 @@ ul {
   padding-left: 1.25rem;
   line-height: 1.65;
   list-style: disc;
+  overflow-wrap: anywhere; // a fonte reserva é mais larga que a do Google
 }
 
 .entry-period {
