@@ -80,7 +80,7 @@ test('cada entrega diz o que foi feito e explica os termos técnicos', async () 
 });
 
 const stacks = [
-  ['Python', 'Streamlit', 'Node.js', 'React', 'n8n', 'Claude Code', 'AWS', 'Docker', 'Supabase', 'Redis', 'GitHub'],
+  ['Python', 'React', 'Streamlit', 'Node.js', 'Claude Code', 'n8n', 'Redis', 'Supabase', 'AWS', 'Docker', 'GitHub'],
   ['Vue.js', 'Flask', 'PostgreSQL', 'Docker', 'GitHub'],
 ];
 

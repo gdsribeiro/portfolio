@@ -3,9 +3,9 @@ import { expect, test } from '@playwright/test';
 
 // Na ordem da página: Experiência, Destaques e Projetos.
 const stacks = [
-  ['Python', 'Streamlit', 'Node.js', 'React', 'n8n', 'Claude Code', 'AWS', 'Docker', 'Supabase', 'Redis', 'GitHub'],
+  ['Python', 'React', 'Streamlit', 'Node.js', 'Claude Code', 'n8n', 'Redis', 'Supabase', 'AWS', 'Docker', 'GitHub'],
   ['Vue.js', 'Flask', 'PostgreSQL', 'Docker', 'GitHub'],
-  ['JavaScript'], ['JavaScript', 'SCSS', 'React', 'Claude Code'], ['Rust'], ['C'], ['JavaScript', 'MQTT'], ['JavaScript'],
+  ['JavaScript'], ['JavaScript', 'React', 'SCSS', 'Claude Code'], ['Rust'], ['C'], ['JavaScript', 'MQTT'], ['JavaScript'],
   ['JavaScript'], ['Python'], ['Python'], ['Java'], ['Haskell'], ['Python'], ['C'], ['C'], ['Java'],
 ];
 
