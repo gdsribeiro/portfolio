@@ -107,6 +107,14 @@ test('o botão é secundário e fica ao lado de "Entre em contato"', async ({ pa
   expect(second.x).toBeGreaterThan(first.x + first.width);
 });
 
+test('o botão tem o ícone de compartilhar, fora do nome lido pelo leitor de tela', async ({ page }) => {
+  await page.goto('/');
+
+  const icon = share(page).locator('.bi-box-arrow-up');
+  await expect(icon).toBeVisible();
+  await expect(icon).toHaveAttribute('aria-hidden', 'true');
+});
+
 test('o botão mostra o foco pelo teclado', async ({ page }) => {
   await page.goto('/');
   await contact(page).focus();
