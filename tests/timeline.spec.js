@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 // Do mais recente para o mais antigo, pela data de início.
 const titles = [
   'Estágio em Engenharia de Software',
-  'Programador Júnior em PD&I',
+  'Programador Júnior em projeto de PD&I',
 ];
 
 let items;
@@ -55,6 +55,27 @@ test('o período fica à direita do conteúdo no desktop e depois do título e d
         }
       }
     }
+  }
+});
+
+const deliveries = [
+  [
+    'Participei do desenvolvimento de produtos SaaS.',
+    'Implementei agentes de IA para processos internos, reduzindo tempo operacional e retrabalho.',
+    'Refatorei componentes críticos, deixando o código mais legível, rápido e fácil de manter.',
+    'Pesquisei e criei Skills (instruções reutilizáveis para assistentes de IA) para melhorar o uso de IA na programação da equipe.',
+  ],
+  [
+    'Fiz a manutenção e o suporte de um sistema de monitoramento de BOP (Blowout Preventer), equipamento de segurança que evita vazamentos descontrolados em poços de petróleo.',
+    'Desenvolvi um catálogo de componentes para as equipes de engenharia.',
+    'Colaborei na adaptação da arquitetura, preparando-a para sistemas futuros.',
+    'Auxiliei na instalação do sistema em empresas parceiras.',
+  ],
+];
+
+test('cada entrega diz o que foi feito e explica os termos técnicos', async () => {
+  for (const [index, texts] of deliveries.entries()) {
+    await expect(items.nth(index).getByTestId('deliveries').getByRole('listitem')).toHaveText(texts);
   }
 });
 
