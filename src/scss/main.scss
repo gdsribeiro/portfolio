@@ -310,8 +310,78 @@ ul {
   background: $bg-soft;
 }
 
-.summary {
+// Selo, resumo e botões dividem a mesma coluna centralizada.
+.availability,
+.summary,
+.home-actions {
   max-width: 50rem;
+}
+
+// Largura do texto, sem pintar a coluna inteira. Ícone e texto dizem o estado,
+// que não depende da cor.
+.availability {
+  display: flex;
+  flex-wrap: wrap; // com a fonte muito ampliada, o texto desce para baixo do ícone
+  align-items: flex-start;
+  gap: 0.25rem 0.75rem;
+  margin: 0 auto 1.75rem;
+  padding: 0.875rem min(1.25rem, 4vw); // em vw: cabe com a fonte ampliada
+  border: 1.5px solid $underline;
+  border-radius: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+
+  i {
+    font-size: 1.25rem;
+    color: $accent;
+  }
+
+  > div {
+    flex: 1 1 11rem;
+    min-width: 0;
+  }
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    font-size: 1.125rem;
+  }
+
+  span {
+    color: $muted;
+  }
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap; // recebe mais botões sem alargar a página
+  gap: 0.75rem;
+  margin: 1.75rem auto 0;
+}
+
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: $ink;
+  text-align: center;
+  text-decoration: none;
+  background: $accent;
+
+  &:hover {
+    color: $ink;
+    text-decoration: underline 2px;
+    text-underline-offset: 5px;
+  }
+}
+
+.summary {
   margin: 0 auto;
   font-size: 1.5rem;
   line-height: 1.65;
