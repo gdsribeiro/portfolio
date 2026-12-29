@@ -761,36 +761,19 @@ ul {
     }
   }
 
-  // Foto em pé, estreita, ao lado do texto; abaixo de 34.25em (548px), em cima dele,
-  // na largura toda e com a direita cortada. A mesma largura está em js/photos.js.
-  // A proporção reserva o espaço antes de a foto chegar.
+  // Foto em pé, estreita, ao lado do texto; quando não cabem os dois, ela fica em cima
+  // e ocupa a largura toda. O texto cresce muito mais, para a foto não alargar.
   .card-media {
-    flex-flow: row nowrap;
+    flex-flow: row wrap;
     flex-basis: 100%;
 
     .photo-main {
-      flex: 0 0 min(50%, 17.5rem);
-
-      img {
-        aspect-ratio: 960 / 1280;
-      }
-    }
-
-    @media (width < 34.25em) {
-      flex-direction: column;
-
-      .photo-main {
-        flex-basis: auto;
-
-        img {
-          aspect-ratio: 720 / 1280;
-        }
-      }
+      flex: 1 1 min(100%, 15.5rem);
     }
   }
 
   .card-content {
-    flex: 1 1 auto;
+    flex: 999 1 min(100%, 14rem);
     min-width: 0;
   }
 

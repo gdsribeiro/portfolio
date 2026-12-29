@@ -92,56 +92,51 @@ test('o zoom tem mais resolução que a miniatura e só é baixado ao ampliar', 
   expect(requests).toContain(zoom);
 });
 
-// maratona3: inteira quando fica ao lado do texto; no celular, em cima dele,
-// com a altura completa e a direita cortada.
-const versions = [
-  { width: 390, ratio: 9 / 16, card: { width: 720, height: 1280 }, zoom: { width: 720, height: 1280 } },
-  { width: 547, ratio: 9 / 16, card: { width: 720, height: 1280 }, zoom: { width: 720, height: 1280 } },
-  { width: 548, ratio: 3 / 4, card: { width: 800, height: 1067 }, zoom: { width: 960, height: 1280 } },
-  { width: 1440, ratio: 3 / 4, card: { width: 800, height: 1067 }, zoom: { width: 960, height: 1280 } },
-];
+// maratona3 perde a direita em todas as telas e mantém a altura completa.
+const cropped = { width: 720, height: 1280 };
 const portraitButton = (page) => page.getByRole('button', { name: `Ampliar foto: ${portrait}` });
 
-for (const { width, ratio, card, zoom } of versions) {
-  test(`em ${width}px a foto das competições usa a versão certa e só ela é baixada`, async ({ page }) => {
+for (const width of [320, 390, 600, 1440]) {
+  test(`em ${width}px a foto das competições é a recortada, baixada uma vez, no card e no zoom`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
-    const requests = new Set();
+    const requests = [];
     page.on('request', (request) => {
-      if (request.url().includes('maratona3')) requests.add(new URL(request.url()).pathname);
+      if (request.url().includes('maratona3')) requests.push(new URL(request.url()).pathname);
     });
     await page.reload();
     const image = portraitButton(page).getByRole('img');
 
-    expect(await fileSize(image)).toEqual(card);
-    await page.waitForLoadState('networkidle');
-    expect([...requests]).toEqual([await image.getAttribute('src')]);
+    expect(await fileSize(image)).toEqual(cropped);
     const box = await image.boundingBox();
-    expect(box.width / box.height).toBeCloseTo(ratio, 2);
-    const title = await page.getByRole('heading', { name: 'Competições de programação' }).boundingBox();
-    expect(title.y >= box.y + box.height).toBe(ratio < 0.6);
-
+    expect(box.width / box.height).toBeCloseTo(9 / 16, 2);
     await portraitButton(page).click();
-    expect(await fileSize(dialogImage(page))).toEqual(zoom);
+    expect(await fileSize(dialogImage(page))).toEqual(cropped);
+    await page.waitForLoadState('networkidle');
+    expect(new Set(requests)).toEqual(new Set([await image.getAttribute('src')]));
   });
 }
 
-test('a foto das competições troca de versão quando a tela muda de largura', async ({ page }) => {
-  const image = portraitButton(page).getByRole('img');
-  await page.setViewportSize({ width: 390, height: 844 });
-  await expect.poll(async () => (await fileSize(image)).width).toBe(720);
-  await page.setViewportSize({ width: 844, height: 390 });
-  await expect.poll(async () => (await fileSize(image)).width).toBe(800);
-});
+// Ao lado do texto, a foto define a altura do card ou a acompanha: sem faixas.
+for (const width of [1024, 1440]) {
+  test(`em ${width}px a foto das competições preenche a altura do card`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const image = portraitButton(page).getByRole('img');
+    await fileSize(image);
+    const card = await page.getByRole('article', { name: 'Competições de programação' }).boundingBox();
+
+    expect(Math.abs(card.height - (await image.boundingBox()).height)).toBeLessThan(2);
+  });
+}
 
 test.describe('antes de o JavaScript rodar', () => {
   test.use({ javaScriptEnabled: false });
 
-  for (const { width, ratio } of versions) {
+  for (const width of [390, 1440]) {
     test(`em ${width}px o espaço da foto das competições já está reservado`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
       const box = await page.locator('img[data-photo="maratonas/maratona3.jpeg"]').boundingBox();
 
-      expect(box.width / box.height).toBeCloseTo(ratio, 2);
+      expect(box.width / box.height).toBeCloseTo(9 / 16, 2);
     });
   }
 });
