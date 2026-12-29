@@ -9,6 +9,7 @@ const highlights = [
 ];
 
 const cards = [
+  ['Este portfólio', 'O site que você está vendo. Tem testes automatizados em Playwright, que o CI do GitHub Actions roda a cada envio de código.'],
   ['Keep My Secrets Secret (KM2S)', 'Extensão de navegador que mascara dados sensíveis e os retira da página enquanto estão ocultos. É o projeto do meu TCC na UFF.'],
   ['Jogo da cobrinha em Rust', 'O clássico jogo da cobrinha, que fiz para experimentar a linguagem Rust.'],
   ['PIADA PURA', 'Cliente e servidor em C para troca de mensagens, com um protocolo próprio: o Protocolo Interativo de Amigos com Diversão A rodo. O servidor usa threads para atender vários clientes.'],
