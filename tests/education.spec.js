@@ -18,12 +18,12 @@ test('mostra a formação em lista, sem logos das instituições', async ({ page
   await expect(education.getByRole('img')).toHaveCount(0);
 });
 
-test('as certificações têm seção própria, depois dos projetos', async ({ page }) => {
+test('as certificações têm seção própria, depois da formação', async ({ page }) => {
   const certifications = page.getByRole('region', { name: 'Certificações' });
 
   await expect(certifications.getByRole('heading', { level: 3 })).toHaveText('MuleSoft Certified Developer - Level 1');
   await expect(certifications.getByTestId('period')).toHaveText('fevereiro de 2026');
-  await expect(page.locator('#projetos + section')).toHaveAccessibleName('Certificações');
+  await expect(page.locator('#formacao + section')).toHaveAccessibleName('Certificações');
 });
 
 test('só o bacharelado mostra o título do TCC', async ({ page }) => {
