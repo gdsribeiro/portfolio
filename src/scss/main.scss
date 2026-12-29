@@ -50,7 +50,7 @@ $narrow: 399.98px; // header compacto
 $card-padding: clamp(1.25rem, 3vw, 2.125rem);
 $thumb-radius: 8px;
 
-// Profundidade: só cards de Destaques, miniaturas (vídeos e fotos) e cards de Projetos.
+// Profundidade: só cards de Destaques, miniaturas (vídeos e fotos), cards de Projetos e a foto do header nas telas largas.
 $highlight-shadow: 0 2px 4px rgb(0 0 0 / 45%), 0 8px 20px rgb(0 0 0 / 40%);
 $highlight-edge: inset 0 1px 0 rgb(255 255 255 / 9%); // fio de luz no topo
 $thumb-shadow: 0 2px 6px rgb(0 0 0 / 45%);
@@ -183,19 +183,31 @@ ul {
 }
 
 .identity-photo {
-  width: 68px;
-  height: 68px;
+  width: 96px;
+  height: 96px;
   border: 3px solid $ring;
   border-radius: 50%;
 
+  // Nas telas largas a foto atravessa o menu, que fica centralizado e longe dela.
+  // Em em: com a fonte do navegador ampliada, o menu cresce e a foto não desce.
+  @media (min-width: 56.3125em) { // 901px com a fonte padrão
+    position: relative;
+    z-index: 4; // acima do menu
+    align-self: flex-start;
+    width: 144px;
+    height: 144px;
+    margin-bottom: -82px; // o header fica com a altura do texto, e a foto sobra
+    box-shadow: $highlight-shadow;
+  }
+
   @media (max-width: 900px) {
-    width: 52px;
-    height: 52px;
+    width: 72px;
+    height: 72px;
   }
 
   @media (max-width: $narrow) {
-    width: 44px;
-    height: 44px;
+    width: 56px;
+    height: 56px;
   }
 }
 
