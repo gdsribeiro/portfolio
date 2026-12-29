@@ -44,7 +44,7 @@ test('o portfólio tem data, stack e link para o GitHub', async ({ page }) => {
   const portfolio = card(page, 'Este portfólio');
 
   await expect(portfolio).toContainText('atualizado em 12/2026');
-  await expect(portfolio.getByRole('list', { name: 'Stack' }).getByRole('listitem')).toHaveText(['JavaScript', 'SCSS', 'React']);
+  await expect(portfolio.getByRole('list', { name: 'Stack' }).getByRole('listitem')).toHaveText(['JavaScript', 'SCSS', 'React', 'Claude Code']);
   await expect(portfolio.getByRole('link', { name: 'portfolio no GitHub' })).toHaveAttribute('href', 'https://github.com/gdsribeiro/portfolio');
 });
 
@@ -61,7 +61,7 @@ test('cada tag do portfólio tem a sua cor, com contraste legível', async ({ pa
     expect(contrast(color, background)).toBeGreaterThanOrEqual(4.5);
     colors.push(border);
   }
-  expect(new Set(colors).size).toBe(3);
+  expect(new Set(colors).size).toBe(4);
 });
 
 test('agrupa a agenda telefônica e os trabalhos de linguagens formais', async ({ page }) => {
