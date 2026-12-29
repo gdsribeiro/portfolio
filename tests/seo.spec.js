@@ -100,3 +100,10 @@ test('os dados estruturados descrevem a pessoa, sem dados de contato pessoal', a
   }
   await expect(page.getByRole('banner')).toContainText(data.jobTitle);
 });
+
+test('o texto do Início apresenta o profissional', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.getByRole('region', { name: 'Início', exact: true }))
+    .toContainText('Profissional formado em Ciência da Computação (UFF)');
+});
