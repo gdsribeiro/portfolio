@@ -347,6 +347,29 @@ ul {
   overflow-wrap: anywhere; // a fonte reserva é mais larga que a do Google
 }
 
+// Selo à esquerda dos dados da certificação.
+.entry-badged {
+  display: flex;
+  flex-wrap: wrap; // com a fonte muito ampliada, o texto desce para baixo do selo
+  align-items: flex-start;
+  gap: 1rem;
+
+  .entry-body {
+    flex: 1 1 10rem;
+    min-width: 0;
+  }
+}
+
+// O respiro mantém as pontas do selo dentro do círculo branco.
+.entry-badge {
+  flex: none;
+  height: 96px;
+  padding: 10px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
+}
+
 .entry-period {
   margin-top: 0.25rem;
   color: $muted;
