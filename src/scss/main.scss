@@ -910,6 +910,20 @@ ul {
   }
 }
 
+// Em uma coluna, só os 4 primeiros até o botão ser acionado. Como nos vídeos,
+// sem JavaScript todos ficam visíveis e o botão não aparece.
+@media (scripting: enabled) and (max-width: 699.98px) {
+  .repos:has(+ .toggle[aria-expanded='false']) > li:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@media (min-width: 700px) {
+  .repos + .toggle {
+    display: none;
+  }
+}
+
 .repo-card {
   --bs-card-bg: #{$bg-soft};
   --bs-card-border-width: 1px;
