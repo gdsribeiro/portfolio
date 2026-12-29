@@ -67,7 +67,7 @@ test('nenhum outro elemento ganha sombra', async ({ page }) => {
   await page.waitForLoadState('networkidle');
 
   const others = await page.locator('body *').evaluateAll((elements) => elements
-    .filter((element) => !element.matches('.highlights .card, .video-thumb, .thumbs img, .repo-card'))
+    .filter((element) => !element.matches('.highlights .card, .video-thumb, .thumbs img, .repo-card, .identity-photo'))
     .filter((element) => [null, '::before', '::after']
       .some((pseudo) => getComputedStyle(element, pseudo).boxShadow !== 'none'))
     .map((element) => element.outerHTML.slice(0, 80)));

@@ -83,3 +83,11 @@ for (const width of [390, 900]) {
     expect(photo.y + photo.height).toBeLessThanOrEqual((await page.getByRole('banner').boundingBox()).height);
   });
 }
+
+// A sombra destaca a foto onde ela passa por cima do menu e do Início.
+test('nas telas largas a foto tem sombra', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+
+  await expect(photoOf(page)).not.toHaveCSS('box-shadow', 'none');
+});
