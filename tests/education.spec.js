@@ -26,6 +26,15 @@ test('as certificações têm seção própria, depois da formação', async ({ 
   await expect(page.locator('#formacao + section')).toHaveAccessibleName('Certificações');
 });
 
+test('a certificação MuleSoft mostra o ID da credencial e o link de verificação', async ({ page }) => {
+  const certifications = page.getByRole('region', { name: 'Certificações' });
+  const link = certifications.getByRole('link', { name: 'Verificar a certificação MuleSoft', exact: true });
+
+  await expect(certifications).toContainText('ID da credencial: 7472041');
+  await expect(link).toHaveText('Verificar');
+  await expect(link).toHaveAttribute('href', 'https://trailhead.salesforce.com/credentials/verification');
+});
+
 test('só o bacharelado mostra o título do TCC', async ({ page }) => {
   const entries = page.locator('#formacao .entry');
 
