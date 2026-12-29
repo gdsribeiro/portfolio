@@ -282,17 +282,18 @@ ul {
   padding: clamp(2.25rem, 5vw, 4rem) 0;
 }
 
-// Fundos intercalados entre as seções.
+// Fundos intercalados entre as seções. Destaques e Projetos repetem o tom porque
+// a faixa azul de Habilidades fica entre eles.
 #inicio,
-#formacao,
-#cursos,
-#projetos {
+#destaques,
+#projetos,
+#certificacoes {
   background: $bg-raised;
 }
 
 #experiencia,
-#certificacoes,
-#destaques {
+#formacao,
+#cursos {
   background: $bg-soft;
 }
 

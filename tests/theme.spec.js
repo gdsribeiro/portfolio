@@ -98,12 +98,12 @@ test('a navbar tem o mesmo fundo do header', async ({ page }) => {
 const backgrounds = [
   ['#inicio', 'rgb(20, 32, 39)'],
   ['#experiencia', 'rgb(11, 18, 20)'],
-  ['#formacao', 'rgb(20, 32, 39)'],
-  ['#certificacoes', 'rgb(11, 18, 20)'],
-  ['#cursos', 'rgb(20, 32, 39)'],
+  ['#destaques', 'rgb(20, 32, 39)'],
   ['.skills', 'rgb(26, 79, 140)'],
-  ['#destaques', 'rgb(11, 18, 20)'],
   ['#projetos', 'rgb(20, 32, 39)'],
+  ['#formacao', 'rgb(11, 18, 20)'],
+  ['#certificacoes', 'rgb(20, 32, 39)'],
+  ['#cursos', 'rgb(11, 18, 20)'],
   ['.site-footer', 'rgb(6, 26, 51)'],
 ];
 

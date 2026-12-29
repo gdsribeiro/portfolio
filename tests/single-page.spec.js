@@ -10,8 +10,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 // O menu tem seis botões; Habilidades e Cursos entram na sequência sem botão.
-const names = ['Início', 'Experiência', 'Formação', 'Destaques', 'Projetos', 'Certificações'];
-const sections = ['Início', 'Experiência', 'Formação', 'Habilidades', 'Destaques', 'Projetos', 'Certificações', 'Cursos'];
+const names = ['Início', 'Experiência', 'Destaques', 'Projetos', 'Formação', 'Certificações'];
+const sections = ['Início', 'Experiência', 'Destaques', 'Habilidades', 'Projetos', 'Formação', 'Certificações', 'Cursos'];
 const section = (page, name) => page.getByRole('region', { name, exact: true });
 const menuLink = (page, name) => page.getByRole('navigation').getByRole('link', { name, exact: true });
 
@@ -51,7 +51,7 @@ test('cada botão do menu rola até a sua seção, sem esconder as outras', asyn
   }
 });
 
-for (const [hash, name] of [['inicio', 'Início'], ['experiencia', 'Experiência'], ['formacao', 'Formação'], ['destaques', 'Destaques'], ['projetos', 'Projetos'], ['certificacoes', 'Certificações']]) {
+for (const [hash, name] of [['inicio', 'Início'], ['experiencia', 'Experiência'], ['destaques', 'Destaques'], ['projetos', 'Projetos'], ['formacao', 'Formação'], ['certificacoes', 'Certificações']]) {
   for (const width of [390, 1280]) {
     test(`o link direto #${hash} abre na seção ${name} em ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 720 });
