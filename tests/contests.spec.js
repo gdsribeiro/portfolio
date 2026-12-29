@@ -52,13 +52,11 @@ for (const width of [1024, 1440]) {
   });
 }
 
-test('no celular a foto das competições fica acima do texto, na largura do card', async ({ page }) => {
+test('no celular o card das competições começa pelo texto, com a foto nas miniaturas', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const card = await contests(page).boundingBox();
-  const photo = await contests(page).locator('.photo-main').boundingBox();
   const title = await contests(page).getByRole('heading').boundingBox();
+  const photo = await contests(page).getByRole('button', { name: /camiseta da Maratona/ }).boundingBox();
 
-  expect(photo.width).toBeCloseTo(card.width, 0);
-  expect(title.y).toBeGreaterThanOrEqual(photo.y + photo.height);
+  expect(photo.y).toBeGreaterThan(title.y + title.height);
 });

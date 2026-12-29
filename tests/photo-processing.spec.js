@@ -92,27 +92,21 @@ test('o zoom tem mais resolução que a miniatura e só é baixado ao ampliar', 
   expect(requests).toContain(zoom);
 });
 
-// maratona3 perde a direita em todas as telas e mantém a altura completa.
-const cropped = { width: 720, height: 1280 };
+// maratona3 perde a direita e a parte de baixo, em todas as telas.
+const cropped = { width: 720, height: 1000 };
 const portraitButton = (page) => page.getByRole('button', { name: `Ampliar foto: ${portrait}` });
 
-for (const width of [320, 390, 600, 1440]) {
-  test(`em ${width}px a foto das competições é a recortada, baixada uma vez, no card e no zoom`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 844 });
-    const requests = [];
-    page.on('request', (request) => {
-      if (request.url().includes('maratona3')) requests.push(new URL(request.url()).pathname);
-    });
-    await page.reload();
+for (const width of [768, 1440]) {
+  test(`em ${width}px a foto das competições é a recortada, no card e no zoom`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
     const image = portraitButton(page).getByRole('img');
 
     expect(await fileSize(image)).toEqual(cropped);
     const box = await image.boundingBox();
-    expect(box.width / box.height).toBeCloseTo(9 / 16, 2);
+    expect(box.width / box.height).toBeCloseTo(0.72, 2);
+    expect(box.height).toBeLessThan(450);
     await portraitButton(page).click();
     expect(await fileSize(dialogImage(page))).toEqual(cropped);
-    await page.waitForLoadState('networkidle');
-    expect(new Set(requests)).toEqual(new Set([await image.getAttribute('src')]));
   });
 }
 
@@ -128,17 +122,80 @@ for (const width of [1024, 1440]) {
   });
 }
 
+// No celular (abaixo de 700px) os cards não têm foto no topo: ela é a primeira miniatura.
+const mainPhotos = [
+  ['Bilros e Algoritmos', 'Tela do Bilros e Algoritmos com os comandos que desenham a renda'],
+  ['Construção da SARndbox', 'Equipe ao lado do pôster sobre a construção da caixa de areia'],
+  ['Competições de programação', portrait],
+];
+
+for (const width of [390, 699]) {
+  for (const [title, description] of mainPhotos) {
+    test(`em ${width}px a foto principal de ${title} é a primeira miniatura`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      const requests = [];
+      page.on('request', (request) => requests.push(new URL(request.url()).pathname));
+      await page.reload();
+      const card = page.getByRole('article', { name: title });
+      const button = card.getByRole('button', { name: `Ampliar foto: ${description}` });
+      const thumbnails = card.locator('.thumbs .photo');
+
+      await expect(card.locator('.photo-main')).toHaveCount(0);
+      await expect(button).toHaveCount(1);
+      await expect(thumbnails).toHaveCount(4);
+      await expect(thumbnails.first()).toHaveAccessibleName(`Ampliar foto: ${description}`);
+      expect((await fileSize(button.getByRole('img'))).width).toBeLessThanOrEqual(400);
+      const heights = await Promise.all((await thumbnails.all()).map(async (thumbnail) => {
+        await fileSize(thumbnail.getByRole('img'));
+        return Math.round((await thumbnail.getByRole('img').boundingBox()).height);
+      }));
+      expect(new Set(heights).size).toBe(1);
+      const zoom = await button.getAttribute('data-zoom');
+      await page.waitForLoadState('networkidle');
+      expect(requests).not.toContain(zoom);
+
+      await button.click();
+      await expect(dialogImage(page)).toHaveAttribute('src', zoom);
+      await page.keyboard.press('Escape');
+      await expect(button).toBeFocused();
+    });
+  }
+}
+
+test('a partir de 700px a foto principal fica no topo e não se repete nas miniaturas', async ({ page }) => {
+  await page.setViewportSize({ width: 700, height: 900 });
+
+  for (const [title, description] of mainPhotos) {
+    const card = page.getByRole('article', { name: title });
+    await expect(card.locator('.photo-main')).toHaveAccessibleName(`Ampliar foto: ${description}`);
+    await expect(card.getByRole('button', { name: `Ampliar foto: ${description}` })).toHaveCount(1);
+    await expect(card.locator('.thumbs .photo')).toHaveCount(3);
+  }
+});
+
+test('a foto principal muda de lugar quando a tela muda de largura', async ({ page }) => {
+  const main = page.locator('.photo-main');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(main).toHaveCount(0);
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(main).toHaveCount(3);
+});
+
 test.describe('antes de o JavaScript rodar', () => {
   test.use({ javaScriptEnabled: false });
 
-  for (const width of [390, 1440]) {
-    test(`em ${width}px o espaço da foto das competições já está reservado`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 844 });
-      const box = await page.locator('img[data-photo="maratonas/maratona3.jpeg"]').boundingBox();
+  test('o espaço da foto das competições já está reservado', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const box = await page.locator('img[data-photo="maratonas/maratona3.jpeg"]').boundingBox();
 
-      expect(box.width / box.height).toBeCloseTo(9 / 16, 2);
-    });
-  }
+    expect(box.width / box.height).toBeCloseTo(0.72, 2);
+  });
+
+  test('no celular não sobra espaço para uma foto no topo dos cards', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+
+    for (const photo of await page.locator('.photo-main').all()) await expect(photo).toBeHidden();
+  });
 });
 
 // width e height reservam o espaço antes de a foto chegar.

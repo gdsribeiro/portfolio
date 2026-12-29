@@ -16,7 +16,7 @@ Para adicionar uma foto:
 2. No `src/index.html`, copie um botão `.photo`, sem `src`: ponha o caminho em `data-photo` (ex.: `bilro/foto5.jpeg`), o `alt` e as dimensões do original em `width` e `height`.
 3. Ajuste a contagem de fotos nos testes e rode `npm test`.
 
-Para recortar uma foto, importe-a à parte em `src/js/photos.js`, como `maratona3.jpeg`, que perde a direita em todas as telas.
+Para recortar uma foto, importe-a à parte em `src/js/photos.js`, como `maratona3.jpeg`, cortada com `?crop=720x1000` a partir do canto superior esquerdo. Abaixo de 700 px, a foto do topo de um card vira a primeira miniatura dele.
 
 ## Comandos
 

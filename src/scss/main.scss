@@ -768,7 +768,7 @@ ul {
     flex-basis: 100%;
 
     .photo-main {
-      flex: 1 1 min(100%, 15.5rem);
+      flex: 1 1 min(100%, 17.5rem);
     }
   }
 
@@ -896,6 +896,14 @@ ul {
       outline: 3px solid $accent;
       outline-offset: -3px;
     }
+  }
+}
+
+// No celular os cards não têm foto no topo: o js/photos.js a leva para as miniaturas.
+// Esconder desde já evita que o espaço apareça e suma.
+@media (max-width: 699.98px) {
+  .highlights .card > .photo-main {
+    display: none;
   }
 }
 
