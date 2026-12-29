@@ -98,11 +98,12 @@ test('mostra a stack de cada emprego, com um ícone por tecnologia', async () =>
 // Quantas tags cabem por linha na Duranium (12) e na UFF (7).
 for (const [width, rows] of [
   [320, [[2, 2, 2, 2, 2, 2], [2, 2, 2, 1]]],
+  [375, [[3, 3, 3, 3], [3, 3, 1]]],
   [390, [[3, 3, 3, 3], [3, 3, 1]]],
   [768, [[3, 3, 3, 3], [3, 3, 1]]],
   [1440, [[6, 6], [7]]],
 ]) {
-  test(`as linhas de tags têm a mesma quantidade em ${width}px`, async ({ page }) => {
+  test(`as linhas de tags têm a mesma quantidade, à esquerda, em ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(() => document.fonts.ready);
 
@@ -116,6 +117,16 @@ for (const [width, rows] of [
 
       await expect.poll(measure).toEqual(expected);
       expect(await stack.evaluate((list) => list.scrollWidth - list.clientWidth)).toBeLessThanOrEqual(0);
+
+      // Encostadas à esquerda, com o mesmo espaço entre uma e outra.
+      const spaces = await stack.evaluate((list) => {
+        const { left } = list.getBoundingClientRect();
+        const boxes = [...list.children].map((tag) => tag.getBoundingClientRect());
+        return boxes.map((box, i) => (box.top === boxes[i - 1]?.top
+          ? Math.round(box.left - boxes[i - 1].right)
+          : Math.round(box.left - left)));
+      });
+      expect(spaces).toEqual(expected.flatMap((count) => [0, ...Array(count - 1).fill(8)]));
     }
   });
 }

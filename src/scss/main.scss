@@ -631,34 +631,40 @@ ul {
 
 // Nas experiências, as linhas têm a mesma quantidade de tags: 2, 3 ou, em tela
 // larga, 6 (ou uma linha só, até 7 tags). Em rem, acompanha a fonte ampliada.
+// O flex não força a quebra depois de N itens; float com clear, sim, e mantém as
+// tags encostadas à esquerda.
+@mixin tags-per-row($count) {
+  display: flow-root;
+  margin-bottom: -0.5rem; // desconta o espaço abaixo da última linha
+
+  .tag {
+    float: left;
+    margin: 0 0.5rem 0.5rem 0;
+
+    &:nth-child(#{$count}n + 1) {
+      clear: left;
+    }
+  }
+}
+
 .entry-tags {
   container-type: inline-size;
 
-  .tags {
-    justify-items: start;
-  }
-
-  @container (min-width: 15.5rem) {
+  @container (min-width: 15.5rem) and (max-width: 20.74rem) {
     .tags {
-      display: grid;
-      grid-template-columns: repeat(2, max-content);
+      @include tags-per-row(2);
     }
   }
 
-  @container (min-width: 21.75rem) {
+  @container (min-width: 20.75rem) and (max-width: 44.99rem) {
     .tags {
-      grid-template-columns: repeat(3, max-content);
+      @include tags-per-row(3);
     }
   }
 
   @container (min-width: 45rem) {
-    .tags {
-      display: flex;
-    }
-
     .tags:has(> :nth-child(8)) {
-      display: grid;
-      grid-template-columns: repeat(6, max-content);
+      @include tags-per-row(6);
     }
   }
 }
