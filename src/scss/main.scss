@@ -25,6 +25,7 @@ $stacks: (
   streamlit: #ff7b7b,
   nodejs: #8fd96b,
   react: #61dafb,
+  sass: #ee85c4,
   n8n: #ff7a9c,
   claude: #e8906c,
   aws: #ffb547,
@@ -50,7 +51,7 @@ $narrow: 399.98px; // header compacto
 $card-padding: clamp(1.25rem, 3vw, 2.125rem);
 $thumb-radius: 8px;
 
-// Profundidade: só cards de Destaques, miniaturas (vídeos e fotos) e cards de Projetos.
+// Profundidade: só cards de Destaques, miniaturas (vídeos e fotos), cards de Projetos e a foto do header nas telas largas.
 $highlight-shadow: 0 2px 4px rgb(0 0 0 / 45%), 0 8px 20px rgb(0 0 0 / 40%);
 $highlight-edge: inset 0 1px 0 rgb(255 255 255 / 9%); // fio de luz no topo
 $thumb-shadow: 0 2px 6px rgb(0 0 0 / 45%);
@@ -183,19 +184,31 @@ ul {
 }
 
 .identity-photo {
-  width: 68px;
-  height: 68px;
+  width: 96px;
+  height: 96px;
   border: 3px solid $ring;
   border-radius: 50%;
 
+  // Nas telas largas a foto atravessa o menu, que fica centralizado e longe dela.
+  // Em em: com a fonte do navegador ampliada, o menu cresce e a foto não desce.
+  @media (min-width: 56.3125em) { // 901px com a fonte padrão
+    position: relative;
+    z-index: 4; // acima do menu
+    align-self: flex-start;
+    width: 144px;
+    height: 144px;
+    margin-bottom: -82px; // o header fica com a altura do texto, e a foto sobra
+    box-shadow: $highlight-shadow;
+  }
+
   @media (max-width: 900px) {
-    width: 52px;
-    height: 52px;
+    width: 72px;
+    height: 72px;
   }
 
   @media (max-width: $narrow) {
-    width: 44px;
-    height: 44px;
+    width: 56px;
+    height: 56px;
   }
 }
 
@@ -282,27 +295,97 @@ ul {
   padding: clamp(2.25rem, 5vw, 4rem) 0;
 }
 
-// Fundos intercalados entre as seções.
+// Fundos intercalados entre as seções. Destaques e Projetos repetem o tom porque
+// a faixa azul de Habilidades fica entre eles.
 #inicio,
-#formacao,
-#cursos,
-#projetos {
+#destaques,
+#projetos,
+#certificacoes {
   background: $bg-raised;
 }
 
 #experiencia,
-#certificacoes,
-#destaques {
+#formacao,
+#cursos {
   background: $bg-soft;
 }
 
-.summary {
+// Selo de disponibilidade, alinhado à esquerda do resumo. Ícone e texto dizem o
+// estado, que não depende da cor.
+.availability {
+  display: flex;
+  flex-wrap: wrap; // com a fonte muito ampliada, o texto desce para baixo do ícone
+  align-items: flex-start;
+  gap: 0.25rem 0.75rem;
+  width: fit-content;
+  max-width: min(100%, 50rem);
+  margin: 0 auto 1.75rem max(0px, (100% - 50rem) / 2);
+  padding: 0.875rem min(1.25rem, 4vw); // em vw: cabe com a fonte ampliada
+  border: 1.5px solid $underline;
+  border-radius: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+
+  i {
+    font-size: 1.25rem;
+    color: $accent;
+  }
+
+  > div {
+    flex: 1 1 11rem;
+    min-width: 0;
+  }
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    font-size: 1.125rem;
+  }
+
+  span {
+    color: $muted;
+  }
+}
+
+// Resumo e botões dividem a mesma coluna centralizada.
+.summary,
+.home-actions {
   max-width: 50rem;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap; // recebe mais botões sem alargar a página
+  gap: 0.75rem;
+  margin: 1.75rem auto 0;
+}
+
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: $ink;
+  text-align: center;
+  text-decoration: none;
+  background: $accent;
+
+  &:hover {
+    color: $ink;
+    text-decoration: underline 2px;
+    text-underline-offset: 5px;
+  }
+}
+
+.summary {
   margin: 0 auto;
   font-size: 1.5rem;
   line-height: 1.65;
-  text-align: justify;
-  text-indent: 2em;
   hyphens: auto;
 
   p:last-child {
@@ -333,6 +416,29 @@ ul {
   line-height: 1.65;
   list-style: disc;
   overflow-wrap: anywhere; // a fonte reserva é mais larga que a do Google
+}
+
+// Selo à esquerda dos dados da certificação.
+.entry-badged {
+  display: flex;
+  flex-wrap: wrap; // com a fonte muito ampliada, o texto desce para baixo do selo
+  align-items: flex-start;
+  gap: 1rem;
+
+  .entry-body {
+    flex: 1 1 10rem;
+    min-width: 0;
+  }
+}
+
+// O respiro mantém as pontas do selo dentro do círculo branco.
+.entry-badge {
+  flex: none;
+  height: 96px;
+  padding: 10px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
 }
 
 .entry-period {
@@ -872,6 +978,20 @@ ul {
 
   @media (min-width: 1100px) {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// Em uma coluna, só os 4 primeiros até o botão ser acionado. Como nos vídeos,
+// sem JavaScript todos ficam visíveis e o botão não aparece.
+@media (scripting: enabled) and (max-width: 699.98px) {
+  .repos:has(+ .toggle[aria-expanded='false']) > li:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@media (min-width: 700px) {
+  .repos + .toggle {
+    display: none;
   }
 }
 

@@ -96,7 +96,7 @@ test('com a fonte dobrada, o nome e o cargo não se partem no meio da palavra', 
 test('com a fonte dobrada, as miniaturas dos vídeos cabem nos cards', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/');
-  await page.getByRole('button', { name: /Ver mais/ }).click();
+  await page.getByRole('button', { name: 'Ver mais 3 vídeos' }).click();
   await doubleFont(page);
 
   const cut = await page.locator('.video-thumb').evaluateAll((thumbs) => thumbs
@@ -124,6 +124,8 @@ test('com a fonte dobrada, as tags e as disciplinas cabem nos cards', async ({ p
   await page.goto('/');
   // O React troca os elementos das tags: espera ele terminar.
   await page.waitForLoadState('networkidle');
+  // Com os cards recolhidos, as tags deles não seriam medidas.
+  await page.locator('#projetos .toggle').click();
   await doubleFont(page);
   await page.evaluate(() => document.fonts.ready);
 

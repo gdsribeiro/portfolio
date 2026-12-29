@@ -24,7 +24,7 @@ test('as linguagens dos projetos têm ícones', async ({ page }) => {
   await page.waitForLoadState('networkidle');
   const icons = page.locator('#projetos .tag img');
 
-  await expect(icons).toHaveCount(13);
+  await expect(icons).toHaveCount(17);
   await expectLoaded(icons);
 });
 

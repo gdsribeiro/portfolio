@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 const stacks = [
   ['Python', 'Streamlit', 'Node.js', 'React', 'n8n', 'Claude Code', 'AWS', 'Docker', 'Supabase', 'Redis', 'GitHub'],
   ['Vue.js', 'Flask', 'PostgreSQL', 'Docker', 'GitHub'],
-  ['JavaScript'], ['Rust'], ['C'], ['JavaScript', 'MQTT'], ['JavaScript'],
+  ['JavaScript'], ['JavaScript', 'SCSS', 'React', 'Claude Code'], ['Rust'], ['C'], ['JavaScript', 'MQTT'], ['JavaScript'],
   ['JavaScript'], ['Python'], ['Python'], ['Java'], ['Haskell'], ['Python'], ['C'], ['C'], ['Java'],
 ];
 
@@ -60,6 +60,8 @@ for (const width of [390, 1440]) {
     page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
     const release = await holdReact(page);
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+    // Em uma coluna, parte dos cards só aparece com o botão.
+    if (width === 390) await page.locator('#projetos .toggle').click();
     await page.evaluate(() => document.fonts.ready);
     const fallback = await describeTags(page);
     const before = await sizes(page);
@@ -96,6 +98,6 @@ test.describe('sem JavaScript', () => {
 
     await expectStacks(page);
     await expect(page.locator('#experiencia .tag').first()).toBeVisible();
-    await expect(page.locator('.tag img')).toHaveCount(30);
+    await expect(page.locator('.tag img')).toHaveCount(34);
   });
 });

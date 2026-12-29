@@ -13,6 +13,7 @@ test.beforeEach(async ({ page }) => {
 
 test('lista os repositórios em ordem, com o JavaForca por último', async () => {
   await expect(items.getByRole('heading', { level: 3 })).toHaveText([
+    'Este portfólio',
     'Keep My Secrets Secret (KM2S)',
     'Jogo da cobrinha em Rust',
     'PIADA PURA',
@@ -39,6 +40,30 @@ test('cada item tem data, linguagem e link para o GitHub', async ({ page }) => {
   );
 });
 
+test('o portfólio tem data, stack e link para o GitHub', async ({ page }) => {
+  const portfolio = card(page, 'Este portfólio');
+
+  await expect(portfolio).toContainText('atualizado em 12/2026');
+  await expect(portfolio.getByRole('list', { name: 'Stack' }).getByRole('listitem')).toHaveText(['JavaScript', 'SCSS', 'React', 'Claude Code']);
+  await expect(portfolio.getByRole('link', { name: 'portfolio no GitHub' })).toHaveAttribute('href', 'https://github.com/gdsribeiro/portfolio');
+});
+
+test('cada tag do portfólio tem a sua cor, com contraste legível', async ({ page }) => {
+  const tags = await card(page, 'Este portfólio').getByRole('list', { name: 'Stack' }).getByRole('listitem').all();
+  const colors = [];
+
+  for (const tag of tags) {
+    const [color, border, background] = await tag.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return [style.color, style.borderTopColor, getComputedStyle(element.closest('.card')).backgroundColor];
+    });
+
+    expect(contrast(color, background)).toBeGreaterThanOrEqual(4.5);
+    colors.push(border);
+  }
+  expect(new Set(colors).size).toBe(4);
+});
+
 test('agrupa a agenda telefônica e os trabalhos de linguagens formais', async ({ page }) => {
   await expect(card(page, 'Agenda telefônica em dois paradigmas').getByRole('link')).toHaveText([
     'lp-agenda-telefonica',
@@ -53,7 +78,7 @@ test('agrupa a agenda telefônica e os trabalhos de linguagens formais', async (
 test('cada link de repositório mostra o nome do repositório e o ícone do GitHub', async () => {
   const links = items.locator('a[href^="https://github.com/"]');
 
-  await expect(links).toHaveCount(13);
+  await expect(links).toHaveCount(14);
   for (const link of await links.all()) {
     const name = (await link.getAttribute('href')).split('/').at(-1);
 

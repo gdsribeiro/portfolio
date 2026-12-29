@@ -9,9 +9,11 @@ for (const [width, columns] of [[1440, 3], [1024, 2], [700, 2], [390, 1]]) {
   test(`Projetos tem ${columns} coluna(s) em ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
+    // Em uma coluna, parte dos cards só aparece com o botão.
+    if (columns === 1) await page.locator('#projetos .toggle').click();
     const boxes = await cardBoxes(page);
 
-    expect(boxes).toHaveLength(12);
+    expect(boxes).toHaveLength(13);
     expect(new Set(boxes.map(({ left }) => left)).size).toBe(columns);
     expect(new Set(boxes.map((box) => box.width)).size).toBe(1);
 

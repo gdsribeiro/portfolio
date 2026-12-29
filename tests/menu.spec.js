@@ -41,7 +41,7 @@ test('o botão da seção atual fica destacado conforme a rolagem', async ({ pag
   await expect(current(page)).toHaveText(['Início']);
   await expect(current(page)).toHaveCSS('border-bottom-color', 'rgb(45, 255, 158)');
 
-  for (const [id, name] of [['experiencia', 'Experiência'], ['destaques', 'Destaques'], ['projetos', 'Projetos'], ['certificacoes', 'Certificações'], ['cursos', 'Certificações'], ['inicio', 'Início']]) {
+  for (const [id, name] of [['experiencia', 'Experiência'], ['destaques', 'Destaques'], ['projetos', 'Projetos'], ['title-skills', 'Destaques'], ['formacao', 'Formação'], ['certificacoes', 'Certificações'], ['cursos', 'Certificações'], ['inicio', 'Início']]) {
     await page.evaluate((target) => document.getElementById(target).scrollIntoView({ behavior: 'instant' }), id);
     await expect(current(page)).toHaveText([name]);
   }

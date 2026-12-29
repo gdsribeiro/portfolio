@@ -1,0 +1,14 @@
+// Estilos do site mais os da página 404.
+@use 'main';
+
+.not-found-code {
+  margin-bottom: 0.5rem;
+  font-size: clamp(5rem, 20vw, 9rem);
+  font-weight: 700;
+  line-height: 1;
+  color: main.$accent;
+}
+
+h1 {
+  font-weight: 700;
+}
