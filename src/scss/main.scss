@@ -188,6 +188,17 @@ ul {
   border: 3px solid $ring;
   border-radius: 50%;
 
+  // Nas telas largas a foto atravessa o menu, que fica centralizado e longe dela.
+  // Em em: com a fonte do navegador ampliada, o menu cresce e a foto não desce.
+  @media (min-width: 56.3125em) { // 901px com a fonte padrão
+    position: relative;
+    z-index: 4; // acima do menu
+    align-self: flex-start;
+    width: 144px;
+    height: 144px;
+    margin-bottom: -82px; // o header fica com a altura do texto, e a foto sobra
+  }
+
   @media (max-width: 900px) {
     width: 72px;
     height: 72px;
