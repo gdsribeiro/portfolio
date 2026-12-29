@@ -103,7 +103,7 @@ test('o resto da página funciona sem o CDN do React', async ({ page }) => {
   await expect(page.locator('.viewer')).toBeVisible();
   await page.locator('.viewer-close').click();
 
-  const toggle = page.locator('.toggle');
+  const toggle = page.locator('#destaques .toggle');
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
 });
