@@ -42,7 +42,7 @@ for (const [device, viewport] of [['desktop', { width: 1440, height: 900 }], ['c
       await page.goto('/');
       const thumbs = page.locator('#destaques .thumbs img');
 
-      await expect(thumbs).toHaveCount(11);
+      await expect(thumbs).toHaveCount(10);
       for (const thumb of await thumbs.all()) {
         await expect(thumb).toHaveCSS('box-shadow', thumbShadow);
         await expect(thumb).toHaveCSS('border-radius', '8px');
