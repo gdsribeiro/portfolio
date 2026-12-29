@@ -95,6 +95,31 @@ test('mostra a stack de cada emprego, com um ícone por tecnologia', async () =>
   }
 });
 
+// Quantas tags cabem por linha na Duranium (12) e na UFF (7).
+for (const [width, rows] of [
+  [320, [[2, 2, 2, 2, 2, 2], [2, 2, 2, 1]]],
+  [390, [[3, 3, 3, 3], [3, 3, 1]]],
+  [768, [[3, 3, 3, 3], [3, 3, 1]]],
+  [1440, [[6, 6], [7]]],
+]) {
+  test(`as linhas de tags têm a mesma quantidade em ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => document.fonts.ready);
+
+    for (const [index, expected] of rows.entries()) {
+      const stack = items.nth(index).getByTestId('stack');
+      const measure = () => stack.evaluate((list) => {
+        const counts = {};
+        for (const { offsetTop } of list.children) counts[offsetTop] = (counts[offsetTop] ?? 0) + 1;
+        return Object.values(counts);
+      });
+
+      await expect.poll(measure).toEqual(expected);
+      expect(await stack.evaluate((list) => list.scrollWidth - list.clientWidth)).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
 test('as datas têm o mês por extenso', async ({ page }) => {
   await expect(page.locator('.entry').getByTestId('period')).toHaveText([
     'março de 2025 a abril de 2026',

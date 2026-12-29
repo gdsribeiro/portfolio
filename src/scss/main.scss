@@ -629,6 +629,40 @@ ul {
   gap: 0.5rem;
 }
 
+// Nas experiências, as linhas têm a mesma quantidade de tags: 2, 3 ou, em tela
+// larga, 6 (ou uma linha só, até 7 tags). Em rem, acompanha a fonte ampliada.
+.entry-tags {
+  container-type: inline-size;
+
+  .tags {
+    justify-items: start;
+  }
+
+  @container (min-width: 15.5rem) {
+    .tags {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+    }
+  }
+
+  @container (min-width: 21.75rem) {
+    .tags {
+      grid-template-columns: repeat(3, max-content);
+    }
+  }
+
+  @container (min-width: 45rem) {
+    .tags {
+      display: flex;
+    }
+
+    .tags:has(> :nth-child(8)) {
+      display: grid;
+      grid-template-columns: repeat(6, max-content);
+    }
+  }
+}
+
 .tag {
   display: inline-flex;
   align-items: center;
