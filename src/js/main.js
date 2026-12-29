@@ -97,15 +97,23 @@ viewer.addEventListener('click', ({ target }) => {
   if (target === viewer) viewer.close();
 });
 
-// Vídeos: o CSS esconde os extras enquanto o botão está recolhido.
-const toggle = document.querySelector('.toggle');
-const moreLabel = toggle.textContent;
+// Vídeos e Projetos: o CSS esconde os extras enquanto o botão está recolhido.
+for (const toggle of document.querySelectorAll('.toggle')) {
+  const moreLabel = toggle.textContent;
 
-toggle.addEventListener('click', () => {
-  const expanded = toggle.getAttribute('aria-expanded') === 'false';
-  toggle.setAttribute('aria-expanded', String(expanded));
-  toggle.textContent = expanded ? 'Ver menos' : moreLabel;
-});
+  toggle.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'false';
+    const { top } = toggle.getBoundingClientRect();
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.textContent = expanded ? 'Ver menos' : moreLabel;
+    if (expanded) return;
+    // Ao recolher, o que some está acima do botão: a página volta junto, e ele
+    // continua no mesmo lugar da tela. Se já estava fora dela (pelo teclado,
+    // logo depois de abrir), é trazido de volta.
+    window.scrollBy({ top: toggle.getBoundingClientRect().top - top, behavior: 'instant' });
+    toggle.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  });
+}
 
 // Logo do KM2S: em tela larga, tem a altura do título mais o parágrafo, que
 // muda com a largura e com a fonte. Fica no meio do espaço que sobra ao lado.

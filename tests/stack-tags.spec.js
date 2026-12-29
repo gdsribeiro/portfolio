@@ -60,6 +60,8 @@ for (const width of [390, 1440]) {
     page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
     const release = await holdReact(page);
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+    // Em uma coluna, parte dos cards só aparece com o botão.
+    if (width === 390) await page.locator('#projetos .toggle').click();
     await page.evaluate(() => document.fonts.ready);
     const fallback = await describeTags(page);
     const before = await sizes(page);
