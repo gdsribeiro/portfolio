@@ -16,16 +16,16 @@ test('o Início apresenta nome, foto, cargo e resumo', async ({ page }) => {
   await expect(home.getByRole('heading', { name: 'Sobre' })).toHaveCount(0);
 });
 
-test('o resumo são dois parágrafos justificados em um bloco centralizado', async ({ page }) => {
+test('o resumo são dois parágrafos alinhados à esquerda em um bloco centralizado', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const paragraphs = page.getByRole('region', { name: 'Início' }).locator('p');
 
   await expect(paragraphs).toHaveCount(2);
   for (const paragraph of await paragraphs.all()) {
-    await expect(paragraph).toHaveCSS('text-align', 'justify');
+    await expect(paragraph).toHaveCSS('text-align', /^(left|start)$/);
     await expect(paragraph).toHaveCSS('hyphens', 'auto');
-    expect(await paragraph.evaluate((element) => parseFloat(getComputedStyle(element).textIndent))).toBeGreaterThan(0);
+    await expect(paragraph).toHaveCSS('text-indent', '0px');
 
     const box = await paragraph.boundingBox();
     const pageWidth = await page.evaluate(() => document.documentElement.clientWidth);
