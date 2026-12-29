@@ -135,10 +135,12 @@ test('o texto selecionado usa o verde de detalhe com letra escura', async ({ pag
 
   const selectors = ['body', 'h2', '.site-nav a', '.tag', '#destaques .card p', '#destaques .card a', '.repo-card p'];
   for (const selector of selectors) {
-    const selection = await page.locator(selector).first().evaluate((element) => {
-      const { backgroundColor, color } = getComputedStyle(element, '::selection');
+    // Procura e lê na mesma chamada: o React troca as tags, e um elemento já
+    // fora da página devolve estilo vazio.
+    const selection = await page.evaluate((selector) => {
+      const { backgroundColor, color } = getComputedStyle(document.querySelector(selector), '::selection');
       return { backgroundColor, color };
-    });
+    }, selector);
     expect(selection, selector).toEqual({ backgroundColor: 'rgb(45, 255, 158)', color: 'rgb(8, 16, 18)' });
   }
 });
