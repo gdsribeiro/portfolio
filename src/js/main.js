@@ -77,6 +77,31 @@ if (anchor) {
   });
 }
 
+// Compartilhar: menu do aparelho ou, onde ele não existir, cópia do link.
+const shareButton = document.querySelector('.share-button');
+const shareStatus = document.querySelector('.share-status');
+const address = document.querySelector('link[rel="canonical"]').href;
+
+shareButton.addEventListener('click', async () => {
+  shareStatus.textContent = '';
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: document.title, url: address });
+      return;
+    } catch ({ name }) {
+      // Cancelado, ou o menu já está aberto. Nos outros erros, copia.
+      if (name === 'AbortError' || name === 'InvalidStateError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(address);
+    shareStatus.textContent = 'Link copiado';
+  } catch {
+    shareStatus.textContent = `Não foi possível copiar. O endereço é ${address}`;
+  }
+});
+shareButton.hidden = false;
+
 // Fotos: abre em um <dialog>, que já cuida do Esc, do foco preso e da volta do foco.
 const viewer = document.querySelector('.viewer');
 const viewerImage = viewer.querySelector('img');

@@ -352,7 +352,8 @@ ul {
 
 // Resumo e botões dividem a mesma coluna centralizada.
 .summary,
-.home-actions {
+.home-actions,
+.share-status {
   max-width: 50rem;
 }
 
@@ -379,6 +380,34 @@ ul {
     color: $ink;
     text-decoration: underline 2px;
     text-underline-offset: 5px;
+  }
+}
+
+// Ação secundária: o contorno das pílulas "Ver mais".
+.share-button {
+  min-height: 2.75rem;
+  // Uma palavra só: com a fonte ampliada em tela estreita, a sobra lateral cede.
+  padding: 0.5rem min(1.5rem, 6vw);
+  border: 1.5px solid $underline;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #fff;
+  background: transparent;
+
+  &:hover {
+    text-decoration: underline 2px;
+    text-underline-offset: 5px;
+  }
+}
+
+// Fica sempre na página, mesmo vazio, para o leitor de tela anunciar o aviso.
+.share-status {
+  margin: 0.75rem auto 0;
+  color: $muted;
+  overflow-wrap: anywhere;
+
+  &:empty {
+    margin: 0 auto;
   }
 }
 
