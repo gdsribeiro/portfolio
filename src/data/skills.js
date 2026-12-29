@@ -3,8 +3,8 @@
 // tag: classe de cor da tag, quando difere do ícone. aliases: outros rótulos.
 
 // Tecnologias do carrossel, na ordem em que aparecem: linguagens, frontend,
-// backend, IA e automação, dados, infraestrutura e versionamento. As listas
-// data-stack da página seguem a mesma ordem.
+// backend, IA e automação, dados, infraestrutura e versionamento.
+// A ordem das tags é a de cada data-stack da página.
 export const skills = [
   { name: 'JavaScript', icon: 'javascript' },
   { name: 'TypeScript', icon: 'typescript' },

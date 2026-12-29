@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test';
 
 // Na ordem da página: Experiência, Destaques e Projetos.
 const stacks = [
-  ['Python', 'React', 'Streamlit', 'Node.js', 'Claude Code', 'n8n', 'Redis', 'Supabase', 'AWS', 'Docker', 'GitHub'],
-  ['Vue.js', 'Flask', 'PostgreSQL', 'Docker', 'GitHub'],
+  ['GitHub', 'Docker', 'AWS', 'React', 'JavaScript', 'Node.js', 'Python', 'Streamlit', 'Redis', 'Supabase', 'Claude Code', 'n8n'],
+  ['GitHub', 'Docker', 'JavaScript', 'Vue.js', 'Python', 'Flask', 'PostgreSQL'],
   ['JavaScript'], ['JavaScript', 'React', 'SCSS', 'Claude Code'], ['Rust'], ['C'], ['JavaScript', 'MQTT'], ['JavaScript'],
   ['JavaScript'], ['Python'], ['Python'], ['Java'], ['Haskell'], ['Python'], ['C'], ['C'], ['Java'],
 ];
@@ -98,6 +98,6 @@ test.describe('sem JavaScript', () => {
 
     await expectStacks(page);
     await expect(page.locator('#experiencia .tag').first()).toBeVisible();
-    await expect(page.locator('.tag img')).toHaveCount(34);
+    await expect(page.locator('.tag img')).toHaveCount(37);
   });
 });
