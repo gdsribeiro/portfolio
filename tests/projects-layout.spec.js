@@ -11,7 +11,7 @@ for (const [width, columns] of [[1440, 3], [1024, 2], [700, 2], [390, 1]]) {
     await page.goto('/');
     const boxes = await cardBoxes(page);
 
-    expect(boxes).toHaveLength(12);
+    expect(boxes).toHaveLength(13);
     expect(new Set(boxes.map(({ left }) => left)).size).toBe(columns);
     expect(new Set(boxes.map((box) => box.width)).size).toBe(1);
 
