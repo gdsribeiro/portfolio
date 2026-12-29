@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import { imagetools } from 'vite-imagetools';
 import { skills } from './src/data/skills.js';
 import { describeTag, parseStack } from './src/data/tags.js';
 
@@ -66,11 +67,19 @@ function notFoundPage() {
   };
 }
 
+// Nitidez nas fotos com ?sharpen: o vite-imagetools não traz essa transformação.
+const sharpen = (config) => ('sharpen' in config ? (_state, image) => image.sharpen() : undefined);
+
 export default defineConfig({
   root: 'src',
   // Várias páginas: um endereço desconhecido não cai na home.
   appType: 'mpa',
-  plugins: [skillsFallback(), stackTagsFallback(), notFoundPage()],
+  plugins: [
+    imagetools({ extendTransforms: (builtins) => [...builtins, sharpen] }),
+    skillsFallback(),
+    stackTagsFallback(),
+    notFoundPage(),
+  ],
   // JSX sem instalar o React: cada arquivo importa createElement do CDN.
   oxc: {
     jsx: { runtime: 'classic', pragma: 'createElement' },
