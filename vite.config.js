@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import { skills } from './src/data/skills.js';
 import { describeTag, parseStack } from './src/data/tags.js';
@@ -43,9 +45,32 @@ function stackTagsFallback() {
   };
 }
 
+// Na Vercel, o 404.html responde com status 404 a todo endereço que não existe.
+// O preview do Vite não faz isso sozinho; sem este plugin, a resposta vem vazia.
+function notFoundPage() {
+  return {
+    name: 'not-found-page',
+    configurePreviewServer(server) {
+      const { root, build } = server.config;
+      const outDir = resolve(root, build.outDir);
+      // Roda depois da entrega dos arquivos: o que chega aqui e não é uma página
+      // do build não existe.
+      return () => server.middlewares.use((req, res, next) => {
+        const { pathname } = new URL(req.url, 'http://localhost');
+        if (pathname.endsWith('.html') && existsSync(join(outDir, pathname))) return next();
+        res.statusCode = 404;
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.end(readFileSync(join(outDir, '404.html')));
+      });
+    },
+  };
+}
+
 export default defineConfig({
   root: 'src',
-  plugins: [skillsFallback(), stackTagsFallback()],
+  // Várias páginas: um endereço desconhecido não cai na home.
+  appType: 'mpa',
+  plugins: [skillsFallback(), stackTagsFallback(), notFoundPage()],
   // JSX sem instalar o React: cada arquivo importa createElement do CDN.
   oxc: {
     jsx: { runtime: 'classic', pragma: 'createElement' },
@@ -53,5 +78,8 @@ export default defineConfig({
   build: {
     outDir: '../dist',
     emptyOutDir: true,
+    rolldownOptions: {
+      input: ['src/index.html', 'src/404.html'].map((page) => resolve(import.meta.dirname, page)),
+    },
   },
 });
