@@ -2,8 +2,8 @@ import { expect, test } from '@playwright/test';
 
 const photoOf = (page) => page.getByRole('banner').getByRole('img', { name: 'Foto de Gabriel Ribeiro' });
 
-// Desktop, até 1023px e telas estreitas (até 399px).
-for (const [width, size] of [[1440, 144], [1024, 144], [1023, 72], [901, 72], [400, 72], [399, 56], [320, 56]]) {
+// Desktop, até 900px e telas estreitas (até 399px).
+for (const [width, size] of [[1440, 144], [901, 144], [900, 72], [400, 72], [399, 56], [320, 56]]) {
   test(`em ${width}px a foto de perfil tem ${size}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
@@ -38,7 +38,7 @@ test('em 320px o nome e o cargo continuam ao lado da foto', async ({ page }) => 
 });
 
 // Nas telas largas a foto desce pelo menu inteiro e avança sobre o Início, sem cobrir botões nem texto.
-for (const width of [1024, 1440, 1920]) {
+for (const width of [901, 1024, 1440, 1920]) {
   test(`em ${width}px a foto atravessa o menu sem cobrir os botões`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
@@ -74,7 +74,7 @@ test('com a fonte do navegador em 200%, a foto não desce sobre o menu', async (
   expect(photo.y + photo.height).toBeLessThanOrEqual(nav.y);
 });
 
-for (const width of [390, 900, 1023]) {
+for (const width of [390, 900]) {
   test(`em ${width}px a foto fica dentro do header`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
