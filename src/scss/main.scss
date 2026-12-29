@@ -48,6 +48,9 @@ $courses: (
 
 $nav-height: 3rem;
 $narrow: 399.98px; // header compacto
+// A partir daqui o selo cabe entre o nome e os ícones, e a foto atravessa o menu.
+// Em em: com a fonte do navegador ampliada, o header volta a empilhar.
+$wide: 64em; // 1024px com a fonte padrão
 $card-padding: clamp(1.25rem, 3vw, 2.125rem);
 $thumb-radius: 8px;
 
@@ -144,6 +147,73 @@ ul {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+
+  // Quebra a linha antes do selo, que mantém a largura do texto.
+  &::after {
+    order: 1;
+    width: 100%;
+    content: '';
+  }
+
+  // Colunas laterais iguais deixam o selo no centro da página.
+  @media (min-width: $wide) {
+    display: grid;
+    column-gap: 0.75rem;
+    grid-template-columns: minmax(min-content, min(20.75rem, 30.5vw)) minmax(0, 1fr) minmax(min-content, min(20.75rem, 30.5vw));
+
+    &::after {
+      content: none;
+    }
+  }
+}
+
+// Selo de disponibilidade. Ícone e texto dizem o estado, que não depende da cor.
+// Sem espaço entre o nome e os ícones, ocupa uma linha própria, abaixo deles.
+.availability {
+  display: flex;
+  flex-wrap: wrap; // com a fonte muito ampliada, o texto desce para baixo do ícone
+  order: 2;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 0.625rem;
+  padding: 0.375rem min(0.75rem, 3vw); // em vw: cabe com a fonte ampliada
+  border: 1.5px solid $underline;
+  border-radius: 12px;
+  font-size: 0.8125rem;
+  line-height: 1.125rem; // linhas inteiras: altura quebrada no header desalinha o menu fixo
+  overflow-wrap: anywhere;
+
+  @media (min-width: $wide) {
+    order: 0;
+    justify-self: center;
+    margin: 0;
+  }
+
+  i {
+    font-size: 1rem;
+    color: $accent;
+  }
+
+  > div {
+    flex: 1 1 11rem;
+    min-width: 0;
+  }
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    font-size: 0.875rem;
+  }
+
+  span {
+    color: $muted;
+  }
 }
 
 // O nome cede largura aos ícones, quebrando entre palavras. Com a fonte
@@ -190,8 +260,8 @@ ul {
   border-radius: 50%;
 
   // Nas telas largas a foto atravessa o menu, que fica centralizado e longe dela.
-  // Em em: com a fonte do navegador ampliada, o menu cresce e a foto não desce.
-  @media (min-width: 56.3125em) { // 901px com a fonte padrão
+  // Com a fonte do navegador ampliada, o menu cresce e a foto não desce.
+  @media (min-width: $wide) {
     position: relative;
     z-index: 4; // acima do menu
     align-self: flex-start;
@@ -201,7 +271,7 @@ ul {
     box-shadow: $highlight-shadow;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1023.98px) {
     width: 72px;
     height: 72px;
   }
@@ -214,6 +284,10 @@ ul {
 
 .contacts {
   display: flex;
+
+  @media (min-width: $wide) {
+    justify-self: end;
+  }
 
   // O desenho do ícone é menor que a área de toque: a sobra entra na margem.
   @media (max-width: $narrow) {
@@ -310,49 +384,10 @@ ul {
   background: $bg-soft;
 }
 
-// Selo, resumo e botões dividem a mesma coluna centralizada.
-.availability,
+// Resumo e botões dividem a mesma coluna centralizada.
 .summary,
 .home-actions {
   max-width: 50rem;
-}
-
-// Largura do texto, sem pintar a coluna inteira. Ícone e texto dizem o estado,
-// que não depende da cor.
-.availability {
-  display: flex;
-  flex-wrap: wrap; // com a fonte muito ampliada, o texto desce para baixo do ícone
-  align-items: flex-start;
-  gap: 0.25rem 0.75rem;
-  margin: 0 auto 1.75rem;
-  padding: 0.875rem min(1.25rem, 4vw); // em vw: cabe com a fonte ampliada
-  border: 1.5px solid $underline;
-  border-radius: 16px;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-
-  i {
-    font-size: 1.25rem;
-    color: $accent;
-  }
-
-  > div {
-    flex: 1 1 11rem;
-    min-width: 0;
-  }
-
-  strong,
-  span {
-    display: block;
-  }
-
-  strong {
-    font-size: 1.125rem;
-  }
-
-  span {
-    color: $muted;
-  }
 }
 
 .home-actions {
