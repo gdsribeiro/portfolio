@@ -49,6 +49,10 @@ for (const width of [320, 390, 1440]) {
     const image = await badge.boundingBox();
     const heading = await certifications.getByRole('heading', { level: 3 }).boundingBox();
     expect(image.width).toBe(96);
+    // Fundo branco em círculo.
+    expect(image.height).toBe(96);
+    await expect(badge).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    await expect(badge).toHaveCSS('border-radius', '50%');
     expect(image.x + image.width).toBeLessThanOrEqual(heading.x);
   });
 }
