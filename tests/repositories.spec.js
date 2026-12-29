@@ -44,7 +44,7 @@ test('o portfólio tem data, stack e link para o GitHub', async ({ page }) => {
   const portfolio = card(page, 'Este portfólio');
 
   await expect(portfolio).toContainText('atualizado em 12/2026');
-  await expect(portfolio.getByRole('list', { name: 'Stack' }).getByRole('listitem')).toHaveText(['JavaScript', 'SCSS', 'React', 'Claude Code']);
+  await expect(portfolio.getByRole('list', { name: 'Stack' }).getByRole('listitem')).toHaveText(['JavaScript', 'React', 'SCSS', 'Claude Code']);
   await expect(portfolio.getByRole('link', { name: 'portfolio no GitHub' })).toHaveAttribute('href', 'https://github.com/gdsribeiro/portfolio');
 });
 

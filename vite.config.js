@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import { imagetools } from 'vite-imagetools';
 import { skills } from './src/data/skills.js';
 import { describeTag, parseStack } from './src/data/tags.js';
 
@@ -66,11 +67,31 @@ function notFoundPage() {
   };
 }
 
+// Nitidez nas fotos com ?sharpen: o vite-imagetools não traz essa transformação.
+const sharpen = (config) => ('sharpen' in config ? (_state, image) => image.sharpen() : undefined);
+
+// ?crop=LARGURAxALTURA corta a partir do canto superior esquerdo: o plugin não corta
+// dois lados de uma vez. Vem antes das outras, para o w= reduzir a foto já cortada.
+function crop({ crop: size }) {
+  if (!size) return undefined;
+  const [width, height] = size.split('x').map(Number);
+  return (state, image) => {
+    state.info.width = width;
+    state.info.height = height;
+    return image.extract({ left: 0, top: 0, width, height });
+  };
+}
+
 export default defineConfig({
   root: 'src',
   // Várias páginas: um endereço desconhecido não cai na home.
   appType: 'mpa',
-  plugins: [skillsFallback(), stackTagsFallback(), notFoundPage()],
+  plugins: [
+    imagetools({ extendTransforms: (builtins) => [crop, ...builtins, sharpen] }),
+    skillsFallback(),
+    stackTagsFallback(),
+    notFoundPage(),
+  ],
   // JSX sem instalar o React: cada arquivo importa createElement do CDN.
   oxc: {
     jsx: { runtime: 'classic', pragma: 'createElement' },

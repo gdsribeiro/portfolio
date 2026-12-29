@@ -14,7 +14,7 @@ test('a stack das experiências tem ícones', async ({ page }) => {
   await page.waitForLoadState('networkidle');
   const icons = page.locator('#experiencia [data-testid="stack"] img');
 
-  await expect(icons).toHaveCount(16); // 11 na Duranium e 5 na UFF
+  await expect(icons).toHaveCount(19); // 12 na Duranium e 7 na UFF
   await expectLoaded(icons);
 });
 

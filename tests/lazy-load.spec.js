@@ -37,7 +37,7 @@ test('só os ícones de tags fora da primeira tela são adiados', async ({ page 
   await page.goto('/');
   const icons = page.locator('.tag img');
 
-  await expect(icons).toHaveCount(34);
+  await expect(icons).toHaveCount(37);
   // O primeiro aparece ao abrir a página em 1440px.
   await expect(icons.first()).not.toHaveAttribute('loading', 'lazy');
   for (const icon of (await icons.all()).slice(1)) {

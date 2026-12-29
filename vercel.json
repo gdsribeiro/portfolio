@@ -1,9 +1,9 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.gdsribeiro.com.br" }],
-      "destination": "https://gdsribeiro.com.br/:path*",
+      "destination": "https://gdsribeiro.com.br/$1",
       "permanent": true
     }
   ]

@@ -352,7 +352,8 @@ ul {
 
 // Resumo e botões dividem a mesma coluna centralizada.
 .summary,
-.home-actions {
+.home-actions,
+.share-status {
   max-width: 50rem;
 }
 
@@ -379,6 +380,34 @@ ul {
     color: $ink;
     text-decoration: underline 2px;
     text-underline-offset: 5px;
+  }
+}
+
+// Ação secundária: o contorno das pílulas "Ver mais".
+.share-button {
+  min-height: 2.75rem;
+  // Uma palavra só: com a fonte ampliada em tela estreita, a sobra lateral cede.
+  padding: 0.5rem min(1.5rem, 6vw);
+  border: 1.5px solid $underline;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #fff;
+  background: transparent;
+
+  &:hover {
+    text-decoration: underline 2px;
+    text-underline-offset: 5px;
+  }
+}
+
+// Fica sempre na página, mesmo vazio, para o leitor de tela anunciar o aviso.
+.share-status {
+  margin: 0.75rem auto 0;
+  color: $muted;
+  overflow-wrap: anywhere;
+
+  &:empty {
+    margin: 0 auto;
   }
 }
 
@@ -598,6 +627,46 @@ ul {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+// Nas experiências, as linhas têm a mesma quantidade de tags: 2, 3 ou, em tela
+// larga, 6 (ou uma linha só, até 7 tags). Em rem, acompanha a fonte ampliada.
+// O flex não força a quebra depois de N itens; float com clear, sim, e mantém as
+// tags encostadas à esquerda.
+@mixin tags-per-row($count) {
+  display: flow-root;
+  margin-bottom: -0.5rem; // desconta o espaço abaixo da última linha
+
+  .tag {
+    float: left;
+    margin: 0 0.5rem 0.5rem 0;
+
+    &:nth-child(#{$count}n + 1) {
+      clear: left;
+    }
+  }
+}
+
+.entry-tags {
+  container-type: inline-size;
+
+  @container (min-width: 15.5rem) and (max-width: 20.74rem) {
+    .tags {
+      @include tags-per-row(2);
+    }
+  }
+
+  @container (min-width: 20.75rem) and (max-width: 44.99rem) {
+    .tags {
+      @include tags-per-row(3);
+    }
+  }
+
+  @container (min-width: 45rem) {
+    .tags:has(> :nth-child(8)) {
+      @include tags-per-row(6);
+    }
+  }
 }
 
 .tag {
@@ -867,6 +936,14 @@ ul {
       outline: 3px solid $accent;
       outline-offset: -3px;
     }
+  }
+}
+
+// No celular os cards não têm foto no topo: o js/photos.js a leva para as miniaturas.
+// Esconder desde já evita que o espaço apareça e suma.
+@media (max-width: 699.98px) {
+  .highlights .card > .photo-main {
+    display: none;
   }
 }
 
