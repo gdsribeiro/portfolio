@@ -110,9 +110,23 @@ test('o botão é secundário e fica ao lado de "Entre em contato"', async ({ pa
 test('o botão tem o ícone de compartilhar, fora do nome lido pelo leitor de tela', async ({ page }) => {
   await page.goto('/');
 
-  const icon = share(page).locator('.bi-box-arrow-up');
+  const icon = share(page).locator('.bi-share-fill');
   await expect(icon).toBeVisible();
   await expect(icon).toHaveAttribute('aria-hidden', 'true');
+});
+
+test('o ícone não fica colado no texto', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+
+  const space = await share(page).evaluate((button) => {
+    const text = document.createRange();
+    text.selectNodeContents(button.lastChild);
+    // O último retângulo é o da palavra: antes dele pode vir o do espaço.
+    text.setStart(button.lastChild, button.lastChild.textContent.indexOf('C'));
+    return text.getBoundingClientRect().left - button.querySelector('.bi').getBoundingClientRect().right;
+  });
+  expect(space).toBeGreaterThanOrEqual(10);
 });
 
 test('o botão mostra o foco pelo teclado', async ({ page }) => {
