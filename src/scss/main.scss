@@ -899,6 +899,14 @@ ul {
   }
 }
 
+// No celular os cards não têm foto no topo: o js/photos.js a leva para as miniaturas.
+// Esconder desde já evita que o espaço apareça e suma.
+@media (max-width: 699.98px) {
+  .highlights .card > .photo-main {
+    display: none;
+  }
+}
+
 // Mesma altura e largura livre: as fotos aparecem inteiras, sem corte.
 .thumbs {
   display: flex;

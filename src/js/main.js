@@ -1,3 +1,5 @@
+import './photos.js';
+
 // Menu: destaca o botão da seção que está logo abaixo do menu fixo.
 const menu = document.querySelector('.site-nav');
 const nav = menu.querySelector('nav');
@@ -109,7 +111,7 @@ const viewerImage = viewer.querySelector('img');
 for (const button of document.querySelectorAll('.photo')) {
   button.addEventListener('click', () => {
     const { src, alt } = button.querySelector('img');
-    viewerImage.src = src;
+    viewerImage.src = button.dataset.zoom ?? src;
     viewerImage.alt = alt;
     viewer.showModal();
   });
