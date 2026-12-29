@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 // Do mais recente para o mais antigo, pela data de início.
 const titles = [
   'Estágio em Engenharia de Software',
-  'Programador Júnior em PD&I',
+  'Programador Júnior em projeto de PD&I',
 ];
 
 let items;
@@ -58,9 +58,30 @@ test('o período fica à direita do conteúdo no desktop e depois do título e d
   }
 });
 
+const deliveries = [
+  [
+    'Participei do desenvolvimento de produtos SaaS.',
+    'Implementei agentes de IA para processos internos, reduzindo tempo operacional e retrabalho.',
+    'Refatorei componentes críticos, deixando o código mais legível, rápido e fácil de manter.',
+    'Pesquisei e criei Skills (instruções reutilizáveis para assistentes de IA) para melhorar o uso de IA na programação da equipe.',
+  ],
+  [
+    'Fiz a manutenção e o suporte de um sistema de monitoramento de BOP (Blowout Preventer), equipamento de segurança que evita vazamentos descontrolados em poços de petróleo.',
+    'Desenvolvi um catálogo de componentes para as equipes de engenharia.',
+    'Colaborei na adaptação da arquitetura, preparando-a para sistemas futuros.',
+    'Auxiliei na instalação do sistema em empresas parceiras.',
+  ],
+];
+
+test('cada entrega diz o que foi feito e explica os termos técnicos', async () => {
+  for (const [index, texts] of deliveries.entries()) {
+    await expect(items.nth(index).getByTestId('deliveries').getByRole('listitem')).toHaveText(texts);
+  }
+});
+
 const stacks = [
-  ['Python', 'Streamlit', 'Node.js', 'React', 'n8n', 'Claude Code', 'AWS', 'Docker', 'Supabase', 'Redis', 'GitHub'],
-  ['Vue.js', 'Flask', 'PostgreSQL', 'Docker', 'GitHub'],
+  ['GitHub', 'Docker', 'AWS', 'React', 'JavaScript', 'Node.js', 'Python', 'Streamlit', 'Redis', 'Supabase', 'Claude Code', 'n8n'],
+  ['GitHub', 'Docker', 'JavaScript', 'Vue.js', 'Python', 'Flask', 'PostgreSQL'],
 ];
 
 test('mostra a stack de cada emprego, com um ícone por tecnologia', async () => {
@@ -73,6 +94,42 @@ test('mostra a stack de cada emprego, com um ícone por tecnologia', async () =>
     }
   }
 });
+
+// Quantas tags cabem por linha na Duranium (12) e na UFF (7).
+for (const [width, rows] of [
+  [320, [[2, 2, 2, 2, 2, 2], [2, 2, 2, 1]]],
+  [375, [[3, 3, 3, 3], [3, 3, 1]]],
+  [390, [[3, 3, 3, 3], [3, 3, 1]]],
+  [768, [[3, 3, 3, 3], [3, 3, 1]]],
+  [1440, [[6, 6], [7]]],
+]) {
+  test(`as linhas de tags têm a mesma quantidade, à esquerda, em ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => document.fonts.ready);
+
+    for (const [index, expected] of rows.entries()) {
+      const stack = items.nth(index).getByTestId('stack');
+      const measure = () => stack.evaluate((list) => {
+        const counts = {};
+        for (const { offsetTop } of list.children) counts[offsetTop] = (counts[offsetTop] ?? 0) + 1;
+        return Object.values(counts);
+      });
+
+      await expect.poll(measure).toEqual(expected);
+      expect(await stack.evaluate((list) => list.scrollWidth - list.clientWidth)).toBeLessThanOrEqual(0);
+
+      // Encostadas à esquerda, com o mesmo espaço entre uma e outra.
+      const spaces = await stack.evaluate((list) => {
+        const { left } = list.getBoundingClientRect();
+        const boxes = [...list.children].map((tag) => tag.getBoundingClientRect());
+        return boxes.map((box, i) => (box.top === boxes[i - 1]?.top
+          ? Math.round(box.left - boxes[i - 1].right)
+          : Math.round(box.left - left)));
+      });
+      expect(spaces).toEqual(expected.flatMap((count) => [0, ...Array(count - 1).fill(8)]));
+    }
+  });
+}
 
 test('as datas têm o mês por extenso', async ({ page }) => {
   await expect(page.locator('.entry').getByTestId('period')).toHaveText([
