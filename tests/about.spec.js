@@ -12,6 +12,7 @@ test('o Início apresenta nome, foto, cargo e resumo', async ({ page }) => {
   expect(await photo.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);
   await expect(page.getByRole('banner').getByText('Desenvolvedor Fullstack', { exact: true })).toBeVisible();
   await expect(home).toContainText('3 anos de experiência');
+  await expect(home).toContainText('estágio em startup de tecnologia');
   await expect(home).toContainText('do protótipo à produção');
   await expect(home.getByRole('heading', { name: 'Sobre' })).toHaveCount(0);
 });
