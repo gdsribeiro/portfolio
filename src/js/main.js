@@ -1,5 +1,18 @@
 import './photos.js';
 
+// Os poucos textos que o JavaScript escreve, no idioma da página.
+const texts = document.documentElement.lang === 'en'
+  ? {
+    copied: 'Link copied',
+    copyFailed: (url) => `Couldn't copy the link. The address is ${url}`,
+    less: 'Show less',
+  }
+  : {
+    copied: 'Link copiado',
+    copyFailed: (url) => `Não foi possível copiar. O endereço é ${url}`,
+    less: 'Ver menos',
+  };
+
 // Menu: destaca o botão da seção que está logo abaixo do menu fixo.
 const menu = document.querySelector('.site-nav');
 const nav = menu.querySelector('nav');
@@ -97,9 +110,9 @@ shareButton.addEventListener('click', async () => {
   }
   try {
     await navigator.clipboard.writeText(address);
-    shareStatus.textContent = 'Link copiado';
+    shareStatus.textContent = texts.copied;
   } catch {
-    shareStatus.textContent = `Não foi possível copiar. O endereço é ${address}`;
+    shareStatus.textContent = texts.copyFailed(address);
   }
 });
 shareButton.hidden = false;
@@ -132,7 +145,7 @@ for (const toggle of document.querySelectorAll('.toggle')) {
     const expanded = toggle.getAttribute('aria-expanded') === 'false';
     const { top } = toggle.getBoundingClientRect();
     toggle.setAttribute('aria-expanded', String(expanded));
-    toggle.textContent = expanded ? 'Ver menos' : moreLabel;
+    toggle.textContent = expanded ? texts.less : moreLabel;
     if (expanded) return;
     // Ao recolher, o que some está acima do botão: a página volta junto, e ele
     // continua no mesmo lugar da tela. Se já estava fora dela (pelo teclado,
