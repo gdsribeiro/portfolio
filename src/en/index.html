@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabriel Ribeiro | Portfolio</title>
+  <meta name="description" content="Portfolio of Gabriel Ribeiro, Computer Science graduate (UFF). Experience and projects with React, Vue.js, Node.js, Python and AI.">
+  <link rel="canonical" href="https://gdsribeiro.com.br/en/">
+  <link rel="alternate" hreflang="pt-BR" href="https://gdsribeiro.com.br/">
+  <link rel="alternate" hreflang="en" href="https://gdsribeiro.com.br/en/">
+  <link rel="alternate" hreflang="x-default" href="https://gdsribeiro.com.br/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Gabriel Ribeiro">
+  <meta property="og:url" content="https://gdsribeiro.com.br/en/">
+  <meta property="og:title" content="Gabriel Ribeiro | Portfolio">
+  <meta property="og:description" content="Portfolio of Gabriel Ribeiro, Computer Science graduate (UFF). Experience and projects with React, Vue.js, Node.js, Python and AI.">
+  <meta property="og:image" content="https://gdsribeiro.com.br/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gabriel Ribeiro, Fullstack Developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gabriel Ribeiro | Portfolio">
+  <meta name="twitter:description" content="Portfolio of Gabriel Ribeiro, Computer Science graduate (UFF). Experience and projects with React, Vue.js, Node.js, Python and AI.">
+  <meta name="twitter:image" content="https://gdsribeiro.com.br/og-image.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Gabriel Ribeiro",
+      "jobTitle": "Fullstack Developer",
+      "url": "https://gdsribeiro.com.br/",
+      "sameAs": ["https://github.com/gdsribeiro", "https://www.linkedin.com/in/gdsribeiro"]
+    }
+  </script>
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="../scss/main.scss">
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/skills.js"></script>
+  <script type="module" src="../js/tags.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="identity">
+        <img class="identity-photo" data-photo="perfil.png" alt="Photo of Gabriel Ribeiro" width="144" height="144">
+        <div>
+          <h1>Gabriel Ribeiro</h1>
+          <p>Fullstack Developer</p>
+        </div>
+      </div>
+      <ul class="contacts">
+        <li><a href="https://github.com/gdsribeiro" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.linkedin.com/in/gdsribeiro" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+        <li><a href="mailto:gdsribeiro.dev@gmail.com" aria-label="E-mail" title="E-mail"><i class="bi bi-envelope" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+  </header>
+  <div class="site-nav">
+    <div class="wrap">
+      <nav aria-label="Sections">
+        <a href="#inicio">Home</a>
+        <a href="#experiencia">Experience</a>
+        <a href="#destaques">Highlights</a>
+        <a href="#projetos">Projects</a>
+        <a href="#formacao">Education</a>
+        <a href="#certificacoes">Certifications</a>
+      </nav>
+    </div>
+  </div>
+  <main>
+    <section class="section section-home" id="inicio" aria-labelledby="title-home">
+      <div class="wrap">
+        <h2 class="visually-hidden" id="title-home">Home</h2>
+        <!-- Disponibilidade: apagar este bloco quando houver contratação. -->
+        <div class="availability">
+          <i class="bi bi-briefcase" aria-hidden="true"></i>
+          <div>
+            <strong>Looking for a new challenge!</strong>
+            <span>Remote or on-site, open to relocation</span>
+          </div>
+        </div>
+        <div class="summary">
+          <p>Computer Science graduate (UFF) with 3 years of fullstack development experience, gained on R&amp;D projects and in an internship at a tech startup.</p>
+          <p>I build web systems with Node.js, Vue.js and React, and develop AI agents and LLM pipelines with Python, always in multidisciplinary teams and focused on taking solutions from prototype to production.</p>
+        </div>
+        <div class="home-actions">
+          <a class="contact-button" href="mailto:gdsribeiro.dev@gmail.com">Get in touch</a>
+          <!-- O main.js tira o hidden: sem JavaScript o botão não faria nada. -->
+          <button class="share-button" type="button" hidden><i class="bi bi-share-fill me-2" aria-hidden="true"></i> Share</button>
+        </div>
+        <div class="share-status" role="status"></div>
+      </div>
+    </section>
+    <section class="section" id="experiencia" aria-labelledby="title-experience">
+      <div class="wrap">
+        <h2 id="title-experience">Experience</h2>
+        <ol class="entries" aria-label="Timeline">
+          <li class="entry">
+            <div class="entry-body">
+              <h3>Software Engineering Intern</h3>
+              <p class="entry-place" data-testid="place">Duranium, remote</p>
+              <p class="entry-period" data-testid="period">March 2025 to April 2026</p>
+              <ul class="deliveries" data-testid="deliveries">
+                <li>Took part in the development of SaaS products.</li>
+                <li>Implemented AI agents for internal processes, reducing operational time and rework.</li>
+                <li>Refactored critical components, making the code more readable, faster and easier to maintain.</li>
+                <li>Researched and created Skills (reusable instructions for AI assistants) to improve how the team uses AI for coding.</li>
+              </ul>
+              <div class="entry-tags"><ul class="tags" aria-label="Stack" data-testid="stack" data-stack="GitHub, Docker, AWS, React, JavaScript, Node.js, Python, Streamlit, Redis, Supabase, Claude Code, n8n"></ul></div>
+            </div>
+          </li>
+          <li class="entry">
+            <div class="entry-body">
+              <h3>Junior Programmer on an R&amp;D project</h3>
+              <p class="entry-place" data-testid="place">UFF in partnership with Petrobras, Rio das Ostras</p>
+              <p class="entry-period" data-testid="period">May 2023 to March 2025</p>
+              <ul class="deliveries" data-testid="deliveries">
+                <li>Maintained and supported a monitoring system for BOPs (Blowout Preventers), safety equipment that prevents uncontrolled leaks in oil wells.</li>
+                <li>Developed a component catalog for the engineering teams.</li>
+                <li>Helped adapt the architecture to prepare it for future systems.</li>
+                <li>Assisted with installing the system at partner companies.</li>
+              </ul>
+              <div class="entry-tags"><ul class="tags" aria-label="Stack" data-testid="stack" data-stack="GitHub, Docker, JavaScript, Vue.js, Python, Flask, PostgreSQL"></ul></div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="section" id="destaques" aria-labelledby="title-highlights">
+      <div class="wrap">
+        <h2 id="title-highlights">Highlights</h2>
+        <div class="highlights">
+          <article class="card card-full" aria-labelledby="highlight-km2s">
+            <div class="card-body">
+              <p class="card-date"><span data-testid="period">2026</span></p>
+              <div class="card-intro">
+                <div class="card-intro-layout">
+                  <img class="card-logo" src="../assets/projects/km2s-logo.svg" alt="" width="132" height="161" loading="lazy">
+                  <h3 id="highlight-km2s">Keep My Secrets Secret (KM2S)</h3>
+                  <p class="card-lead">In my undergraduate thesis in Computer Science at UFF, I addressed data leaks through agentic browsers by training models.</p>
+                </div>
+              </div>
+              <dl class="case">
+                <div>
+                  <dt>Problem</dt>
+                  <dd>Many solutions only cover sensitive data on screen, but it remains in the page code, accessible to scripts and other extensions.</dd>
+                </div>
+                <div>
+                  <dt>Decision</dt>
+                  <dd>Remove the value from the DOM while it is masked and keep it in memory until it is revealed.</dd>
+                </div>
+                <div>
+                  <dt>Result</dt>
+                  <dd>A published extension, with filters for CPF and CNPJ (Brazilian tax IDs), email, IP and RG (Brazilian ID card), custom filters and no data sent to servers.</dd>
+                </div>
+              </dl>
+              <a class="link" href="https://km2s.gdsribeiro.com.br">Open the KM2S website</a>
+            </div>
+            <div class="thumbs">
+              <button class="photo" type="button" aria-label="Enlarge photo: The same page with KM2S: the data is covered by black bars, and only the CPF (Brazilian tax ID) under the mouse is visible"><img src="../assets/km2s/km2s-after.png" alt="The same page with KM2S: the data is covered by black bars, and only the CPF (Brazilian tax ID) under the mouse is visible" width="1816" height="946" loading="lazy"></button>
+            </div>
+          </article>
+          <article class="card card-narrow" aria-labelledby="event-ostratech">
+            <div class="card-body">
+              <p class="card-date"><span data-testid="period">June 2023</span></p>
+              <h3 id="event-ostratech">Organizing OstraTech</h3>
+              <p>I helped organize the event, managed its Instagram with posts made in Canva, and took part in the presentation as an organizer.</p>
+              <a class="video" href="https://www.youtube.com/watch?v=2sPeZLLYi1c">
+                <span class="video-thumb"><img src="https://i.ytimg.com/vi/2sPeZLLYi1c/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video-badge"><i class="bi bi-youtube" aria-hidden="true"></i></span></span>
+                <span lang="pt-BR">1ª edição do OstraTech</span>
+              </a>
+              <a class="link link-icon text-break" href="https://www.instagram.com/ostratech_meetup/" aria-label="Instagram @ostratech_meetup"><i class="bi bi-instagram" aria-hidden="true"></i>@ostratech_meetup</a>
+            </div>
+          </article>
+          <article class="card card-wide" aria-labelledby="event-video">
+            <div class="card-body">
+              <p class="card-date"><span data-testid="period">October 2022</span>, UFF Institute of Science and Technology, Rio das Ostras</p>
+              <h3 id="event-video">Video editing for Computer Science Week</h3>
+              <p>I edited the videos below, published on the channel of the UFF Institute of Science and Technology.</p>
+              <div class="videos">
+                <a class="video" href="https://www.youtube.com/watch?v=cQRcmdSzAig">
+                  <span class="video-thumb"><img src="https://i.ytimg.com/vi/cQRcmdSzAig/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video-badge"><i class="bi bi-youtube" aria-hidden="true"></i></span></span>
+                  <span lang="pt-BR">Minicurso “Seja Fit, Programe Funcionalmente”</span>
+                </a>
+                <a class="video" href="https://www.youtube.com/watch?v=SWyLNcCyFVs">
+                  <span class="video-thumb"><img src="https://i.ytimg.com/vi/SWyLNcCyFVs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video-badge"><i class="bi bi-youtube" aria-hidden="true"></i></span></span>
+                  <span lang="pt-BR">GIT: ferramenta GitHub</span>
+                </a>
+              </div>
+              <div class="videos" id="more-videos">
+                <a class="video" href="https://www.youtube.com/watch?v=TXCKtU_RLWY">
+                  <span class="video-thumb"><img src="https://i.ytimg.com/vi/TXCKtU_RLWY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video-badge"><i class="bi bi-youtube" aria-hidden="true"></i></span></span>
+                  <span lang="pt-BR">Impactos de projetos P&amp;D na formação de um aluno de graduação</span>
+                </a>
+                <a class="video" href="https://www.youtube.com/watch?v=5ip72Hqa50s">
+                  <span class="video-thumb"><img src="https://i.ytimg.com/vi/5ip72Hqa50s/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video-badge"><i class="bi bi-youtube" aria-hidden="true"></i></span></span>
+                  <span lang="pt-BR">Transformando “tretas” do Twitter em dados aplicando em ciência de dados</span>
+                </a>
+                <a class="video" href="https://www.youtube.com/watch?v=OYGMFuEC5Z0">
+                  <span class="video-thumb"><img src="https://i.ytimg.com/vi/OYGMFuEC5Z0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video-badge"><i class="bi bi-youtube" aria-hidden="true"></i></span></span>
+                  <span lang="pt-BR">Low-code e model-driven no desenvolvimento de software: dois lados da mesma moeda?</span>
+                </a>
+              </div>
+              <button class="toggle" type="button" aria-controls="more-videos" aria-expanded="false">Show 3 more videos</button>
+            </div>
+          </article>
+          <article class="card" aria-labelledby="project-bilros">
+            <button class="photo photo-main" type="button" aria-label="Enlarge photo: Bilros e Algoritmos screen with the commands that draw the lace"><img data-photo="bilro/foto1.jpeg" alt="Bilros e Algoritmos screen with the commands that draw the lace" width="1200" height="675" loading="lazy"></button>
+            <div class="card-body">
+              <p class="card-date"><span data-testid="period">2022</span></p>
+              <h3 id="project-bilros" lang="pt-BR">Bilros e Algoritmos</h3>
+              <p>Bobbin lace is a handmade lace worked on a pillow by crossing threads wound on small wooden spools, the bobbins. In this project, you create your own bobbin lace by writing commands, like a programmer. I was responsible for the interpreter, which turns the commands into lace. It was presented at the IFRJ Academic Week in 2022.</p>
+              <ul class="tags" aria-label="Stack" data-stack="JavaScript"></ul>
+              <a class="link" href="https://github.com/Diogo2550/Bilro-IFRJ">Bilro-IFRJ on GitHub</a>
+            </div>
+            <div class="thumbs">
+              <button class="photo" type="button" aria-label="Enlarge photo: Visitors using Bilros e Algoritmos on a computer"><img data-photo="bilro/foto2.jpeg" alt="Visitors using Bilros e Algoritmos on a computer" width="900" height="720" loading="lazy"></button>
+              <button class="photo" type="button" aria-label="Enlarge photo: Visitors around a computer during the presentation"><img data-photo="bilro/foto3.jpeg" alt="Visitors around a computer during the presentation" width="931" height="524" loading="lazy"></button>
+              <button class="photo" type="button" aria-label="Enlarge photo: Group gathered at the project presentation"><img data-photo="bilro/foto4.jpeg" alt="Group gathered at the project presentation" width="1600" height="1200" loading="lazy"></button>
+            </div>
+          </article>
+          <article class="card" aria-labelledby="project-sarndbox">
+            <button class="photo photo-main" type="button" aria-label="Enlarge photo: Team next to the poster about building the sandbox"><img data-photo="sarndbox/jit.jpg" alt="Team next to the poster about building the sandbox" width="1032" height="774" loading="lazy"></button>
+            <div class="card-body">
+              <p class="card-date"><span data-testid="period">2018</span></p>
+              <h3 id="project-sarndbox">Building the SARndbox</h3>
+              <p>I volunteered on the undergraduate research project “Building the “SandBox” and applying it to Geography teaching”. I helped set up the augmented reality sandbox. A Kinect sensor reads the terrain shaped in the sand, and a projector casts a topographic map back onto it, with colors and contour lines, in real time. SARndbox is free software created at UC Davis, the University of California, Davis.</p>
+              <a class="link" href="https://www.cs.ucdavis.edu/~okreylos/ResDev/SARndbox/MainPage.html">SARndbox at UC Davis</a>
+            </div>
+            <div class="thumbs">
+              <button class="photo" type="button" aria-label="Enlarge photo: Topographic map projected onto the sandbox"><img data-photo="sarndbox/sarndbox.jpg" alt="Topographic map projected onto the sandbox" width="4608" height="3456" loading="lazy"></button>
+              <button class="photo" type="button" aria-label="Enlarge photo: Three participants at the 2018 IFRJ Open House"><img data-photo="sarndbox/foto1.jpg" alt="Three participants at the 2018 IFRJ Open House" width="1280" height="847" loading="lazy"></button>
+              <button class="photo" type="button" aria-label="Enlarge photo: Two people by the sandbox with the projected map"><img data-photo="sarndbox/foto2.jpeg" alt="Two people by the sandbox with the projected map" width="2592" height="4608" loading="lazy"></button>
+            </div>
+          </article>
+          <article class="card card-media" aria-labelledby="event-contests">
+            <button class="photo photo-main" type="button" aria-label="Enlarge photo: Gabriel Ribeiro wearing the Programming Marathon T-shirt"><img data-photo="maratonas/maratona3.jpeg" alt="Gabriel Ribeiro wearing the Programming Marathon T-shirt" width="720" height="1000" loading="lazy"></button>
+            <div class="card-content">
+              <div class="card-body">
+                <p class="card-date"><span data-testid="period">2016 to 2023</span></p>
+                <h3 id="event-contests">Programming competitions</h3>
+                <p>In high school, I competed in three editions of the Brazilian Olympiad in Informatics, from 2016 to 2018.</p>
+                <p>At university, I competed in four editions of the Programming Marathon, from 2020 to 2023.</p>
+              </div>
+              <div class="thumbs">
+                <button class="photo" type="button" aria-label="Enlarge photo: Group with balloons at the Programming Marathon"><img data-photo="maratonas/maratona2.jpg" alt="Group with balloons at the Programming Marathon" width="5000" height="3333" loading="lazy"></button>
+                <button class="photo" type="button" aria-label="Enlarge photo: Programming Marathon participants around a table"><img data-photo="maratonas/maratona1.jpg" alt="Programming Marathon participants around a table" width="5000" height="3333" loading="lazy"></button>
+                <button class="photo" type="button" aria-label="Enlarge photo: Training for the Brazilian Olympiad in Informatics in a lab, in 2016"><img data-photo="maratonas/treinamento_obi_2016.jpg" alt="Training for the Brazilian Olympiad in Informatics in a lab, in 2016" width="2256" height="1056" loading="lazy"></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="skills" aria-labelledby="title-skills">
+      <h2 class="visually-hidden" id="title-skills">Skills</h2>
+      <div class="marquee">
+        <!-- skills -->
+      </div>
+    </section>
+    <section class="section" id="projetos" aria-labelledby="title-projects">
+      <div class="wrap">
+        <h2 id="title-projects">Projects</h2>
+        <ul class="repos" id="repos" aria-label="Repositories">
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">updated 12/2026</p>
+            <h3>This portfolio</h3>
+            <p>The website you are looking at. It has automated Playwright tests, which GitHub Actions CI runs on every code push.</p>
+            <div class="repo">
+              <a class="link link-icon" href="https://github.com/gdsribeiro/portfolio" aria-label="portfolio on GitHub"><i class="bi bi-github" aria-hidden="true"></i>portfolio</a>
+              <ul class="tags" aria-label="Stack" data-stack="JavaScript, React, SCSS, Claude Code"></ul>
+            </div>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">updated 07/2026</p>
+            <h3>Keep My Secrets Secret (KM2S)</h3>
+            <p>Browser extension that masks sensitive data and removes it from the page while it is hidden. It is my undergraduate thesis project at UFF.</p>
+            <div class="repo">
+              <a class="link" href="https://km2s.gdsribeiro.com.br">Site</a>
+            </div>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">updated 03/2025</p>
+            <h3>Snake game in Rust</h3>
+            <p>The classic snake game, which I made to try out the Rust language.</p>
+            <div class="repo">
+              <a class="link link-icon" href="https://github.com/gdsribeiro/simple-snake-rust" aria-label="simple-snake-rust on GitHub"><i class="bi bi-github" aria-hidden="true"></i>simple-snake-rust</a>
+              <ul class="tags" aria-label="Stack" data-stack="Rust"></ul>
+            </div>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">updated 08/2024</p>
+            <h3 lang="pt-BR">PIADA PURA</h3>
+            <p>Client and server in C for exchanging messages, with their own protocol: the <span lang="pt-BR">Protocolo Interativo de Amigos com Diversão A rodo</span>. The server uses threads to handle multiple clients.</p>
+            <div class="repo">
+              <a class="link link-icon" href="https://github.com/gdsribeiro/piada-pura-implementada" aria-label="piada-pura-implementada on GitHub"><i class="bi bi-github" aria-hidden="true"></i>piada-pura-implementada</a>
+              <ul class="tags" aria-label="Stack" data-stack="C"></ul>
+            </div>
+            <span class="course course-networks" data-testid="course" lang="pt-BR">Tópicos Especiais em Redes e Sistemas Distribuídos</span>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">updated 12/2023</p>
+            <h3 lang="pt-BR">Resgatistas MQTT</h3>
+            <p>Shows people's locations on a map, sent from their phones over MQTT.</p>
+            <div class="repo">
+              <a class="link link-icon" href="https://github.com/gdsribeiro/ResgatistasMQTT" aria-label="ResgatistasMQTT on GitHub"><i class="bi bi-github" aria-hidden="true"></i>ResgatistasMQTT</a>
+              <ul class="tags" aria-label="Stack" data-stack="JavaScript, MQTT"></ul>
+            </div>
+            <span class="course course-distributed" data-testid="course" lang="pt-BR">Sistemas Distribuídos</span>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">updated 10/2023</p>
+            <h3>DadoJS</h3>
+            <p>Dice simulator in React. The challenge was to draw the dice with CSS only.</p>
+            <div class="repo">
+              <a class="link link-icon" href="https://github.com/gdsribeiro/dadojs" aria-label="dadojs on GitHub"><i class="bi bi-github" aria-hidden="true"></i>dadojs</a>
+              <ul class="tags" aria-label="Stack" data-stack="JavaScript"></ul>
+            </div>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">updated 12/2022</p>
+            <h3 lang="pt-BR">Bilros e Algoritmos</h3>
+            <p>Creates bobbin lace from written commands, as in a program. I was responsible for the command interpreter.</p>
+            <div class="repo">
+              <a class="link link-icon" href="https://github.com/Diogo2550/Bilro-IFRJ" aria-label="Bilro-IFRJ on GitHub"><i class="bi bi-github" aria-hidden="true"></i>Bilro-IFRJ</a>
+              <ul class="tags" aria-label="Stack" data-stack="JavaScript"></ul>
+            </div>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">updated 06/2022</p>
+            <h3>Automata and grammar converters</h3>
+            <p>Two programs made as group work: one converts a nondeterministic finite automaton into a regular grammar; the other, a context-free grammar into a pushdown automaton.</p>
+            <div class="repo">
+              <a class="link link-icon" href="https://github.com/gdsribeiro/lftc-automato-gramatica" aria-label="lftc-automato-gramatica on GitHub"><i class="bi bi-github" aria-hidden="true"></i>lftc-automato-gramatica</a>
+              <ul class="tags" aria-label="Stack" data-stack="Python"></ul>
+            </div>
+            <div class="repo">
+              <a class="link link-icon" href="https://github.com/gdsribeiro/lftc-GLC-AP" aria-label="lftc-GLC-AP on GitHub"><i class="bi bi-github" aria-hidden="true"></i>lftc-GLC-AP</a>
+              <ul class="tags" aria-label="Stack" data-stack="Python"></ul>
+            </div>
+            <span class="course course-formal" data-testid="course" lang="pt-BR">Linguagens Formais e Teoria da Computação</span>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">updated 09/2021</p>
+            <h3>Phone book in two paradigms</h3>
+            <p>The same phone book made twice: object-oriented, in Java, and functional, in Haskell.</p>
+            <div class="repo">
+              <a class="link link-icon" href="https://github.com/gdsribeiro/lp-agenda-telefonica" aria-label="lp-agenda-telefonica on GitHub"><i class="bi bi-github" aria-hidden="true"></i>lp-agenda-telefonica</a>
+              <ul class="tags" aria-label="Stack" data-stack="Java"></ul>
+            </div>
+            <div class="repo">
+              <a class="link link-icon" href="https://github.com/gdsribeiro/lp-agenda-telefonica2" aria-label="lp-agenda-telefonica2 on GitHub"><i class="bi bi-github" aria-hidden="true"></i>lp-agenda-telefonica2</a>
+              <ul class="tags" aria-label="Stack" data-stack="Haskell"></ul>
+            </div>
+            <span class="course course-programming" data-testid="course" lang="pt-BR">Linguagens de Programação</span>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">updated 08/2021</p>
+            <h3>C/C++ preprocessor</h3>
+            <p>Written in Python, it resolves <code>#include</code> and <code>#define</code> and removes comments, spaces and line breaks.</p>
+            <div class="repo">
+              <a class="link link-icon" href="https://github.com/gdsribeiro/pre-processador" aria-label="pre-processador on GitHub"><i class="bi bi-github" aria-hidden="true"></i>pre-processador</a>
+              <ul class="tags" aria-label="Stack" data-stack="Python"></ul>
+            </div>
+            <span class="course course-programming" data-testid="course" lang="pt-BR">Linguagens de Programação</span>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">updated 05/2021</p>
+            <h3>Generic max-heap in C</h3>
+            <p>Abstract data type that accepts any kind of element, with an example that uses cars.</p>
+            <div class="repo">
+              <a class="link link-icon" href="https://github.com/gdsribeiro/TAD_MaxHeap" aria-label="TAD_MaxHeap on GitHub"><i class="bi bi-github" aria-hidden="true"></i>TAD_MaxHeap</a>
+              <ul class="tags" aria-label="Stack" data-stack="C"></ul>
+            </div>
+            <span class="course course-structures" data-testid="course" lang="pt-BR">Estrutura de Dados</span>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">updated 05/2021</p>
+            <h3 lang="pt-BR">Lança Bolinhas</h3>
+            <p>2D educational game about projectile motion, written in C with the PIG library. The player adjusts the angle to hit the targets and advance to the next level.</p>
+            <div class="repo">
+              <a class="link link-icon" href="https://github.com/gdsribeiro/LancaBolinhas" aria-label="LancaBolinhas on GitHub"><i class="bi bi-github" aria-hidden="true"></i>LancaBolinhas</a>
+              <ul class="tags" aria-label="Stack" data-stack="C"></ul>
+            </div>
+            <span class="course course-special" data-testid="course" lang="pt-BR">Tópicos Especiais em Computação</span>
+          </li>
+          <li class="card repo-card">
+            <p class="card-date" data-testid="period">2017</p>
+            <h3>Hangman game in Java</h3>
+            <p>One of my first programs, made in high school.</p>
+            <div class="repo">
+              <a class="link link-icon" href="https://github.com/gdsribeiro/JavaForca" aria-label="JavaForca on GitHub"><i class="bi bi-github" aria-hidden="true"></i>JavaForca</a>
+              <ul class="tags" aria-label="Stack" data-stack="Java"></ul>
+            </div>
+          </li>
+        </ul>
+        <button class="toggle" type="button" aria-controls="repos" aria-expanded="false">Show more</button>
+      </div>
+    </section>
+    <section class="section" id="formacao" aria-labelledby="title-education">
+      <div class="wrap">
+        <h2 id="title-education">Education</h2>
+        <ol class="entries">
+          <li class="entry">
+            <div class="entry-body">
+              <h3>Bachelor's degree in Computer Science</h3>
+              <p class="entry-school" data-testid="place" lang="pt-BR">Universidade Federal Fluminense (UFF)</p>
+              <p class="entry-period" data-testid="period">September 2019 to July 2026</p>
+              <p class="entry-thesis">Thesis: <span lang="pt-BR">Preservando privacidade em navegadores agênticos: uma extensão para mascaramento de dados sensíveis</span> (Preserving privacy in agentic browsers: a browser extension for masking sensitive data)</p>
+              <a class="link entry-link" href="#highlight-km2s">See KM2S in Highlights</a>
+            </div>
+          </li>
+          <li class="entry">
+            <div class="entry-body">
+              <h3>IT Technician (technical high school program)</h3>
+              <p class="entry-school" data-testid="place" lang="pt-BR">Instituto Federal do Rio de Janeiro (IFRJ)</p>
+              <p class="entry-period" data-testid="period">August 2015 to December 2018</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="section" id="certificacoes" aria-labelledby="title-certifications">
+      <div class="wrap">
+        <h2 id="title-certifications">Certifications</h2>
+        <ul class="entries">
+          <li class="entry entry-badged">
+            <img class="entry-badge" src="../assets/certifications/mulesoft-developer.png" alt="" width="96" height="96" loading="lazy">
+            <div class="entry-body">
+              <h3>MuleSoft Certified Developer - Level 1</h3>
+              <p data-testid="place">Salesforce</p>
+              <p class="entry-period" data-testid="period">February 2026</p>
+              <p>Credential ID: 7472041</p>
+              <a class="link entry-link" href="https://trailhead.salesforce.com/credentials/verification" aria-label="Verify the MuleSoft certification">Verify</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="section" id="cursos" aria-labelledby="title-courses">
+      <div class="wrap">
+        <h2 id="title-courses">Courses</h2>
+        <div class="school">
+          <h3>Alura</h3>
+          <details class="course-area">
+            <summary>
+              <h4>Back-end</h4>
+              <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </summary>
+            <ul class="course-list">
+              <li><span lang="pt-BR">Rest com NodeJS: API com Express e MySQL</span> <span class="course-info">01/2021</span></li>
+              <li><span lang="pt-BR">NodeJS: Streaming de dados e Repositório</span> <span class="course-info">06/2021</span></li>
+              <li><span lang="pt-BR">C#: criando sua primeira aplicação</span> <span class="course-info">07/2026</span></li>
+            </ul>
+          </details>
+          <details class="course-area">
+            <summary>
+              <h4>Front-end</h4>
+              <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </summary>
+            <ul class="course-list">
+              <li><span lang="pt-BR">Gulp: automação de tarefas front-end</span> <span class="course-info">01/2021</span></li>
+              <li><span lang="pt-BR">LESS: CSS simples e produtivo</span> <span class="course-info">01/2021</span></li>
+              <li><span lang="pt-BR">Webpack: Manipulando módulos na sua webapp</span> <span class="course-info">02/2021</span></li>
+              <li><span lang="pt-BR">JavaScript: de padrões a uma abordagem funcional</span> <span class="course-info">02/2022</span></li>
+              <li><span lang="pt-BR">JavaScript na Web: manipule o DOM com JavaScript</span> <span class="course-info">01/2021</span></li>
+              <li><span lang="pt-BR">Front-end UI: Efeito paralaxe e carrossel</span> <span class="course-info">05/2021</span></li>
+              <li><span lang="pt-BR">JS na Web: Armazenando dados no navegador</span> <span class="course-info">01/2021</span></li>
+              <li><span lang="pt-BR">Sass: O CSS com superpoderes</span> <span class="course-info">06/2021</span></li>
+              <li><span lang="pt-BR">JS na web: CRUD com JavaScript assíncrono</span> <span class="course-info">01/2021</span></li>
+            </ul>
+          </details>
+          <details class="course-area">
+            <summary>
+              <h4>DevOps</h4>
+              <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </summary>
+            <ul class="course-list">
+              <li><span lang="pt-BR">Linux I: conhecendo e utilizando o terminal</span> <span class="course-info">01/2021</span></li>
+              <li><span lang="pt-BR">Linux II: programas, processos e pacotes</span> <span class="course-info">01/2021</span></li>
+              <li><span lang="pt-BR">Windows Prompt: Trabalhando na linha de comando</span> <span class="course-info">01/2021</span></li>
+              <li><span lang="pt-BR">Docker: Criando containers sem dor de cabeça</span> <span class="course-info">07/2021</span></li>
+              <li><span lang="pt-BR">Git e Github: controle e compartilhe seu código</span> <span class="course-info">12/2020</span></li>
+              <li><span lang="pt-BR">Git e Github: estratégias de ramificação, Conflitos e Pull Requests</span> <span class="course-info">01/2021</span></li>
+              <li><span lang="pt-BR">NGINX: servidor Web, Proxy Reverso e API Gateway</span> <span class="course-info">07/2021</span></li>
+              <li><span lang="pt-BR">NGINX: performance, FastCGI e HTTPS</span> <span class="course-info">09/2021</span></li>
+            </ul>
+          </details>
+          <details class="course-area">
+            <summary>
+              <h4>UX &amp; Design</h4>
+              <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </summary>
+            <ul class="course-list">
+              <li><span lang="pt-BR">UX Usability: facilite a vida do seu usuário no mobile</span> <span class="course-info">07/2021</span></li>
+              <li><span lang="pt-BR">UX: entenda a experiência de usuário</span> <span class="course-info">06/2021</span></li>
+            </ul>
+          </details>
+          <details class="course-area">
+            <summary>
+              <h4>Cloud</h4>
+              <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </summary>
+            <ul class="course-list">
+              <li><span lang="pt-BR">Amazon EC2: alta disponibilidade e escalabilidade em uma aplicação</span> <span class="course-info">07/2026</span></li>
+              <li><span lang="pt-BR">Amazon VPC: configurando redes na AWS</span> <span class="course-info">07/2026</span></li>
+            </ul>
+          </details>
+        </div>
+        <div class="school">
+          <h3 lang="pt-BR">Curso em Vídeo</h3>
+          <ul class="course-list">
+            <li><span lang="pt-BR">Java básico</span> <span class="course-info">01/2021</span></li>
+            <li><span lang="pt-BR">Java orientado a objetos</span> <span class="course-info">02/2021</span></li>
+            <li><span>MySQL</span> <span class="course-info">06/2021</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <strong>Gabriel Ribeiro</strong>
+      <ul class="contacts">
+        <li><a href="https://github.com/gdsribeiro" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.linkedin.com/in/gdsribeiro" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+        <li><a href="mailto:gdsribeiro.dev@gmail.com" aria-label="E-mail" title="E-mail"><i class="bi bi-envelope" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+  </footer>
+  <dialog class="viewer" aria-label="Enlarged photo">
+    <img alt="">
+    <button class="viewer-close" type="button" aria-label="Close" autofocus><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+  </dialog>
+</body>
+</html>

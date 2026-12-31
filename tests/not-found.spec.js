@@ -30,3 +30,12 @@ test('a página 404 cabe na tela do celular', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Ir para o Início' })).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
+
+test('a página 404 fala os dois idiomas e leva às duas páginas iniciais', async ({ page }) => {
+  await page.goto('/en/nope');
+
+  const english = page.locator('[lang="en"]');
+  await expect(english).toContainText('Page not found');
+  await english.getByRole('link', { name: 'Go to Home' }).click();
+  await expect(page).toHaveURL('/en/');
+});

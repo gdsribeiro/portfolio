@@ -100,7 +100,7 @@ export default defineConfig({
     outDir: '../dist',
     emptyOutDir: true,
     rolldownOptions: {
-      input: ['src/index.html', 'src/404.html'].map((page) => resolve(import.meta.dirname, page)),
+      input: ['src/index.html', 'src/en/index.html', 'src/404.html'].map((page) => resolve(import.meta.dirname, page)),
     },
   },
 });

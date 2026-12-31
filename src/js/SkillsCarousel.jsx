@@ -38,9 +38,11 @@ function SkillsCarousel() {
     setBouncing((names) => new Set([...names].filter((other) => other !== name)));
   }
 
+  const label = document.documentElement.lang === 'en' ? 'Technologies' : 'Tecnologias';
+
   return (
     <div className="marquee-track">
-      <SkillList aria-label="Tecnologias" bouncing={bouncing} onBounce={bounce} />
+      <SkillList aria-label={label} bouncing={bouncing} onBounce={bounce} />
       <SkillList aria-hidden="true" bouncing={bouncing} onBounce={bounce} />
     </div>
   );
