@@ -66,7 +66,9 @@
   </header>
   <div class="site-nav">
     <div class="wrap">
-      <nav aria-label="Seções">
+      <button class="menu-button menu-open" type="button" popovertarget="menu" aria-label="Abrir menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+      <nav id="menu" aria-label="Seções" popover>
+        <button class="menu-button menu-close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Fechar menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
         <a href="#inicio">Início</a>
         <a href="#experiencia">Experiência</a>
         <a href="#destaques">Destaques</a>

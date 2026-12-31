@@ -293,7 +293,12 @@ ul {
     width: fit-content;
     max-width: 100%;
     margin: 0 auto;
-    overflow-x: auto; // no celular os botões não cabem, e o menu desliza
+    // O navegador dá aparência de janela ao que tem popover.
+    position: static;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow-x: auto; // sem o painel do celular, o menu desliza
     scrollbar-width: none;
 
     @media (prefers-reduced-motion: no-preference) {
@@ -330,6 +335,111 @@ ul {
     // A faixa corta o que passa dela, então o foco fica por dentro.
     &:focus-visible {
       outline-offset: -3px;
+    }
+  }
+}
+
+// Menu do celular: o ☰ abre as seções em um painel lateral. Sem JavaScript, ou
+// em navegador sem popover, continua o menu que desliza.
+.menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: max(3rem, 44px);
+  height: max($nav-height, 44px);
+  padding: 0;
+  border: 0;
+  font-size: 1.75rem;
+  color: #fff;
+  background: none;
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+.menu-close {
+  flex: none;
+  align-self: flex-end;
+  font-size: 1.25rem;
+}
+
+@supports selector(:popover-open) {
+  // Em em: com a fonte ampliada, o menu deixa de caber antes. No main.js também.
+  @media (scripting: enabled) and (max-width: 48em) {
+    .menu-button {
+      display: flex;
+    }
+
+    .menu-open {
+      margin: 0 -10px 0 auto; // o desenho, e não a área de toque, alinha com o conteúdo
+    }
+
+    .site-nav nav {
+      position: fixed;
+      inset: 0 0 0 auto;
+      flex-direction: column;
+      gap: 0;
+      width: min(17rem, 80vw);
+      height: auto;
+      margin: 0;
+      padding: 0 0.5rem 1.5rem 0; // o ✕ abre na altura do ☰
+      overflow: hidden auto;
+      background: $bg;
+      border-left: 1px solid $accent;
+
+      &:not(:popover-open) {
+        display: none;
+      }
+
+      &::backdrop {
+        background: rgb(3 7 8 / 70%);
+      }
+
+      a {
+        height: auto;
+        padding: 0.75rem 1.25rem;
+        border-bottom: 0;
+        border-left: 3px solid transparent;
+        font-size: 1.125rem;
+
+        &[aria-current] {
+          border-left-color: $accent;
+        }
+
+        @media (hover: hover) {
+          &:hover {
+            border-left-color: $accent;
+          }
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: translate 0.2s ease-out, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+
+        &:not(:popover-open) {
+          translate: 100%;
+        }
+
+        @starting-style {
+          &:popover-open {
+            translate: 100%;
+          }
+        }
+      }
+    }
+
+    // Com o painel aberto, a página não rola, e o toque fora só fecha o painel.
+    :root:has(#menu:popover-open) {
+      overflow: hidden;
+
+      body {
+        pointer-events: none;
+      }
+
+      #menu {
+        pointer-events: auto;
+      }
     }
   }
 }

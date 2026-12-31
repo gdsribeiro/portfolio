@@ -22,7 +22,8 @@ for (const [width, height] of [[360, 740], [375, 667], [576, 900], [1920, 1080],
   });
 }
 
-for (const [width, height] of [[667, 375], [768, 1024], [1440, 900]]) {
+// Até 768px, os botões ficam no painel do ☰ (mobile-menu.spec.js).
+for (const [width, height] of [[769, 1024], [844, 390], [1440, 900]]) {
   test(`os seis botões do menu cabem em uma linha em ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/');
@@ -41,25 +42,25 @@ for (const [width, height] of [[667, 375], [768, 1024], [1440, 900]]) {
   });
 }
 
-// No celular os botões não cabem: o menu desliza e traz o da seção atual.
-for (const width of [320, 390]) {
-  test(`em ${width}px o menu desliza até o botão da seção atual`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 844 });
-    await page.goto('/');
-    await page.evaluate(() => document.fonts.ready);
-    const link = (name) => page.getByRole('navigation').getByRole('link', { name });
-    await expect(link('Início')).toBeInViewport({ ratio: 1 });
-    await expect(link('Certificações')).not.toBeInViewport({ ratio: 1 });
+// Sem JavaScript não há painel: o menu desliza e dá acesso a todos os botões.
+test.describe('sem JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
 
-    for (const [id, name] of [['certificacoes', 'Certificações'], ['destaques', 'Destaques'], ['inicio', 'Início']]) {
-      await page.evaluate((target) => document.getElementById(target).scrollIntoView({ behavior: 'instant' }), id);
-      await expect(link(name)).toHaveAttribute('aria-current', 'location');
-      await expect(link(name)).toBeInViewport({ ratio: 1 });
-    }
-    expect((await link('Início').boundingBox()).height).toBeGreaterThanOrEqual(44);
-    expect(await overflow(page)).toBeLessThanOrEqual(0);
-  });
-}
+  for (const width of [320, 390]) {
+    test(`em ${width}px o menu desliza até o último botão`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto('/');
+      const link = (name) => page.getByRole('navigation').getByRole('link', { name });
+      await expect(link('Início')).toBeInViewport({ ratio: 1 });
+      await expect(link('Certificações')).not.toBeInViewport({ ratio: 1 });
+
+      await link('Certificações').scrollIntoViewIfNeeded();
+      await expect(link('Certificações')).toBeInViewport({ ratio: 1 });
+      expect((await link('Certificações').boundingBox()).height).toBeGreaterThanOrEqual(44);
+      expect(await overflow(page)).toBeLessThanOrEqual(0);
+    });
+  }
+});
 
 for (const width of [320, 360]) {
   test(`os ícones de contato ficam ao lado do nome em ${width}px`, async ({ page }) => {
