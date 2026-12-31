@@ -168,20 +168,35 @@ for (const [width, collapsed] of [[320, true], [768, true], [769, false], [1440,
   });
 }
 
-for (const width of [320, 390, 430, 768]) {
-  test(`em ${width}px o ☰ termina na linha do último ícone de contato, e o ✕ abre no lugar dele`, async ({ page }) => {
+for (const width of [320, 360, 390, 430, 768]) {
+  test(`em ${width}px o ☰ fica na linha dos ícones de contato, maior e separado deles`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
-    const contact = await page.getByRole('banner').locator('.contacts a i').filter({ visible: true }).last().boundingBox();
+    const icons = page.getByRole('banner').locator('.contacts a i').filter({ visible: true });
+    const contact = await icons.last().boundingBox();
     const icon = await opener(page).locator('i').boundingBox();
     // Os traços do ☰ deixam 2/16 da largura livres de cada lado do desenho.
-    const strokesEnd = icon.x + icon.width * (14 / 16);
-    expect(Math.abs(strokesEnd - contact.x - contact.width)).toBeLessThanOrEqual(1);
+    const strokes = { left: icon.x + icon.width * (2 / 16), right: icon.x + icon.width * (14 / 16) };
+
+    expect(Math.abs(icon.y + icon.height / 2 - contact.y - contact.height / 2)).toBeLessThanOrEqual(1);
+    expect(strokes.right - strokes.left).toBeGreaterThan(contact.width * 1.25);
+    // Entre os ícones de contato há 22px.
+    expect(strokes.left - contact.x - contact.width).toBeGreaterThanOrEqual(28);
+    const content = await page.locator('.availability').evaluate((element) => {
+      const wrap = element.closest('.wrap');
+      return wrap.getBoundingClientRect().right - parseFloat(getComputedStyle(wrap).paddingRight);
+    });
+    expect(Math.abs(strokes.right - content)).toBeLessThanOrEqual(1);
+
+    // Sem faixa: o conteúdo começa logo depois do header.
+    const header = await page.getByRole('banner').boundingBox();
+    expect(Math.abs((await page.locator('#inicio').boundingBox()).y - header.y - header.height)).toBeLessThanOrEqual(1);
 
     const button = await opener(page).boundingBox();
     await open(page);
     const close = await panel(page).getByRole('button', { name: 'Fechar menu' }).boundingBox();
     expect(Math.abs(close.x - button.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(close.y - button.y)).toBeLessThanOrEqual(1);
   });
 }
 
