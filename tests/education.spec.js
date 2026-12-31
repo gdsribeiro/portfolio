@@ -71,14 +71,14 @@ for (const width of [320, 390, 1440]) {
 
     await expect(page).toHaveURL(/#highlight-km2s$/);
     const menuBottom = async () => {
-      const { y, height } = await page.getByRole('navigation').boundingBox();
+      const { y, height } = await page.locator('.site-nav').boundingBox();
       return y + height;
     };
     // O card aparece desde o topo: a data, acima do título, também fica à vista.
     await expect.poll(async () => (await page.locator('#destaques .card-full').boundingBox()).y - await menuBottom())
       .toBeGreaterThanOrEqual(-1);
     await expect(page.locator('#highlight-km2s')).toBeInViewport({ ratio: 1 });
-    await expect(page.getByRole('navigation').locator('[aria-current="location"]')).toHaveText('Destaques');
+    await expect(page.locator('.site-nav [aria-current="location"]')).toHaveText('Destaques');
   });
 }
 

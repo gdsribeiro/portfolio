@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const address = 'gdsribeiro.dev@gmail.com';
 
-// Na ordem em que aparecem. Os dois primeiros também ficam no header do celular.
+// Na ordem em que aparecem.
 const contacts = [
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/gdsribeiro', icon: 'i.bi-linkedin' },
   { name: 'GitHub', href: 'https://github.com/gdsribeiro', icon: 'i.bi-github' },
@@ -11,7 +11,6 @@ const contacts = [
   { name: 'Telegram', href: 'https://t.me/gdsribeiro', icon: 'i.bi-telegram' },
 ];
 const names = contacts.map(({ name }) => name);
-const phoneNames = names.slice(0, 2);
 const areas = [['header', 'banner'], ['footer', 'contentinfo']];
 
 const icons = (page, role) => page.getByRole(role).locator('.contacts').getByRole('link');
@@ -99,29 +98,34 @@ test('os ícones vêm do Bootstrap Icons, sem SVG escrito na página', async ({ 
   })).toBe(true);
 });
 
-for (const [width, shown] of [[320, phoneNames], [390, phoneNames], [575, phoneNames], [576, names], [768, names], [1440, names]]) {
+for (const width of [320, 360, 390, 575, 576, 768, 1440]) {
   for (const path of ['/']) {
-    test(`em ${path} a ${width}px, o header mostra ${shown.length} ícones ao lado do nome`, async ({ page }) => {
+    test(`em ${path} a ${width}px, o header mostra os cinco ícones ${width < 576 ? 'abaixo do e-mail' : 'ao lado do nome'}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
 
-      expect(await labels(icons(page, 'banner'))).toEqual(shown);
+      expect(await labels(icons(page, 'banner'))).toEqual(names);
       const identity = await page.locator('.identity').boundingBox();
       for (const link of await icons(page, 'banner').all()) {
         const box = await link.boundingBox();
         expect(box.width).toBeGreaterThanOrEqual(44);
         expect(box.height).toBeGreaterThanOrEqual(44);
-        expect(box.x).toBeGreaterThanOrEqual(identity.x + identity.width);
+        if (width >= 576) expect(box.x).toBeGreaterThanOrEqual(identity.x + identity.width);
         expect(box.x + box.width).toBeLessThanOrEqual(width);
       }
       const tops = await icons(page, 'banner').evaluateAll((all) => all.map((link) => link.getBoundingClientRect().top));
       expect(new Set(tops).size).toBe(1);
-      // A partir de 390px, nome, cargo e e-mail ocupam uma linha cada.
-      if (width >= 390) {
-        for (const text of [page.locator('.identity h1'), page.locator('.identity p'), email(page, 'banner')]) {
-          expect(await lines(text)).toBe(1);
-        }
+      for (const text of [page.locator('.identity h1'), page.locator('.identity p'), email(page, 'banner')]) {
+        expect(await lines(text)).toBe(1);
+      }
+      if (width < 576) {
+        // Abaixo do e-mail, sem invadir a área de toque dele, e alinhados à esquerda, com a foto.
+        const address = await email(page, 'banner').boundingBox();
+        const first = icons(page, 'banner').first();
+        expect((await first.boundingBox()).y).toBeGreaterThanOrEqual(address.y + address.height - 0.5);
+        const photoLeft = (await page.locator('.identity-photo').boundingBox()).x;
+        expect(Math.abs((await first.locator('i').boundingBox()).x - photoLeft)).toBeLessThanOrEqual(1);
       }
       const photo = await page.locator('.identity-photo').boundingBox();
       const text = await page.locator('.identity > div').boundingBox();
@@ -181,9 +185,9 @@ for (const width of [320]) {
   });
 }
 
-// Em 320px o e-mail quebra em duas linhas: o texto não pode encostar no de cima.
-test('em 320px, o e-mail quebrado em duas linhas não invade o cargo', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 844 });
+// Em 280px o e-mail quebra em duas linhas: o texto não pode encostar no de cima.
+test('em 280px, o e-mail quebrado em duas linhas não invade o cargo', async ({ page }) => {
+  await page.setViewportSize({ width: 280, height: 844 });
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
 

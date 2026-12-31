@@ -60,8 +60,8 @@ for (const width of [901, 1024, 1440, 1920]) {
   });
 }
 
-// Com a fonte ampliada o menu ocupa a largura toda: a foto não pode cobrir os botões.
-test('com a fonte do navegador em 200%, a foto não desce sobre o menu', async ({ page }) => {
+// Com a fonte ampliada o menu vira o ☰, na linha da foto: ela não pode cobrir o botão.
+test('com a fonte do navegador em 200%, a foto fica dentro do header, sem cobrir o ☰', async ({ page }) => {
   const session = await page.context().newCDPSession(page);
   await session.send('Page.enable');
   await session.send('Page.setFontSizes', { fontSizes: { standard: 32 } });
@@ -69,9 +69,10 @@ test('com a fonte do navegador em 200%, a foto não desce sobre o menu', async (
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
   const photo = await photoOf(page).boundingBox();
-  const nav = await page.locator('.site-nav').boundingBox();
+  const button = await page.getByRole('button', { name: 'Abrir menu' }).boundingBox();
 
-  expect(photo.y + photo.height).toBeLessThanOrEqual(nav.y);
+  expect(photo.y + photo.height).toBeLessThanOrEqual((await page.getByRole('banner').boundingBox()).height);
+  expect(photo.x + photo.width).toBeLessThanOrEqual(button.x);
 });
 
 for (const width of [390, 900]) {
