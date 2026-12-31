@@ -171,14 +171,16 @@ ul {
     margin: 0;
     font-size: clamp(1.125rem, 2vw, 1.625rem);
     font-weight: 700;
-    line-height: 1.1;
+    // Em pixels inteiros: a altura do header é a do texto, e uma fração dela
+    // tira o menu do lugar por menos de 1px.
+    line-height: round(1.1em, 1px);
     letter-spacing: -0.01em;
   }
 
   p {
     margin: 0.1875rem 0 0;
     font-size: clamp(0.875rem, 1.2vw, 1rem);
-    line-height: 1.2;
+    line-height: round(1.2em, 1px);
     color: $muted;
   }
 }
@@ -198,6 +200,7 @@ ul {
     width: 144px;
     height: 144px;
     margin-bottom: -82px; // o header fica com a altura do texto, e a foto sobra
+    top: 0.75rem; // o e-mail deixou o header mais alto, e a foto desce junto
     box-shadow: $highlight-shadow;
   }
 
@@ -210,6 +213,24 @@ ul {
     width: 56px;
     height: 56px;
   }
+}
+
+// E-mail por extenso, no header e no footer. A área de toque de 44px avança
+// sobre o espaço em volta sem afastar as linhas.
+.email {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: -0.5rem 0;
+  padding: 0.5rem 0; // em duas linhas, o texto não sobe no de cima
+  font-size: 0.875rem;
+  line-height: 1.25;
+  color: #fff;
+  text-decoration-color: $underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere; // só quando nem a quebra antes do @ basta
 }
 
 .contacts {
@@ -228,6 +249,14 @@ ul {
     height: 44px;
     font-size: 22px;
     color: #fff;
+  }
+}
+
+// No celular o header só tem lugar para LinkedIn e GitHub ao lado do nome e do
+// e-mail. Em em: com a fonte ampliada, o texto pede mais largura.
+.site-header .contact-extra {
+  @media (max-width: 35.99875em) { // abaixo de 576px com a fonte padrão
+    display: none;
   }
 }
 
@@ -1185,7 +1214,14 @@ ul {
   }
 
   strong {
+    display: block;
+    margin-bottom: 0.25rem;
     font-size: 1.25rem;
+  }
+
+  // Quando os ícones descem para a linha de baixo, o desenho alinha com o nome.
+  .contacts {
+    margin-left: -11px;
   }
 }
 

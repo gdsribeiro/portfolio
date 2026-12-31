@@ -56,9 +56,9 @@ for (const width of [320, 390, 768, 901, 1024, 1440]) {
   });
 }
 
-test('o botão abaixo do resumo abre o mesmo e-mail dos ícones de contato', async ({ page }) => {
+test('o botão abaixo do resumo abre o mesmo e-mail do header', async ({ page }) => {
   await page.goto('/');
-  const email = await page.getByRole('banner').getByRole('link', { name: 'E-mail', exact: true }).getAttribute('href');
+  const email = await page.getByRole('banner').getByRole('link', { name: 'gdsribeiro.dev@gmail.com', exact: true }).getAttribute('href');
 
   await expect(contact(page)).toHaveAttribute('href', email);
 
