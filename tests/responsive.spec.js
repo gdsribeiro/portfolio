@@ -63,22 +63,23 @@ test.describe('sem JavaScript', () => {
 });
 
 for (const width of [320, 360]) {
-  test(`os ícones de contato ficam ao lado do nome em ${width}px`, async ({ page }) => {
+  test(`os ícones de contato ficam abaixo do nome, dentro do header, em ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 740 });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
     const identity = await page.locator('.identity').boundingBox();
+    const header = await page.getByRole('banner').boundingBox();
     const icons = page.getByRole('banner').locator('.contacts').getByRole('link');
 
-    await expect(icons).toHaveCount(2);
+    await expect(icons).toHaveCount(5);
     for (const icon of await icons.all()) {
       await expect(icon).toBeInViewport({ ratio: 1 });
       const box = await icon.boundingBox();
       expect(box.width).toBeGreaterThanOrEqual(44);
       expect(box.height).toBeGreaterThanOrEqual(44);
-      expect(box.x).toBeGreaterThanOrEqual(identity.x + identity.width);
-      expect(box.y).toBeGreaterThanOrEqual(identity.y);
-      expect(box.y + box.height).toBeLessThanOrEqual(identity.y + identity.height);
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.y).toBeGreaterThanOrEqual(identity.y + identity.height - 1);
+      expect(box.y + box.height).toBeLessThanOrEqual(header.y + header.height);
     }
     expect(await brokenWords(page)).toEqual([]);
   });

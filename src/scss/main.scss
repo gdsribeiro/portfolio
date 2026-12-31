@@ -276,11 +276,13 @@ ul {
   }
 }
 
-// No celular o header só tem lugar para LinkedIn e GitHub ao lado do nome e do
-// e-mail. Em em: com a fonte ampliada, o texto pede mais largura.
-.site-header .contact-extra {
-  @media (max-width: 35.99875em) { // abaixo de 576px com a fonte padrão
-    display: none;
+// No celular os contatos ficam em uma linha abaixo do e-mail, a partir da borda
+// da foto. Em em: com a fonte ampliada, o texto pede mais largura.
+.site-header .contacts {
+  @media (max-width: 35.99875em) {
+    flex: 0 1 100%;
+    flex-wrap: wrap;
+    margin: 0 0 0 -11px; // o desenho do ícone, e não a área de toque, fica na borda
   }
 }
 
@@ -370,8 +372,7 @@ ul {
       display: flex;
     }
 
-    // O ☰ fica na linha dos ícones de contato e, na rolagem, sozinho no canto da
-    // tela. Para isso, o menu divide o lugar do header, mas ocupa a página toda.
+    // O ☰ fica no canto do header e, na rolagem, sozinho no canto da tela. Para isso, o menu divide o lugar do header, mas ocupa a página toda.
     body {
       display: grid;
       grid-template: auto 1fr auto / minmax(0, 1fr);
@@ -385,13 +386,13 @@ ul {
       }
 
       .contacts {
-        align-self: flex-start;
-        margin: ($menu-top + 2px) 0 0; // no meio da altura do ☰
-      }
-    }
+        margin-right: -$menu-space; // a linha deles passa embaixo do ☰
 
-    .identity {
-      gap: 6px;
+        @media (min-width: 36em) {
+          align-self: flex-start;
+          margin: ($menu-top + 2px) 0 0; // no meio da altura do ☰
+        }
+      }
     }
 
     main {

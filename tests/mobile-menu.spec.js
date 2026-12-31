@@ -168,8 +168,8 @@ for (const [width, collapsed] of [[320, true], [768, true], [769, false], [1440,
   });
 }
 
-for (const width of [320, 360, 390, 430, 768]) {
-  test(`em ${width}px o ☰ fica na linha dos ícones de contato, maior e separado deles`, async ({ page }) => {
+for (const width of [320, 360, 390, 430, 575, 576, 768]) {
+  test(`em ${width}px o ☰ fica no canto do header, maior e separado dos ícones de contato`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
     const icons = page.getByRole('banner').locator('.contacts a i').filter({ visible: true });
@@ -178,10 +178,17 @@ for (const width of [320, 360, 390, 430, 768]) {
     // Os traços do ☰ deixam 2/16 da largura livres de cada lado do desenho.
     const strokes = { left: icon.x + icon.width * (2 / 16), right: icon.x + icon.width * (14 / 16) };
 
-    expect(Math.abs(icon.y + icon.height / 2 - contact.y - contact.height / 2)).toBeLessThanOrEqual(1);
     expect(strokes.right - strokes.left).toBeGreaterThan(contact.width * 1.25);
-    // Entre os ícones de contato há 22px.
-    expect(strokes.left - contact.x - contact.width).toBeGreaterThanOrEqual(28);
+    if (width >= 576) {
+      // Na mesma linha. Entre os ícones de contato há 22px.
+      expect(Math.abs(icon.y + icon.height / 2 - contact.y - contact.height / 2)).toBeLessThanOrEqual(1);
+      expect(strokes.left - contact.x - contact.width).toBeGreaterThanOrEqual(28);
+    } else {
+      // No celular os contatos descem, e o ☰ fica ao lado do nome.
+      const name = await page.getByRole('heading', { level: 1 }).boundingBox();
+      expect(icon.y).toBeLessThan(name.y + name.height);
+      expect(contact.y).toBeGreaterThan(icon.y + icon.height);
+    }
     const content = await page.locator('.availability').evaluate((element) => {
       const wrap = element.closest('.wrap');
       return wrap.getBoundingClientRect().right - parseFloat(getComputedStyle(wrap).paddingRight);
