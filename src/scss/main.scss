@@ -371,8 +371,23 @@ ul {
       display: flex;
     }
 
+    // O desenho do ☰, e não a área de toque, termina na linha do último ícone de
+    // contato: o de lá fica 11px para dentro do conteúdo, menos em tela estreita.
+    .site-nav {
+      --menu-shift: calc(11px - 0.84375rem); // 0.84375rem: sobra ao lado dos traços
+
+      @media (max-width: $narrow) {
+        --menu-shift: -0.84375rem;
+      }
+    }
+
     .menu-open {
-      margin: 0 -10px 0 auto; // o desenho, e não a área de toque, alinha com o conteúdo
+      margin: 0 var(--menu-shift) 0 auto;
+    }
+
+    // O ✕ abre no lugar do ☰.
+    .menu-close {
+      margin-right: calc(#{$gutter} + var(--menu-shift));
     }
 
     .site-nav nav {
@@ -383,7 +398,7 @@ ul {
       width: min(17rem, 80vw);
       height: auto;
       margin: 0;
-      padding: 0 0.5rem 1.5rem 0; // o ✕ abre na altura do ☰
+      padding: 0 0 1.5rem;
       overflow: hidden auto;
       background: $bg;
       border-left: 1px solid $accent;

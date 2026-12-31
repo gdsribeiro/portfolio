@@ -168,6 +168,23 @@ for (const [width, collapsed] of [[320, true], [768, true], [769, false], [1440,
   });
 }
 
+for (const width of [320, 390, 430, 768]) {
+  test(`em ${width}px o ☰ termina na linha do último ícone de contato, e o ✕ abre no lugar dele`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const contact = await page.getByRole('banner').locator('.contacts a i').filter({ visible: true }).last().boundingBox();
+    const icon = await opener(page).locator('i').boundingBox();
+    // Os traços do ☰ deixam 2/16 da largura livres de cada lado do desenho.
+    const strokesEnd = icon.x + icon.width * (14 / 16);
+    expect(Math.abs(strokesEnd - contact.x - contact.width)).toBeLessThanOrEqual(1);
+
+    const button = await opener(page).boundingBox();
+    await open(page);
+    const close = await panel(page).getByRole('button', { name: 'Fechar menu' }).boundingBox();
+    expect(Math.abs(close.x - button.x)).toBeLessThanOrEqual(1);
+  });
+}
+
 test('com a fonte dobrada em 320px, dá para chegar a todas as seções do painel', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/');
