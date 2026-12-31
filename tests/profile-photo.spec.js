@@ -91,3 +91,24 @@ test('nas telas largas a foto tem sombra', async ({ page }) => {
 
   await expect(photoOf(page)).not.toHaveCSS('box-shadow', 'none');
 });
+
+const lightAngle = (photo) => photo.evaluate((element) => getComputedStyle(element).getPropertyValue('--light-angle'));
+
+test('uma luz gira na borda da foto, sem girar a foto', async ({ page }) => {
+  await page.goto('/');
+  const photo = photoOf(page);
+
+  await expect(photo).toHaveCSS('background-image', /conic-gradient/);
+  const start = await lightAngle(photo);
+  await expect.poll(() => lightAngle(photo)).not.toBe(start);
+  await expect(photo).toHaveCSS('transform', 'none');
+  await expect(photo).toHaveCSS('rotate', 'none');
+});
+
+test('quem desativa movimentos vê a borda da foto parada', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+
+  await expect(photoOf(page)).toHaveCSS('background-image', /conic-gradient/);
+  await expect(photoOf(page)).toHaveCSS('animation-name', 'none');
+});
