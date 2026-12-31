@@ -38,11 +38,22 @@ const areas = {
   ],
 };
 
-const video = [
-  ['Java básico', '01/2021'],
-  ['Java orientado a objetos', '02/2021'],
-  ['MySQL', '06/2021'],
-];
+// Escolas sem áreas: a lista aparece direto.
+const lists = {
+  Anthropic: [['Claude Code in Action', '03/2026']],
+  'Curso em Vídeo': [
+    ['Java básico', '01/2021'],
+    ['Java orientado a objetos', '02/2021'],
+    ['MySQL', '06/2021'],
+  ],
+  'NPI Brasil': [
+    ['Montagem, Manutenção e Redes', '05/2014'],
+    ['Edição de Vídeos', '12/2014'],
+    ['Montagem e Manutenção de Notebooks', '04/2015'],
+  ],
+};
+const schools = ['Anthropic', 'Alura', 'Curso em Vídeo', 'NPI Brasil'];
+const certificate = 'https://verify.skilljar.com/c/7jufuped4tvr';
 
 const section = (page) => page.getByRole('region', { name: 'Cursos', exact: true });
 const school = (page, name) => section(page).locator('.school').filter({ has: page.getByRole('heading', { level: 3, name, exact: true }) });
@@ -60,9 +71,9 @@ test('os cursos têm seção própria, a última da página, depois das certific
   await expect(page.locator('main > section').last()).toHaveAccessibleName('Cursos');
 });
 
-test('a Alura e o Curso em Vídeo ficam separados por uma linha', async ({ page }) => {
-  await expect(section(page).getByRole('heading', { level: 3 })).toHaveText(['Alura', 'Curso em Vídeo']);
-  await expect(school(page, 'Curso em Vídeo')).toHaveCSS('border-top-width', '1px');
+test('as escolas aparecem em ordem, separadas por uma linha', async ({ page }) => {
+  await expect(section(page).getByRole('heading', { level: 3 })).toHaveText(schools);
+  for (const name of schools) await expect(school(page, name)).toHaveCSS('border-top-width', '1px');
 });
 
 test('a seção não mostra a quantidade de cursos', async ({ page }) => {
@@ -71,15 +82,30 @@ test('a seção não mostra a quantidade de cursos', async ({ page }) => {
   await expect(section(page)).not.toContainText(/\d+ cursos?\b/i);
 });
 
-test('os cursos do Curso em Vídeo aparecem direto, sem precisar abrir', async ({ page }) => {
-  const entry = school(page, 'Curso em Vídeo');
-  await expect(entry.locator('details')).toHaveCount(0);
-  await expect(entry.getByRole('listitem')).toHaveCount(video.length);
-  for (const [index, [name, date]] of video.entries()) {
-    await expect(entry.getByRole('listitem').nth(index).locator('span')).toHaveText([name, date]);
-    await expect(entry.getByRole('listitem').nth(index)).toBeVisible();
-  }
-});
+for (const [title, courses] of Object.entries(lists)) {
+  test(`os cursos de ${title} aparecem direto, sem precisar abrir`, async ({ page }) => {
+    const entry = school(page, title);
+    await expect(entry.locator('details')).toHaveCount(0);
+    await expect(entry.getByRole('listitem')).toHaveCount(courses.length);
+    for (const [index, [name, date]] of courses.entries()) {
+      await expect(entry.getByRole('listitem').nth(index).locator('span')).toHaveText([name, date]);
+      await expect(entry.getByRole('listitem').nth(index)).toBeVisible();
+    }
+  });
+}
+
+for (const [path, region, text, name] of [
+  ['/', 'Cursos', 'Verificar', 'Verificar o certificado Claude Code in Action'],
+]) {
+  test(`em ${path}, o certificado da Anthropic tem um link para verificar`, async ({ page }) => {
+    await page.goto(path);
+    const link = page.getByRole('region', { name: region, exact: true }).getByRole('link', { name, exact: true });
+
+    await expect(link).toHaveText(text);
+    await expect(link).toHaveAttribute('href', certificate);
+    expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  });
+}
 
 test('cada área fechada mostra só o nome e a seta', async ({ page }) => {
   await expect(school(page, 'Alura').getByRole('heading', { level: 4 })).toHaveText(Object.keys(areas));
@@ -157,7 +183,7 @@ for (const [width, font] of [[320, '100%'], [320, '200%'], [768, '100%'], [1440,
     await openAll(page);
 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    const cut = await section(page).locator('.school').evaluateAll((all) => all.flatMap((school) => [...school.querySelectorAll('h3, h4, p, span')]
+    const cut = await section(page).locator('.school').evaluateAll((all) => all.flatMap((school) => [...school.querySelectorAll('h3, h4, p, span, a')]
       .filter((text) => text.getBoundingClientRect().right > school.getBoundingClientRect().right + 1)
       .map((text) => text.textContent)));
     expect(cut).toEqual([]);
