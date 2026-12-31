@@ -516,8 +516,8 @@ ul {
   scroll-margin-top: calc(#{$card-padding} + 2.5rem);
 }
 
-// Cursos: um bloco por escola. Na Alura, cada área é uma linha <details>, que
-// abre sem JavaScript e, fechada, já mostra os assuntos e a quantidade.
+// Cursos: um bloco por escola. Na Alura, cada área é um <details>, que abre sem
+// JavaScript.
 
 .school {
   padding-top: 1.75rem;
@@ -527,38 +527,22 @@ ul {
     margin-top: 1.75rem;
   }
 
-  > .course-list {
-    padding-bottom: 0;
-  }
-}
-
-.school-head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 1.25rem;
-
-  h3,
-  p {
-    margin: 0;
-  }
-
   h3 {
+    margin: 0 0 0.5rem;
     font-size: 1.5rem;
+  }
+
+  > .course-list {
+    padding: 0.75rem 0 0;
   }
 }
 
 .course-area {
-  border-top: 1px solid $line;
-
   summary {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 0.25rem 1rem;
+    display: flex;
+    gap: 0.75rem;
     align-items: center;
-    padding: 1.125rem 0;
+    padding: 0.75rem 0;
     list-style: none;
 
     &::-webkit-details-marker {
@@ -570,12 +554,8 @@ ul {
     }
   }
 
-  h4,
-  p {
-    margin: 0;
-  }
-
   h4 {
+    margin: 0;
     font-size: 1.125rem;
     font-weight: 600;
   }
@@ -593,22 +573,11 @@ ul {
   }
 }
 
-.course-topics {
-  grid-row: 2;
-  grid-column: 1 / -1;
-}
-
-.school-count,
-.course-count,
-.course-info {
-  color: $muted;
-}
-
 .course-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 1.125rem 2.5rem;
-  padding: 0.25rem 0 2rem;
+  padding: 0.25rem 0 1.25rem;
   line-height: 1.5;
 
   span {
@@ -619,6 +588,7 @@ ul {
 
 .course-info {
   font-size: 0.9375rem;
+  color: $muted;
 }
 
 // Tags
