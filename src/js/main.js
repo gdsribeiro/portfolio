@@ -12,7 +12,7 @@ function highlight(current) {
     if (link === current) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
-  // No celular o menu desliza: deixa o botão atual no meio.
+  // Sem o painel do celular, o menu desliza: deixa o botão atual no meio.
   const { left, width } = current.getBoundingClientRect();
   const area = nav.getBoundingClientRect();
   nav.scrollBy({ left: left + width / 2 - area.left - area.width / 2 });
@@ -59,6 +59,27 @@ window.addEventListener('scroll', () => {
 window.addEventListener('scrollend', release);
 
 highlightByScroll();
+
+// Menu do celular: o navegador já abre e fecha o painel pelos botões, com Esc e
+// no toque fora. Aqui ficam os outros casos.
+if ('popover' in nav) {
+  const opener = menu.querySelector('.menu-open');
+  const close = () => {
+    if (nav.matches(':popover-open')) nav.hidePopover();
+  };
+
+  opener.setAttribute('aria-expanded', 'false');
+  nav.addEventListener('beforetoggle', ({ newState }) => {
+    opener.setAttribute('aria-expanded', String(newState === 'open'));
+  });
+  for (const link of links) link.addEventListener('click', close);
+  // O foco que vai para trás do painel ficaria escondido.
+  nav.addEventListener('focusout', ({ relatedTarget }) => {
+    if (relatedTarget && !nav.contains(relatedTarget)) close();
+  });
+  // Mesma largura do CSS: acima dela, o menu cabe na página.
+  matchMedia('(max-width: 48em)').addEventListener('change', close);
+}
 
 // Link direto (#projetos): a fonte do Google Fonts pode chegar depois da
 // rolagem e mudar a altura do texto, então a seção é alinhada de novo.

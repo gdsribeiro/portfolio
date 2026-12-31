@@ -6,7 +6,8 @@ const visibleCards = (page) => list(page).locator(':scope > li').filter({ visibl
 const more = (page) => page.locator('#projetos').getByRole('button', { name: 'Ver mais', exact: true });
 const less = (page) => page.locator('#projetos').getByRole('button', { name: 'Ver menos', exact: true });
 const button = (page) => page.locator('#projetos .toggle');
-const current = (page) => page.getByRole('navigation').locator('[aria-current="location"]');
+// Pelo CSS: no celular o menu fica recolhido, fora da árvore de acessibilidade.
+const current = (page) => page.locator('.site-nav [aria-current="location"]');
 const videos = (page) => page.getByRole('article', { name: 'Edição de vídeo na Semana de Computação' });
 
 test.describe('em 390px', () => {

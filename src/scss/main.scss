@@ -48,6 +48,10 @@ $courses: (
 
 $nav-height: 3rem;
 $narrow: 399.98px; // header compacto
+$menu-top: 6px; // distância do ☰ até o topo da tela
+$menu-inset: 9.75px; // sobra entre os traços do ☰ e a borda da área de toque
+$menu-space: 45.5px; // lugar do ☰ no header: 28,5px de traços e 28px até o último ícone, que já deixa 11px
+$gutter: clamp(1.125rem, 4vw, 2.5rem); // margem lateral do conteúdo
 $card-padding: clamp(1.25rem, 3vw, 2.125rem);
 $thumb-radius: 8px;
 
@@ -134,7 +138,7 @@ ul {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 clamp(1.125rem, 4vw, 2.5rem);
+  padding: 0 $gutter;
 }
 
 // Header e menu
@@ -185,11 +189,25 @@ ul {
   }
 }
 
+// Registrada como ângulo: sem o tipo, o navegador não anima a variável.
+@property --light-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+// A borda é transparente e mostra o fundo: um anel verde com um ponto de luz.
+// Só o ângulo do gradiente muda, então a foto fica parada.
 .identity-photo {
   width: 96px;
   height: 96px;
-  border: 3px solid $ring;
+  border: 3px solid transparent;
   border-radius: 50%;
+  background: conic-gradient(from var(--light-angle), $ring 0 50%, $accent 92% 95%, $ring) border-box;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: photo-light 10s linear infinite;
+  }
 
   // Nas telas largas a foto atravessa o menu, que fica centralizado e longe dela.
   // Em em: com a fonte do navegador ampliada, o menu cresce e a foto não desce.
@@ -212,6 +230,12 @@ ul {
   @media (max-width: $narrow) {
     width: 56px;
     height: 56px;
+  }
+}
+
+@keyframes photo-light {
+  to {
+    --light-angle: 360deg;
   }
 }
 
@@ -252,11 +276,13 @@ ul {
   }
 }
 
-// No celular o header só tem lugar para LinkedIn e GitHub ao lado do nome e do
-// e-mail. Em em: com a fonte ampliada, o texto pede mais largura.
-.site-header .contact-extra {
-  @media (max-width: 35.99875em) { // abaixo de 576px com a fonte padrão
-    display: none;
+// No celular os contatos ficam em uma linha abaixo do e-mail, a partir da borda
+// da foto. Em em: com a fonte ampliada, o texto pede mais largura.
+.site-header .contacts {
+  @media (max-width: 35.99875em) {
+    flex: 0 1 100%;
+    flex-wrap: wrap;
+    margin: 0 0 0 -11px; // o desenho do ícone, e não a área de toque, fica na borda
   }
 }
 
@@ -272,7 +298,12 @@ ul {
     width: fit-content;
     max-width: 100%;
     margin: 0 auto;
-    overflow-x: auto; // no celular os botões não cabem, e o menu desliza
+    // O navegador dá aparência de janela ao que tem popover.
+    position: static;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow-x: auto; // sem o painel do celular, o menu desliza
     scrollbar-width: none;
 
     @media (prefers-reduced-motion: no-preference) {
@@ -309,6 +340,166 @@ ul {
     // A faixa corta o que passa dela, então o foco fica por dentro.
     &:focus-visible {
       outline-offset: -3px;
+    }
+  }
+}
+
+// Menu do celular: o ☰ abre as seções em um painel lateral. Sem JavaScript, ou
+// em navegador sem popover, continua o menu que desliza.
+.menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  background: none;
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+.menu-close {
+  flex: none;
+  align-self: flex-end;
+}
+
+@supports selector(:popover-open) {
+  // Em em: com a fonte ampliada, o menu deixa de caber antes. No main.js também.
+  @media (scripting: enabled) and (max-width: 48em) {
+    .menu-button {
+      display: flex;
+    }
+
+    // O ☰ fica no canto do header e, na rolagem, sozinho no canto da tela. Para isso, o menu divide o lugar do header, mas ocupa a página toda.
+    body {
+      display: grid;
+      grid-template: auto 1fr auto / minmax(0, 1fr);
+    }
+
+    .site-header {
+      grid-area: 1 / 1;
+
+      .wrap {
+        padding-right: calc(#{$gutter} + #{$menu-space});
+      }
+
+      .contacts {
+        margin-right: -$menu-space; // a linha deles passa embaixo do ☰
+
+        @media (min-width: 36em) {
+          align-self: flex-start;
+          margin: ($menu-top + 2px) 0 0; // no meio da altura do ☰
+        }
+      }
+    }
+
+    main {
+      grid-area: 2 / 1;
+    }
+
+    .site-footer {
+      grid-area: 3 / 1;
+    }
+
+    .site-nav {
+      grid-area: 1 / 1 / -1 / 1;
+      align-self: start;
+      height: 0; // só o botão aparece: o que está ao lado dele continua clicável
+    }
+
+    // Sem a faixa, as seções param no topo da tela.
+    :root {
+      scroll-padding-top: 0;
+    }
+
+    // Em px, como os ícones de contato. O desenho, e não a área de toque, termina
+    // junto com o conteúdo.
+    .menu-button {
+      width: 48px;
+      height: 48px;
+    }
+
+    .menu-open {
+      margin: $menu-top (-$menu-inset) 0 auto;
+      font-size: 38px;
+      background: $bg; // some no header e destaca o botão sobre o conteúdo
+      border-radius: 50%;
+    }
+
+    // O ✕ abre no lugar do ☰.
+    .menu-close {
+      margin-top: $menu-top;
+      margin-right: calc(#{$gutter} - #{$menu-inset});
+      font-size: 24px;
+    }
+
+    .site-nav nav {
+      position: fixed;
+      inset: 0 0 0 auto;
+      flex-direction: column;
+      gap: 0;
+      width: min(17rem, 80vw);
+      height: auto;
+      margin: 0;
+      padding: 0 0 1.5rem;
+      overflow: hidden auto;
+      background: $bg;
+      border-left: 1px solid $accent;
+
+      &:not(:popover-open) {
+        display: none;
+      }
+
+      &::backdrop {
+        background: rgb(3 7 8 / 70%);
+      }
+
+      a {
+        height: auto;
+        padding: 0.75rem 1.25rem;
+        border-bottom: 0;
+        border-left: 3px solid transparent;
+        font-size: 1.125rem;
+
+        &[aria-current] {
+          border-left-color: $accent;
+        }
+
+        @media (hover: hover) {
+          &:hover {
+            border-left-color: $accent;
+          }
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: translate 0.2s ease-out, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+
+        &:not(:popover-open) {
+          translate: 100%;
+        }
+
+        @starting-style {
+          &:popover-open {
+            translate: 100%;
+          }
+        }
+      }
+    }
+
+    // Com o painel aberto, a página não rola, e o toque fora só fecha o painel.
+    :root:has(#menu:popover-open) {
+      overflow: hidden;
+
+      body {
+        pointer-events: none;
+      }
+
+      #menu {
+        pointer-events: auto;
+      }
     }
   }
 }
@@ -466,6 +657,43 @@ ul {
     margin-bottom: 0;
   }
 
+}
+
+// Linha do tempo de Experiência: um ponto por emprego, ligado ao próximo por uma
+// linha. Os dois ficam na margem lateral, para o texto não perder largura.
+.timeline .entry {
+  $title-middle: 2.65rem; // respiro do item + metade da primeira linha do título
+
+  position: relative;
+  border-top: 0; // a linha já separa os empregos
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: calc(#{$gutter} / -2);
+    translate: -50%;
+  }
+
+  &::before {
+    top: $title-middle;
+    bottom: -$title-middle; // até o ponto seguinte
+    width: 2px;
+    background: $ring;
+  }
+
+  &:last-child::before {
+    bottom: 1.75rem; // acaba junto com o texto
+    background: linear-gradient($ring 40%, rgba($ring, 0)); // some aos poucos
+  }
+
+  &::after {
+    top: calc(#{$title-middle} - 5px);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: $accent;
+  }
 }
 
 .deliveries {

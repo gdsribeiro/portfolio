@@ -58,15 +58,17 @@
       <ul class="contacts">
         <li><a href="https://www.linkedin.com/in/gdsribeiro" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
         <li><a href="https://github.com/gdsribeiro" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
-        <li class="contact-extra"><a href="https://claude.ai/u/gdsribeiro" aria-label="Claude" title="Claude"><i class="bi bi-claude" aria-hidden="true"></i></a></li>
-        <li class="contact-extra"><a href="https://www.instagram.com/gdsribeiro.dev/" aria-label="Instagram" title="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
-        <li class="contact-extra"><a href="https://t.me/gdsribeiro" aria-label="Telegram" title="Telegram"><i class="bi bi-telegram" aria-hidden="true"></i></a></li>
+        <li><a href="https://claude.ai/u/gdsribeiro" aria-label="Claude" title="Claude"><i class="bi bi-claude" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.instagram.com/gdsribeiro.dev/" aria-label="Instagram" title="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+        <li><a href="https://t.me/gdsribeiro" aria-label="Telegram" title="Telegram"><i class="bi bi-telegram" aria-hidden="true"></i></a></li>
       </ul>
     </div>
   </header>
   <div class="site-nav">
     <div class="wrap">
-      <nav aria-label="Seções">
+      <button class="menu-button menu-open" type="button" popovertarget="menu" aria-label="Abrir menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+      <nav id="menu" aria-label="Seções" popover>
+        <button class="menu-button menu-close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Fechar menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
         <a href="#inicio">Início</a>
         <a href="#experiencia">Experiência</a>
         <a href="#destaques">Destaques</a>
@@ -103,7 +105,7 @@
     <section class="section" id="experiencia" aria-labelledby="title-experience">
       <div class="wrap">
         <h2 id="title-experience">Experiência</h2>
-        <ol class="entries" aria-label="Linha do tempo">
+        <ol class="entries timeline" aria-label="Linha do tempo">
           <li class="entry">
             <div class="entry-body">
               <h3>Estágio em Engenharia de Software</h3>
