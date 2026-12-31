@@ -48,6 +48,7 @@ $courses: (
 
 $nav-height: 3rem;
 $narrow: 399.98px; // header compacto
+$gutter: clamp(1.125rem, 4vw, 2.5rem); // margem lateral do conteúdo
 $card-padding: clamp(1.25rem, 3vw, 2.125rem);
 $thumb-radius: 8px;
 
@@ -134,7 +135,7 @@ ul {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 clamp(1.125rem, 4vw, 2.5rem);
+  padding: 0 $gutter;
 }
 
 // Header e menu
@@ -486,6 +487,43 @@ ul {
     margin-bottom: 0;
   }
 
+}
+
+// Linha do tempo de Experiência: um ponto por emprego, ligado ao próximo por uma
+// linha. Os dois ficam na margem lateral, para o texto não perder largura.
+.timeline .entry {
+  $title-middle: 2.65rem; // respiro do item + metade da primeira linha do título
+
+  position: relative;
+  border-top: 0; // a linha já separa os empregos
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: calc(#{$gutter} / -2);
+    translate: -50%;
+  }
+
+  &::before {
+    top: $title-middle;
+    bottom: -$title-middle; // até o ponto seguinte
+    width: 2px;
+    background: $ring;
+  }
+
+  &:last-child::before {
+    bottom: 1.75rem; // acaba junto com o texto
+    background: linear-gradient($ring 40%, rgba($ring, 0)); // some aos poucos
+  }
+
+  &::after {
+    top: calc(#{$title-middle} - 5px);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: $accent;
+  }
 }
 
 .deliveries {
