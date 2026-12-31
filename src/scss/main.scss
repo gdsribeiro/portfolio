@@ -185,11 +185,25 @@ ul {
   }
 }
 
+// Registrada como ângulo: sem o tipo, o navegador não anima a variável.
+@property --light-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+// A borda é transparente e mostra o fundo: um anel verde com um ponto de luz.
+// Só o ângulo do gradiente muda, então a foto fica parada.
 .identity-photo {
   width: 96px;
   height: 96px;
-  border: 3px solid $ring;
+  border: 3px solid transparent;
   border-radius: 50%;
+  background: conic-gradient(from var(--light-angle), $ring 0 50%, $accent 92% 95%, $ring) border-box;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: photo-light 5s linear infinite;
+  }
 
   // Nas telas largas a foto atravessa o menu, que fica centralizado e longe dela.
   // Em em: com a fonte do navegador ampliada, o menu cresce e a foto não desce.
@@ -212,6 +226,12 @@ ul {
   @media (max-width: $narrow) {
     width: 56px;
     height: 56px;
+  }
+}
+
+@keyframes photo-light {
+  to {
+    --light-angle: 360deg;
   }
 }
 
