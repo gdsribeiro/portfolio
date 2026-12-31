@@ -494,6 +494,7 @@ ul {
 
   &:last-child::before {
     bottom: 1.75rem; // acaba junto com o texto
+    background: linear-gradient($ring 40%, rgba($ring, 0)); // some aos poucos
   }
 
   &::after {

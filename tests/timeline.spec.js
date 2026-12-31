@@ -186,3 +186,10 @@ test('só Experiência tem os pontos da linha do tempo', async ({ page }) => {
   await expect(page.locator('.timeline')).toHaveCount(1);
   await expect(page.locator('#experiencia .timeline')).toHaveCount(1);
 });
+
+test('a linha some aos poucos só no último emprego', async () => {
+  const lineOf = (item) => item.evaluate((element) => getComputedStyle(element, '::before').backgroundImage);
+
+  expect(await lineOf(items.first())).toBe('none');
+  expect(await lineOf(items.last())).toMatch(/^linear-gradient\(.*rgba\(\d+, \d+, \d+, 0\)\)$/);
+});
