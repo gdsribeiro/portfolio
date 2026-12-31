@@ -92,7 +92,13 @@ test('os dados estruturados descrevem a pessoa, sem dados de contato pessoal', a
     name: 'Gabriel Ribeiro',
     jobTitle: 'Desenvolvedor Fullstack',
     url: siteUrl,
-    sameAs: ['https://github.com/gdsribeiro', 'https://www.linkedin.com/in/gdsribeiro'],
+    sameAs: [
+      'https://github.com/gdsribeiro',
+      'https://www.linkedin.com/in/gdsribeiro',
+      'https://www.instagram.com/gdsribeiro.dev/',
+      'https://www.hackerrank.com/profile/gdsribeiro',
+      'https://claude.ai/u/gdsribeiro',
+    ],
   });
   // Os perfis são os mesmos que a página já mostra, e o cargo é o do topo.
   for (const profile of data.sameAs) {

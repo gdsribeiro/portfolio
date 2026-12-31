@@ -231,6 +231,14 @@ ul {
   }
 }
 
+// No celular o header só tem lugar para GitHub, LinkedIn e e-mail ao lado do
+// nome. Em em: com a fonte ampliada, o nome pede mais largura.
+.site-header .contact-extra {
+  @media (max-width: 35.99875em) { // abaixo de 576px com a fonte padrão
+    display: none;
+  }
+}
+
 .site-nav {
   position: sticky;
   top: 0;
@@ -1186,6 +1194,11 @@ ul {
 
   strong {
     font-size: 1.25rem;
+  }
+
+  // Quando os ícones descem para a linha de baixo, o desenho alinha com o nome.
+  .contacts {
+    margin-left: -11px;
   }
 }
 
