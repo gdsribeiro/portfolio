@@ -202,7 +202,7 @@ ul {
   background: conic-gradient(from var(--light-angle), $ring 0 50%, $accent 92% 95%, $ring) border-box;
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: photo-light 5s linear infinite;
+    animation: photo-light 10s linear infinite;
   }
 
   // Nas telas largas a foto atravessa o menu, que fica centralizado e longe dela.
