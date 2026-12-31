@@ -28,7 +28,7 @@
       "name": "Gabriel Ribeiro",
       "jobTitle": "Desenvolvedor Fullstack",
       "url": "https://gdsribeiro.com.br/",
-      "sameAs": ["https://github.com/gdsribeiro", "https://www.linkedin.com/in/gdsribeiro"]
+      "sameAs": ["https://github.com/gdsribeiro", "https://www.linkedin.com/in/gdsribeiro", "https://claude.ai/u/gdsribeiro", "https://www.instagram.com/gdsribeiro.dev/", "https://t.me/gdsribeiro"]
     }
   </script>
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -52,18 +52,23 @@
         <div>
           <h1>Gabriel Ribeiro</h1>
           <p>Desenvolvedor Fullstack</p>
+          <a class="email" href="mailto:gdsribeiro.dev@gmail.com" aria-label="gdsribeiro.dev@gmail.com">gdsribeiro.dev<wbr>@gmail.com</a>
         </div>
       </div>
       <ul class="contacts">
-        <li><a href="https://github.com/gdsribeiro" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
         <li><a href="https://www.linkedin.com/in/gdsribeiro" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
-        <li><a href="mailto:gdsribeiro.dev@gmail.com" aria-label="E-mail" title="E-mail"><i class="bi bi-envelope" aria-hidden="true"></i></a></li>
+        <li><a href="https://github.com/gdsribeiro" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+        <li><a href="https://claude.ai/u/gdsribeiro" aria-label="Claude" title="Claude"><i class="bi bi-claude" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.instagram.com/gdsribeiro.dev/" aria-label="Instagram" title="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+        <li><a href="https://t.me/gdsribeiro" aria-label="Telegram" title="Telegram"><i class="bi bi-telegram" aria-hidden="true"></i></a></li>
       </ul>
     </div>
   </header>
   <div class="site-nav">
     <div class="wrap">
-      <nav aria-label="Seções">
+      <button class="menu-button menu-open" type="button" popovertarget="menu" aria-label="Abrir menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+      <nav id="menu" aria-label="Seções" popover>
+        <button class="menu-button menu-close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Fechar menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
         <a href="#inicio">Início</a>
         <a href="#experiencia">Experiência</a>
         <a href="#destaques">Destaques</a>
@@ -100,7 +105,7 @@
     <section class="section" id="experiencia" aria-labelledby="title-experience">
       <div class="wrap">
         <h2 id="title-experience">Experiência</h2>
-        <ol class="entries" aria-label="Linha do tempo">
+        <ol class="entries timeline" aria-label="Linha do tempo">
           <li class="entry">
             <div class="entry-body">
               <h3>Estágio em Engenharia de Software</h3>
@@ -447,15 +452,16 @@
       <div class="wrap">
         <h2 id="title-courses">Cursos</h2>
         <div class="school">
-          <div class="school-head">
-            <h3>Alura</h3>
-            <p class="school-count">24 cursos</p>
-          </div>
+          <h3>Anthropic</h3>
+          <ul class="course-list">
+            <li><span>Claude Code in Action</span> <span class="course-info">03/2026</span> <a class="link" href="https://verify.skilljar.com/c/7jufuped4tvr" aria-label="Verificar o certificado Claude Code in Action">Verificar</a></li>
+          </ul>
+        </div>
+        <div class="school">
+          <h3>Alura</h3>
           <details class="course-area">
             <summary>
               <h4>Back-end</h4>
-              <p class="course-topics">Node.js e C#</p>
-              <p class="course-count">3 cursos</p>
               <i class="bi bi-chevron-down" aria-hidden="true"></i>
             </summary>
             <ul class="course-list">
@@ -467,8 +473,6 @@
           <details class="course-area">
             <summary>
               <h4>Front-end</h4>
-              <p class="course-topics">JavaScript, Sass, LESS, Webpack e Gulp</p>
-              <p class="course-count">9 cursos</p>
               <i class="bi bi-chevron-down" aria-hidden="true"></i>
             </summary>
             <ul class="course-list">
@@ -486,8 +490,6 @@
           <details class="course-area">
             <summary>
               <h4>DevOps</h4>
-              <p class="course-topics">Linux, Windows, Docker, Git e NGINX</p>
-              <p class="course-count">8 cursos</p>
               <i class="bi bi-chevron-down" aria-hidden="true"></i>
             </summary>
             <ul class="course-list">
@@ -504,8 +506,6 @@
           <details class="course-area">
             <summary>
               <h4>UX &amp; Design</h4>
-              <p class="course-topics">Usabilidade e experiência do usuário</p>
-              <p class="course-count">2 cursos</p>
               <i class="bi bi-chevron-down" aria-hidden="true"></i>
             </summary>
             <ul class="course-list">
@@ -516,8 +516,6 @@
           <details class="course-area">
             <summary>
               <h4>Cloud</h4>
-              <p class="course-topics">Amazon EC2 e Amazon VPC</p>
-              <p class="course-count">2 cursos</p>
               <i class="bi bi-chevron-down" aria-hidden="true"></i>
             </summary>
             <ul class="course-list">
@@ -527,14 +525,19 @@
           </details>
         </div>
         <div class="school">
-          <div class="school-head">
-            <h3>Curso em Vídeo</h3>
-            <p class="school-count">3 cursos</p>
-          </div>
+          <h3>Curso em Vídeo</h3>
           <ul class="course-list">
             <li><span>Java básico</span> <span class="course-info">01/2021</span></li>
             <li><span>Java orientado a objetos</span> <span class="course-info">02/2021</span></li>
             <li><span>MySQL</span> <span class="course-info">06/2021</span></li>
+          </ul>
+        </div>
+        <div class="school">
+          <h3>NPI Brasil</h3>
+          <ul class="course-list">
+            <li><span>Montagem, Manutenção e Redes</span> <span class="course-info">05/2014</span></li>
+            <li><span>Edição de Vídeos</span> <span class="course-info">12/2014</span></li>
+            <li><span>Montagem e Manutenção de Notebooks</span> <span class="course-info">04/2015</span></li>
           </ul>
         </div>
       </div>
@@ -542,11 +545,16 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <strong>Gabriel Ribeiro</strong>
+      <div>
+        <strong>Gabriel Ribeiro</strong>
+        <a class="email" href="mailto:gdsribeiro.dev@gmail.com" aria-label="gdsribeiro.dev@gmail.com">gdsribeiro.dev<wbr>@gmail.com</a>
+      </div>
       <ul class="contacts">
-        <li><a href="https://github.com/gdsribeiro" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
         <li><a href="https://www.linkedin.com/in/gdsribeiro" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
-        <li><a href="mailto:gdsribeiro.dev@gmail.com" aria-label="E-mail" title="E-mail"><i class="bi bi-envelope" aria-hidden="true"></i></a></li>
+        <li><a href="https://github.com/gdsribeiro" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+        <li><a href="https://claude.ai/u/gdsribeiro" aria-label="Claude" title="Claude"><i class="bi bi-claude" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.instagram.com/gdsribeiro.dev/" aria-label="Instagram" title="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+        <li><a href="https://t.me/gdsribeiro" aria-label="Telegram" title="Telegram"><i class="bi bi-telegram" aria-hidden="true"></i></a></li>
       </ul>
     </div>
   </footer>

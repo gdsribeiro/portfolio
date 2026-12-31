@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 
-// Alura, por área: assuntos visíveis com a linha fechada e cursos, com a conclusão.
+// Alura, por área: cursos, com o mês de conclusão.
 const areas = {
-  'Back-end': ['Node.js e C#', [
+  'Back-end': [
     ['Rest com NodeJS: API com Express e MySQL', '01/2021'],
     ['NodeJS: Streaming de dados e Repositório', '06/2021'],
     ['C#: criando sua primeira aplicação', '07/2026'],
-  ]],
-  'Front-end': ['JavaScript, Sass, LESS, Webpack e Gulp', [
+  ],
+  'Front-end': [
     ['Gulp: automação de tarefas front-end', '01/2021'],
     ['LESS: CSS simples e produtivo', '01/2021'],
     ['Webpack: Manipulando módulos na sua webapp', '02/2021'],
@@ -17,8 +17,8 @@ const areas = {
     ['JS na Web: Armazenando dados no navegador', '01/2021'],
     ['Sass: O CSS com superpoderes', '06/2021'],
     ['JS na web: CRUD com JavaScript assíncrono', '01/2021'],
-  ]],
-  DevOps: ['Linux, Windows, Docker, Git e NGINX', [
+  ],
+  DevOps: [
     ['Linux I: conhecendo e utilizando o terminal', '01/2021'],
     ['Linux II: programas, processos e pacotes', '01/2021'],
     ['Windows Prompt: Trabalhando na linha de comando', '01/2021'],
@@ -27,22 +27,33 @@ const areas = {
     ['Git e Github: estratégias de ramificação, Conflitos e Pull Requests', '01/2021'],
     ['NGINX: servidor Web, Proxy Reverso e API Gateway', '07/2021'],
     ['NGINX: performance, FastCGI e HTTPS', '09/2021'],
-  ]],
-  'UX & Design': ['Usabilidade e experiência do usuário', [
+  ],
+  'UX & Design': [
     ['UX Usability: facilite a vida do seu usuário no mobile', '07/2021'],
     ['UX: entenda a experiência de usuário', '06/2021'],
-  ]],
-  Cloud: ['Amazon EC2 e Amazon VPC', [
+  ],
+  Cloud: [
     ['Amazon EC2: alta disponibilidade e escalabilidade em uma aplicação', '07/2026'],
     ['Amazon VPC: configurando redes na AWS', '07/2026'],
-  ]],
+  ],
 };
 
-const video = [
-  ['Java básico', '01/2021'],
-  ['Java orientado a objetos', '02/2021'],
-  ['MySQL', '06/2021'],
-];
+// Escolas sem áreas: a lista aparece direto.
+const lists = {
+  Anthropic: [['Claude Code in Action', '03/2026']],
+  'Curso em Vídeo': [
+    ['Java básico', '01/2021'],
+    ['Java orientado a objetos', '02/2021'],
+    ['MySQL', '06/2021'],
+  ],
+  'NPI Brasil': [
+    ['Montagem, Manutenção e Redes', '05/2014'],
+    ['Edição de Vídeos', '12/2014'],
+    ['Montagem e Manutenção de Notebooks', '04/2015'],
+  ],
+};
+const schools = ['Anthropic', 'Alura', 'Curso em Vídeo', 'NPI Brasil'];
+const certificate = 'https://verify.skilljar.com/c/7jufuped4tvr';
 
 const section = (page) => page.getByRole('region', { name: 'Cursos', exact: true });
 const school = (page, name) => section(page).locator('.school').filter({ has: page.getByRole('heading', { level: 3, name, exact: true }) });
@@ -60,36 +71,69 @@ test('os cursos têm seção própria, a última da página, depois das certific
   await expect(page.locator('main > section').last()).toHaveAccessibleName('Cursos');
 });
 
-test('a Alura e o Curso em Vídeo ficam separados, com o total de cada um', async ({ page }) => {
-  await expect(section(page).getByRole('heading', { level: 3 })).toHaveText(['Alura', 'Curso em Vídeo']);
-  await expect(school(page, 'Alura').locator('.school-count')).toHaveText('24 cursos');
-  await expect(school(page, 'Curso em Vídeo').locator('.school-count')).toHaveText('3 cursos');
+test('as escolas aparecem em ordem, separadas por uma linha', async ({ page }) => {
+  await expect(section(page).getByRole('heading', { level: 3 })).toHaveText(schools);
+  for (const name of schools) await expect(school(page, name)).toHaveCSS('border-top-width', '1px');
 });
 
-test('os cursos do Curso em Vídeo aparecem direto, sem precisar abrir', async ({ page }) => {
-  const entry = school(page, 'Curso em Vídeo');
-  await expect(entry.locator('details')).toHaveCount(0);
-  await expect(entry.getByRole('listitem')).toHaveCount(video.length);
-  for (const [index, [name, date]] of video.entries()) {
-    await expect(entry.getByRole('listitem').nth(index).locator('span')).toHaveText([name, date]);
-    await expect(entry.getByRole('listitem').nth(index)).toBeVisible();
+test('a seção não mostra a quantidade de cursos', async ({ page }) => {
+  await expect(rows(page)).toHaveCount(5);
+  await openAll(page);
+  await expect(section(page)).not.toContainText(/\d+ cursos?\b/i);
+});
+
+for (const [title, courses] of Object.entries(lists)) {
+  test(`os cursos de ${title} aparecem direto, sem precisar abrir`, async ({ page }) => {
+    const entry = school(page, title);
+    await expect(entry.locator('details')).toHaveCount(0);
+    await expect(entry.getByRole('listitem')).toHaveCount(courses.length);
+    for (const [index, [name, date]] of courses.entries()) {
+      await expect(entry.getByRole('listitem').nth(index).locator('span')).toHaveText([name, date]);
+      await expect(entry.getByRole('listitem').nth(index)).toBeVisible();
+    }
+  });
+}
+
+for (const [path, region, text, name] of [
+  ['/', 'Cursos', 'Verificar', 'Verificar o certificado Claude Code in Action'],
+]) {
+  test(`em ${path}, o certificado da Anthropic tem um link para verificar`, async ({ page }) => {
+    await page.goto(path);
+    const link = page.getByRole('region', { name: region, exact: true }).getByRole('link', { name, exact: true });
+
+    await expect(link).toHaveText(text);
+    await expect(link).toHaveAttribute('href', certificate);
+    expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  });
+}
+
+test('cada área fechada mostra só o nome e a seta', async ({ page }) => {
+  await expect(school(page, 'Alura').getByRole('heading', { level: 4 })).toHaveText(Object.keys(areas));
+  for (const [index, name] of Object.keys(areas).entries()) {
+    const row = rows(page).nth(index);
+    await expect(row.getByRole('list')).toBeHidden();
+    await expect(row.locator('summary')).toHaveText(name, { useInnerText: true });
+    await expect(row.locator('summary .bi-chevron-down')).toBeVisible();
   }
 });
 
-test('cada área mostra os assuntos e a quantidade antes de abrir', async ({ page }) => {
-  await expect(school(page, 'Alura').getByRole('heading', { level: 4 })).toHaveText(Object.keys(areas));
-  for (const [index, [topics, courses]] of Object.values(areas).entries()) {
-    const row = rows(page).nth(index);
-    await expect(row.getByRole('list')).toBeHidden();
-    await expect(row.locator('.course-topics')).toHaveText(topics);
-    await expect(row.locator('.course-topics')).toBeVisible();
-    await expect(row.locator('.course-count')).toHaveText(`${courses.length} cursos`);
-    await expect(row.locator('.course-count')).toBeVisible();
+test('não há linhas entre as áreas', async ({ page }) => {
+  await expect(rows(page)).toHaveCount(5);
+  for (const row of await rows(page).all()) {
+    await expect(row).toHaveCSS('border-top-width', '0px');
+    await expect(row).toHaveCSS('border-bottom-width', '0px');
+  }
+});
+
+test('a área fechada tem pelo menos 44px de altura para o clique', async ({ page }) => {
+  await expect(rows(page)).toHaveCount(5);
+  for (const summary of await rows(page).locator('summary').all()) {
+    expect((await summary.boundingBox()).height).toBeGreaterThanOrEqual(44);
   }
 });
 
 test('cada curso da Alura mostra o mês de conclusão, sem carga horária', async ({ page }) => {
-  for (const [index, [, courses]] of Object.values(areas).entries()) {
+  for (const [index, courses] of Object.values(areas).entries()) {
     await expect(rows(page).nth(index).locator('li > span:first-child')).toHaveText(courses.map(([name]) => name));
     await expect(rows(page).nth(index).locator('li > span:last-child')).toHaveText(courses.map(([, info]) => info));
   }
@@ -139,7 +183,7 @@ for (const [width, font] of [[320, '100%'], [320, '200%'], [768, '100%'], [1440,
     await openAll(page);
 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    const cut = await section(page).locator('.school').evaluateAll((all) => all.flatMap((school) => [...school.querySelectorAll('h3, h4, p, span')]
+    const cut = await section(page).locator('.school').evaluateAll((all) => all.flatMap((school) => [...school.querySelectorAll('h3, h4, p, span, a')]
       .filter((text) => text.getBoundingClientRect().right > school.getBoundingClientRect().right + 1)
       .map((text) => text.textContent)));
     expect(cut).toEqual([]);

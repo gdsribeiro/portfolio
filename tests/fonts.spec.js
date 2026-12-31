@@ -26,7 +26,7 @@ test('o link direto continua no lugar quando a fonte chega depois', async ({ pag
   await page.waitForFunction(() => [...document.fonts].some((font) => font.status === 'loaded'));
 
   await expect.poll(async () => {
-    const menu = await page.getByRole('navigation').boundingBox();
+    const menu = await page.locator('.site-nav').boundingBox();
     const section = await page.locator('#projetos').boundingBox();
     return Math.abs(section.y - menu.y - menu.height);
   }).toBeLessThan(2);

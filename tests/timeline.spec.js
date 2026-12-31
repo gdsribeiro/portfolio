@@ -140,3 +140,56 @@ test('as datas têm o mês por extenso', async ({ page }) => {
     'fevereiro de 2026',
   ]);
 });
+
+// Medidas do ponto (::after) e da linha (::before) de cada emprego, na página.
+const railOf = (item) => item.evaluate((element) => {
+  const { top, left } = element.getBoundingClientRect();
+  const box = (pseudo) => {
+    const style = getComputedStyle(element, pseudo);
+    const [x, y, width, height] = [style.left, style.top, style.width, style.height].map(parseFloat);
+    return { content: style.content, x: left + x - width / 2, y: top + y, width, height }; // translate: -50%
+  };
+  return { dot: box('::after'), line: box('::before') };
+});
+
+for (const width of [320, 390, 768, 1440]) {
+  test(`em ${width}px cada emprego tem um ponto, ligado ao próximo por uma linha`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => document.fonts.ready);
+    const rails = [];
+
+    for (const item of await items.all()) {
+      const { dot, line } = await railOf(item);
+      const title = await item.getByRole('heading', { level: 3 }).boundingBox();
+      const lineHeight = await item.getByRole('heading', { level: 3 })
+        .evaluate((element) => parseFloat(getComputedStyle(element).lineHeight));
+
+      expect(dot.content).toBe('""');
+      expect(line.content).toBe('""');
+      // Alinhado à primeira linha do título, sem encostar no texto nem sair da tela.
+      expect(Math.abs(dot.y + dot.height / 2 - (title.y + lineHeight / 2))).toBeLessThanOrEqual(1);
+      expect(dot.x).toBeGreaterThanOrEqual(0);
+      expect(dot.x + dot.width).toBeLessThan(title.x);
+      // A linha passa pelo centro do ponto.
+      expect(Math.abs(line.x + line.width / 2 - (dot.x + dot.width / 2))).toBeLessThanOrEqual(0.5);
+      rails.push({ dot, line });
+    }
+
+    const [first, second] = rails;
+    expect(first.line.y).toBeLessThanOrEqual(first.dot.y + first.dot.height);
+    expect(first.line.y + first.line.height).toBeGreaterThanOrEqual(second.dot.y);
+    expect(second.line.height).toBeGreaterThan(0);
+  });
+}
+
+test('só Experiência tem os pontos da linha do tempo', async ({ page }) => {
+  await expect(page.locator('.timeline')).toHaveCount(1);
+  await expect(page.locator('#experiencia .timeline')).toHaveCount(1);
+});
+
+test('a linha some aos poucos só no último emprego', async () => {
+  const lineOf = (item) => item.evaluate((element) => getComputedStyle(element, '::before').backgroundImage);
+
+  expect(await lineOf(items.first())).toBe('none');
+  expect(await lineOf(items.last())).toMatch(/^linear-gradient\(.*rgba\(\d+, \d+, \d+, 0\)\)$/);
+});
