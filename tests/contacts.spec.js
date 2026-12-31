@@ -1,21 +1,29 @@
 import { expect, test } from '@playwright/test';
 
-// Na ordem em que aparecem. Os três primeiros também ficam no header do celular.
+const address = 'gdsribeiro.dev@gmail.com';
+
+// Na ordem em que aparecem. Os dois primeiros também ficam no header do celular.
 const contacts = [
-  { name: 'GitHub', href: 'https://github.com/gdsribeiro', icon: 'i.bi-github' },
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/gdsribeiro', icon: 'i.bi-linkedin' },
-  { name: 'E-mail', href: 'mailto:gdsribeiro.dev@gmail.com', icon: 'i.bi-envelope' },
-  { name: 'Instagram', href: 'https://www.instagram.com/gdsribeiro.dev/', icon: 'i.bi-instagram' },
-  { name: 'HackerRank', href: 'https://www.hackerrank.com/profile/gdsribeiro', icon: 'img.icon-white' },
+  { name: 'GitHub', href: 'https://github.com/gdsribeiro', icon: 'i.bi-github' },
   { name: 'Claude', href: 'https://claude.ai/u/gdsribeiro', icon: 'i.bi-claude' },
+  { name: 'Instagram', href: 'https://www.instagram.com/gdsribeiro.dev/', icon: 'i.bi-instagram' },
+  { name: 'Telegram', href: 'https://t.me/gdsribeiro', icon: 'i.bi-telegram' },
 ];
 const names = contacts.map(({ name }) => name);
-const phoneNames = names.slice(0, 3);
+const phoneNames = names.slice(0, 2);
 const areas = [['header', 'banner'], ['footer', 'contentinfo']];
 
-const links = (page, role) => page.getByRole(role).getByRole('link');
+const icons = (page, role) => page.getByRole(role).locator('.contacts').getByRole('link');
+const email = (page, role) => page.getByRole(role).getByRole('link', { name: address, exact: true });
 const labels = (locator) => locator.evaluateAll((all) => all.map((link) => link.getAttribute('aria-label')));
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+// Quantas linhas o texto ocupa.
+const lines = (locator) => locator.evaluate((element) => {
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
+});
 
 test('o footer fica no fim da tela mesmo com pouco conteúdo', async ({ page }) => {
   // Tela mais alta que o conteúdo, para a página não ter rolagem.
@@ -29,31 +37,59 @@ test('o footer fica no fim da tela mesmo com pouco conteúdo', async ({ page }) 
 
 for (const path of ['/']) {
   for (const [area, role] of areas) {
-    test(`em ${path}, o ${area} tem os seis contatos, com nome e endereço`, async ({ page }) => {
+    test(`em ${path}, o ${area} tem os cinco ícones em ordem, com nome e endereço`, async ({ page }) => {
       await page.goto(path);
 
-      await expect(links(page, role)).toHaveCount(contacts.length);
-      expect(await labels(links(page, role))).toEqual(names);
+      await expect(icons(page, role)).toHaveCount(contacts.length);
+      expect(await labels(icons(page, role))).toEqual(names);
       for (const { name, href } of contacts) {
         const link = page.getByRole(role).getByRole('link', { name, exact: true });
         await expect(link).toHaveAttribute('href', href);
         await expect(link).toHaveAttribute('title', name);
       }
     });
+
+    test(`em ${path}, o ${area} mostra o e-mail por extenso, como link`, async ({ page }) => {
+      await page.goto(path);
+
+      await expect(email(page, role)).toHaveText(address);
+      await expect(email(page, role)).toHaveAttribute('href', `mailto:${address}`);
+      await expect(page.getByRole(role).locator('.bi-envelope')).toHaveCount(0);
+    });
   }
 }
 
-test('os ícones vêm do Bootstrap Icons e do Simple Icons, sem SVG escrito na página', async ({ page }) => {
+test('o e-mail fica abaixo do cargo no header e abaixo do nome no footer', async ({ page }) => {
+  await page.goto('/');
+
+  for (const [role, above] of [['banner', '.identity p'], ['contentinfo', '.site-footer strong']]) {
+    const link = await email(page, role).boundingBox();
+    const text = await page.locator(above).boundingBox();
+    // A área de toque avança um pouco sobre o texto de cima; o desenho, não.
+    expect(link.y + link.height / 2).toBeGreaterThan(text.y + text.height);
+    expect(link.x).toBeCloseTo(text.x, 0);
+  }
+});
+
+test('o e-mail tem foco visível pelo teclado', async ({ page }) => {
+  await page.goto('/');
+
+  await page.keyboard.press('Tab');
+
+  await expect(email(page, 'banner')).toBeFocused();
+  await expect(email(page, 'banner')).toHaveCSS('outline-color', 'rgb(45, 255, 158)');
+  await expect(email(page, 'banner')).not.toHaveCSS('outline-style', 'none');
+});
+
+test('os ícones vêm do Bootstrap Icons, sem SVG escrito na página', async ({ page }) => {
   await page.goto('/');
 
   for (const [, role] of areas) {
     for (const { name, icon } of contacts) {
       const element = page.getByRole(role).getByRole('link', { name, exact: true }).locator(icon);
-      // A largura vem da fonte dos ícones ou do CDN, que podem ainda estar chegando.
-      await expect.poll(async () => (await element.boundingBox()).width).toBeGreaterThan(10);
-    }
-    for (const element of await page.getByRole(role).locator('a i').all()) {
       await expect(element).toHaveAttribute('aria-hidden', 'true');
+      // A largura vem da fonte dos ícones, que pode ainda estar chegando.
+      await expect.poll(async () => (await element.boundingBox()).width).toBeGreaterThan(10);
     }
   }
   await expect(page.locator('svg')).toHaveCount(0);
@@ -63,59 +99,45 @@ test('os ícones vêm do Bootstrap Icons e do Simple Icons, sem SVG escrito na p
   })).toBe(true);
 });
 
-test('o ícone do HackerRank vem de uma versão fixa, decorativo e do tamanho dos outros', async ({ page }) => {
-  await page.goto('/');
-
-  for (const [, role] of areas) {
-    const image = page.getByRole(role).getByRole('link', { name: 'HackerRank' }).locator('img');
-    await expect(image).toHaveAttribute('src', /^https:\/\/cdn\.jsdelivr\.net\/npm\/simple-icons@\d+\.\d+\.\d+\/icons\/hackerrank\.svg$/);
-    await expect(image).toHaveAttribute('alt', '');
-    await expect(image).toHaveCSS('filter', 'brightness(0) invert(1)');
-    await expect.poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0)).toBe(true);
-    const box = await image.boundingBox();
-    expect([box.width, box.height]).toEqual([22, 22]);
-  }
-});
-
 for (const [width, shown] of [[320, phoneNames], [390, phoneNames], [575, phoneNames], [576, names], [768, names], [1440, names]]) {
   for (const path of ['/']) {
-    test(`em ${path} a ${width}px, o header mostra ${shown.length} contatos ao lado do nome`, async ({ page }) => {
+    test(`em ${path} a ${width}px, o header mostra ${shown.length} ícones ao lado do nome`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
 
-      expect(await labels(links(page, 'banner'))).toEqual(shown);
+      expect(await labels(icons(page, 'banner'))).toEqual(shown);
       const identity = await page.locator('.identity').boundingBox();
-      for (const link of await links(page, 'banner').all()) {
+      for (const link of await icons(page, 'banner').all()) {
         const box = await link.boundingBox();
         expect(box.width).toBeGreaterThanOrEqual(44);
         expect(box.height).toBeGreaterThanOrEqual(44);
         expect(box.x).toBeGreaterThanOrEqual(identity.x + identity.width);
         expect(box.x + box.width).toBeLessThanOrEqual(width);
       }
-      // Ícones numa linha só; nome e cargo também, ao lado da foto.
-      const tops = await links(page, 'banner').evaluateAll((all) => all.map((link) => link.getBoundingClientRect().top));
+      const tops = await icons(page, 'banner').evaluateAll((all) => all.map((link) => link.getBoundingClientRect().top));
       expect(new Set(tops).size).toBe(1);
+      // A partir de 390px, nome, cargo e e-mail ocupam uma linha cada.
       if (width >= 390) {
-        for (const text of await page.locator('.identity h1, .identity p').all()) {
-          expect(await text.evaluate((element) => element.getBoundingClientRect().height / parseFloat(getComputedStyle(element).lineHeight))).toBeCloseTo(1, 1);
+        for (const text of [page.locator('.identity h1'), page.locator('.identity p'), email(page, 'banner')]) {
+          expect(await lines(text)).toBe(1);
         }
       }
       const photo = await page.locator('.identity-photo').boundingBox();
       const text = await page.locator('.identity > div').boundingBox();
       expect(text.x).toBeGreaterThanOrEqual(photo.x + photo.width);
+      expect((await email(page, 'banner').boundingBox()).height).toBeGreaterThanOrEqual(44);
       expect(await overflow(page)).toBeLessThanOrEqual(0);
     });
   }
 
-  test(`em ${width}px, o footer mostra os seis contatos sem rolagem lateral`, async ({ page }) => {
+  test(`em ${width}px, o footer mostra os cinco ícones e o e-mail sem rolagem lateral`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/');
 
-    expect(await labels(links(page, 'contentinfo'))).toEqual(names);
-    for (const link of await links(page, 'contentinfo').all()) {
+    expect(await labels(icons(page, 'contentinfo'))).toEqual(names);
+    for (const link of await page.getByRole('contentinfo').getByRole('link').all()) {
       const box = await link.boundingBox();
-      expect(box.width).toBeGreaterThanOrEqual(44);
       expect(box.height).toBeGreaterThanOrEqual(44);
       expect(box.x + box.width).toBeLessThanOrEqual(width);
     }
@@ -123,16 +145,55 @@ for (const [width, shown] of [[320, phoneNames], [390, phoneNames], [575, phoneN
   });
 }
 
-for (const width of [320, 390]) {
+// Fonte ampliada pelo navegador, e não por CSS: as media queries acompanham.
+for (const path of ['/']) {
+  test(`em ${path} a 320px com a fonte em 200%, o e-mail aparece inteiro`, async ({ page }) => {
+    const session = await page.context().newCDPSession(page);
+    await session.send('Page.enable');
+    await session.send('Page.setFontSizes', { fontSizes: { standard: 32 } });
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+
+    for (const [, role] of areas) {
+      const link = email(page, role);
+      const box = await link.boundingBox();
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(320);
+      // Cortado seria um texto mais largo que o próprio link.
+      expect(await link.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(0);
+    }
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
+  });
+}
+
+for (const width of [320]) {
   test(`em ${width}px, os ícones do footer começam alinhados ao nome`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/');
 
     const footer = page.getByRole('contentinfo');
-    const name = await footer.locator('strong').boundingBox();
-    const icon = await footer.getByRole('link', { name: 'GitHub' }).locator('i').boundingBox();
+    const address = await email(page, 'contentinfo').boundingBox();
+    const icon = await footer.getByRole('link', { name: 'LinkedIn' }).locator('i').boundingBox();
 
-    expect(icon.y).toBeGreaterThan(name.y + name.height);
-    expect(Math.abs(icon.x - name.x)).toBeLessThanOrEqual(1);
+    expect(icon.y).toBeGreaterThan(address.y + address.height - 1);
+    expect(Math.abs(icon.x - address.x)).toBeLessThanOrEqual(1);
   });
 }
+
+// Em 320px o e-mail quebra em duas linhas: o texto não pode encostar no de cima.
+test('em 320px, o e-mail quebrado em duas linhas não invade o cargo', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+
+  const link = email(page, 'banner');
+  expect(await lines(link)).toBe(2);
+  const top = await link.evaluate((element) => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    return range.getBoundingClientRect().top;
+  });
+  const role = await page.locator('.identity p').boundingBox();
+  expect(top).toBeGreaterThanOrEqual(role.y + role.height - 0.5);
+});

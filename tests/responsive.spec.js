@@ -62,14 +62,14 @@ for (const width of [320, 390]) {
 }
 
 for (const width of [320, 360]) {
-  test(`os ícones de contato ficam na linha do nome em ${width}px`, async ({ page }) => {
+  test(`os ícones de contato ficam ao lado do nome em ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 740 });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
     const identity = await page.locator('.identity').boundingBox();
-    const icons = page.getByRole('banner').getByRole('link');
+    const icons = page.getByRole('banner').locator('.contacts').getByRole('link');
 
-    await expect(icons).toHaveCount(3);
+    await expect(icons).toHaveCount(2);
     for (const icon of await icons.all()) {
       await expect(icon).toBeInViewport({ ratio: 1 });
       const box = await icon.boundingBox();

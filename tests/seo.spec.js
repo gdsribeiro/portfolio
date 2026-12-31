@@ -95,9 +95,9 @@ test('os dados estruturados descrevem a pessoa, sem dados de contato pessoal', a
     sameAs: [
       'https://github.com/gdsribeiro',
       'https://www.linkedin.com/in/gdsribeiro',
-      'https://www.instagram.com/gdsribeiro.dev/',
-      'https://www.hackerrank.com/profile/gdsribeiro',
       'https://claude.ai/u/gdsribeiro',
+      'https://www.instagram.com/gdsribeiro.dev/',
+      'https://t.me/gdsribeiro',
     ],
   });
   // Os perfis são os mesmos que a página já mostra, e o cargo é o do topo.
